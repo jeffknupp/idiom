@@ -1,4 +1,4 @@
-UPPER_CASE for global variables
++++UPPER_CASE for global variables
 set comprehension vs list comprehension
 single underscore for 'private' data/functions
 namedtuples
