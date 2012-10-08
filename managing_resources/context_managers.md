@@ -1,0 +1,28 @@
+title: "Use Context Managers to ensure resources are properly managed"
+author: Jeff Knupp
+---
+
+####Use Context Managers to ensure resources are properly managed
+Similar to the RAII principle in languages like C++ and D, context managers
+(objects meant to be used with the ```with``` statement) can make resource
+management both safer and more explicit. The canonical example is file IO.
+
+######Harmful
+
+    #!py
+    file_handle = open(path_to_file, 'r')
+    for line in file_handle.readlines():
+        if some_function_that_throws_exceptions(line):
+            # do something
+    file_handle.close()
+
+######Idiomatic
+
+    #!py
+    with open(path_to_file, 'r') as file_handle:
+        for line in file_handle:
+            if some_function_that_throws_exceptions(line):
+                # do something
+    # No need to explicitly call 'close'. Handled by the File context manager
+
+In the Harmful code above, what happens if ```some_function_that_throws_exceptions``` does, in fact, throw an exception? Since we haven't caught it in the code listed, it will propagate up the stack. We've hit an exit point in our code that might have been overlooked, and we now have no way to close the opened file. In addition to those in the standard libraries (for working with things like file IO, synchronization, managing mutable state) developers are free to create their own.
