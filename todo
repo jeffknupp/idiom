@@ -2,20 +2,52 @@
 set comprehension vs list comprehension
 single underscore for 'private' data/functions
 namedtuples
-underscore for variables not used
-*rest for unpacking lists
++++underscore for variables not used
++++rest for unpacking lists
 commenting with """
 use list() and dict() instead of [] and {}
 property decorator for classes
-__repr__ for string representation of class
+__repr__ for interpreter readable representation of class
++++use __str__ for human readable representation of class
 positional vs. keyword arguments
 default arguments
 returning tuples from functions
 chaining string functions ( my_string.strip().replace('/', ' ') )
 ternary statement ( value = True if thing else False
+avoid using lists or dictionaries as default values in functions
+    The default value is evaluated only once. This makes a difference when the default is a mutable object such as a list, dictionary, or 
+    instances of most classes. For example, the following function accumulates the arguments passed to it on subsequent calls:
+
+    def f(a, L=[]):
+        L.append(a)
+        return L
+
+    print(f(1))
+    print(f(2))
+    print(f(3))
+    This will print
+
+    [1]
+    [1, 2]
+    [1, 2, 3]
+    If you don’t want the default to be shared between subsequent calls, you can write the function like this instead:
+
+    def f(a, L=None):
+        if L is None:
+            L = []
+        L.append(a)
+        return L
 string formatting using 'format()'
 os.path to work with files and directories
 else in for loop
+    >>> for n in range(2, 10):
+    ...     for x in range(2, n):
+    ...         if n % x == 0:
+    ...             print(n, 'equals', x, '*', n//x)
+    ...             break
+    ...     else:
+    ...         # loop fell through without finding a factor
+    ...         print(n, 'is a prime number')
 isinstance to check type ( if isinstance(value, (str, bytes)): )
 don't use from package import *
 use from package import (long, list, of, things, to, import) to break imports on
