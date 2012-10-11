@@ -1,0 +1,2 @@
+from avoid_list_dict_as_default_value_idiomatic import *
+from avoid_list_dict_as_default_value_harmful import *
