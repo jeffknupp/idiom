@@ -17,7 +17,7 @@ ternary statement ( value = True if thing else False
 avoid using lists or dictionaries as default values in functions
 +++string formatting using 'format()'
 HALF DONE os.path to work with files and directories
-else in for loop
+HALF DONE else in for loop
     >>> for n in range(2, 10):
     ...     for x in range(2, n):
     ...         if n % x == 0:
