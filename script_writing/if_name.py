@@ -3,32 +3,42 @@
 Unlike the ```main()``` function available in some languages, Python has no built-in notion of a main entry point into a script.  Rather, the interpreter immediately begins executing statements upon loading a Python source file. Rather than make a reader guess where your script actually 'starts', use the following idiom to create a 'main' function.
 """
 
-def test_idiomatic():
-#!/usr/bin/python
 import sys
-import os
 
-def print_file_contents(filename):
-    with open(filename, 'r') as input:
-        print (input.read())
+sys.argv[1] = '4'
+sys.argv[2] = '2'
+__name__ = '__main__'
 
-if __name__ == '__main__':
-    input_file = sys.argv[1]
-    if os.path.exists(input_file):
-        print_file_contents(input_file)
-    sys.exit(0)
+def test_idiomatic():
+    """
+    >>> test_idiomatic()
+    2.0
+    """
+    import sys
+    import os
 
+    def divide(a, b):
+        return a/b
+
+    if __name__ == '__main__':
+        first_number = sys.argv[1]
+        second_number = sys.argv[2]
+        if second_number != '0':
+            print(divide(int(first_number), int(second_number)))
 
 def test_harmful():
-#!/usr/bin/python
-import sys
-import os
+    """
+    >>> test_harmful()
+    2.0
+    """
+    import sys
+    import os
 
-INPUT_FILE = sys.argv[1]
+    FIRST_NUMBER = sys.argv[1]
+    SECOND_NUMBER = sys.argv[2]
 
-def print_file_contents(filename):
-    with open(filename, 'r') as input:
-        print (input.read())
+    def divide(a, b):
+        return a/b
 
-if os.path.exists(INPUT_FILE):
-    print_file_contents(INPUT_FILE)
+    if SECOND_NUMBER != '0':
+        print(divide(int(FIRST_NUMBER), int(SECOND_NUMBER)))
