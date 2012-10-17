@@ -22,7 +22,6 @@ def setup():
     if os.path.exists(archives_directory):
         shutil.rmtree(archives_directory)
 
-    print ('making archives')
     os.mkdir(archives_directory)
 
 def teardown():

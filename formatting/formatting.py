@@ -13,6 +13,7 @@ Function|Words joined by underscore| def are_words_joined_by_underscore(words):
 """
 
 def test_idiomatic():
-
+    pass
 
 def test_harmful():
+    pass
