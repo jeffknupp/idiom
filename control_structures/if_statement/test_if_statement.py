@@ -1,4 +1,0 @@
-from if_statement_multiple_lines_idiomatic import *
-from if_statement_multiple_lines_harmful import *
-from if_statement_repeating_variable_name_idiomatic import *
-from if_statement_repeating_variable_name_harmful import *

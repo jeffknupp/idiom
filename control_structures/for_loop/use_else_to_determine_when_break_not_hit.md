@@ -1,5 +1,0 @@
-####Use 'else' to execute code after a 'for' loop concludes
-Though not used often, Python's ```for``` loop can include an ```else``` clause.  The ```else``` clause is executed after the iterator is exhausted, unless the loop was ended prematurely due to a ```break``` statement. This allows you to check for a condition in a ```for``` loop, ```break``` if the condition holds for an element, ```else``` take some action if the condition did not hold for any of the elements being looped over. This obviates the need for conditional flags in a loop solely used to determine if some condition held.
-
-#####Secnario
-In the scenario below, we are running a report to check if any of the email addresses our users registered are malformed (users can register multiple addresses). The idiomatic version is more concise thanks to not having to deal with the ```has_malformed_email_address``` flag. What's more, *even if another programmer wasn't familiar with the ```for ... else``` idiom, our code is clear enough to teach them.* 

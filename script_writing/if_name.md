@@ -1,2 +1,0 @@
-####Use the 'if __name__=='__main__'' pattern to mark main entry point for a script
-Unlike the ```main()``` function available in some languages, Python has no built-in notion of a main entry point into a script.  Rather, the interpreter immediately begins executing statements upon loading a Python source file. Rather than make a reader guess where your script actually 'starts', use the following idiom to create a 'main' function.
