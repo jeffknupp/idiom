@@ -4,14 +4,22 @@ When applying a simple sequence of transformations on some datum, *chaining* the
 """
 
 def test_idiomatic():
-book_info = ' The Three Musketeers: Alexandre Dumas'
-formatted_book_info = book_info.strip().replace(':', ' by').upper()
-print (formatted_book_info)
+    """
+    >>> test_idiomatic()
+    THE THREE MUSKETEERS by ALEXANDRE DUMAS
+    """
+    book_info = ' The Three Musketeers: Alexandre Dumas'
+    formatted_book_info = book_info.strip().upper().replace(':', ' by')
+    print (formatted_book_info)
 
 
 def test_harmful():
-book_info = ' The Three Musketeers: Alexandre Dumas'
-formatted_book_info = book_info.strip()
-formatted_book_info = formatted_book_info.replace(':', ' by')
-formatted_book_info = formatted_book_info.upper()
-print (formatted_book_info)
+    """
+    >>> test_idiomatic()
+    THE THREE MUSKETEERS by ALEXANDRE DUMAS
+    """
+    book_info = ' The Three Musketeers: Alexandre Dumas'
+    formatted_book_info = book_info.strip()
+    formatted_book_info = formatted_book_info.upper()
+    formatted_book_info = formatted_book_info.replace(':', ' by')
+    print (formatted_book_info)

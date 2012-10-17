@@ -4,12 +4,20 @@ Sometimes with lists, especially when dealing with the arguments to functions, i
 """
 
 def test_idiomatic():
-some_list = ['a', 'b', 'c', 'd', 'e']
-(first, second, *rest) = some_list
-print (rest)
+    """
+    >>> test_idiomatic()
+    ['c', 'd', 'e']
+    """
+    some_list = ['a', 'b', 'c', 'd', 'e']
+    (first, second, *rest) = some_list
+    print (rest)
 
 
 def test_harmful():
-some_list = ['a', 'b', 'c', 'd', 'e']
-(first, second, rest) = some_list[0], some_list[1], some_list[1:]
-print (rest)
+    """
+    >>> test_harmful()
+    ['c', 'd', 'e']
+    """
+    some_list = ['a', 'b', 'c', 'd', 'e']
+    (first, second, rest) = some_list[0], some_list[1], some_list[2:]
+    print (rest)

@@ -4,26 +4,35 @@ When defining a class that is likely to be used with ```print()```, the default 
 """
 
 def test_idiomatic():
-class Point():
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
+    """
+    >>> test_idiomatic()
+    1, 2
+    """
+    class Point():
+        def __init__(self, x, y):
+            self.x = x
+            self.y = y
 
-    def __str__(self):
-        return '{0}, {1}'.format(self.x, self.y)
+        def __str__(self):
+            return '{0}, {1}'.format(self.x, self.y)
 
-p = Point(1, 2)
-print (p)
+    p = Point(1, 2)
+    print (p)
+
+    # Prints '1, 2'
 
 
 def test_harmful():
-class Point():
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
+    """
+    >>> test_harmful()
+    <...Point object at...>
+    """
+    class Point():
+        def __init__(self, x, y):
+            self.x = x
+            self.y = y
 
-p = Point(1, 2)
-print (p)
+    p = Point(1, 2)
+    print (p)
 
-# Output
-# <__main__.Point object at 0x91ebd0>
+    # Prints '<__main__.Point object at 0x91ebd0>'
