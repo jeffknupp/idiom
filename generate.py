@@ -6,22 +6,32 @@ import importlib
 import sys
 
 
+DOCSTRING_SEPARATOR = '    \"\"\"\n'
 FORMAT = """{heading}{title}
 {summary}
 
 {small_heading} Harmful
 
-~~~~{.python}
+~~~~{{.python}}
 {harmful}
 ~~~~
 
 {small_heading} Idiomatic
 
-~~~~{.python}
+~~~~{{.python}}
 {idiomatic}
 ~~~~
 
 """
+
+def strip_lines_from_test_function(lines):
+    # skip 'def test_...'
+    start = 1
+
+    if lines[1] == DOCSTRING_SEPARATOR:
+        start = lines.index(DOCSTRING_SEPARATOR, 2) + 1
+
+    return ''.join(lines[start:])
 
 if __name__ == '__main__':
     output_file_name = sys.argv[1]
@@ -35,8 +45,14 @@ if __name__ == '__main__':
                 modules.append((importlib.machinery.SourceFileLoader(module_name, full_path).load_module(module_name), depth))
 
     with open(output_file_name, 'w') as output_handle:
-        for module, depth in modules:
-            print (depth)
-            summary = inspect.getdoc(module)
-            idiomatic = ''.join(inspect.getsourcelines(module.test_idiomatic)[0])
-            harmful = ''.join(inspect.getsourcelines(module.test_harmful)[0])
+        for module, heading in modules:
+            small_heading = '#' * (heading + 1)
+            heading = '#' * heading
+            title, *summary = inspect.getdoc(module).split('\n')
+            idiomatic = strip_lines_from_test_function(inspect.getsourcelines(module.test_idiomatic)[0])
+            harmful = strip_lines_from_test_function(inspect.getsourcelines(module.test_harmful)[0])
+
+            output_handle.write(FORMAT.format(
+                heading=heading, title=title,
+                summary=''.join(summary), small_heading=small_heading,
+                harmful=harmful, idiomatic=idiomatic))

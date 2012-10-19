@@ -1,5 +1,5 @@
 """
-####Use list comprehensions to create lists that are subsets of existing data
+Use list comprehensions to create lists that are subsets of existing data
 List comprehensions, when used judiciously, increase clarity in code that builds a list from existing data. Especially when data is both checked for some condition *and* transformed in some way, list comprehensions make it clear what's happening. There are also (usually) performance benefits to using list comprehensions (or alternately, set comprehensions) due to optimizations in the cPython interpreter.
 """
 

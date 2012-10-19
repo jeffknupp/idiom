@@ -1,5 +1,5 @@
 """
-####Use functions in the os.path module when working with directory paths
+Use functions in the os.path module when working with directory paths
 When writing simple command-line scripts, new Python programmers often perform
 herculean feats of string manipulation to deal with file paths. Python has an
 entire module dedicated to functions on pathnames: ```os.path```. Using

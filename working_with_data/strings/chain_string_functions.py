@@ -1,5 +1,5 @@
 """
-####Chain functions to make a simple series of transformations more clear
+Chain functions to make a simple series of transformations more clear
 When applying a simple sequence of transformations on some datum, *chaining* the calls in a single expression is often more clear than creating a temporary variable for each step of the transformation. Too much chaining, however, can make your code **more** difficult to follow. 'No more than three chained functions' is a good rule of thumb.
 """
 
