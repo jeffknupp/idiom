@@ -55,7 +55,7 @@ if __name__ == '__main__':
             if base_module_path not in seen_modules:
                 with open(os.path.join(base_module_path, '__init__.py'), 'r') as init_file:
                     init_documentation = init_file.read()
-                output_handle.write('#' * (depth - 1) + init_documentation.strip('\"'))
+                output_handle.write('#' * (depth - 1) + init_documentation.replace('\"', ''))
                 seen_modules.append(base_module_path)
             title, *summary = inspect.getdoc(module).split('\n')
             idiomatic = strip_lines_from_test_function(inspect.getsourcelines(module.test_idiomatic)[0])
