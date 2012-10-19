@@ -5,8 +5,8 @@ Unlike the ```main()``` function available in some languages, Python has no buil
 
 import sys
 
-sys.argv[1] = '4'
-sys.argv[2] = '2'
+sys.argv.append('4')
+sys.argv.append('2')
 __name__ = '__main__'
 
 def test_idiomatic():
