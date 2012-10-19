@@ -40,7 +40,7 @@ if __name__ == '__main__':
     for section in section_order:
         for root, dirnames, filenames in os.walk(os.path.join(os.getcwd(), section)):
             for filename in fnmatch.filter(filenames, '*.py'):
-                if filename not in ('__init__.py', 'generate.py'):
+                if filename != 'generate.py':
                     full_path = os.path.join(root, filename)
                     module_name = os.path.splitext(filename)[0].replace('/', '.')
                     depth = 1 + os.path.relpath(root).count('/')
@@ -50,6 +50,10 @@ if __name__ == '__main__':
         for module, heading in modules:
             small_heading = '#' * (heading + 1)
             heading = '#' * heading
+            filename = os.path.basename(inspect.getsourcefile(module))
+            if filename == '__init__.py':
+                output_handle.write('#' * (heading - 1) + inspect.getdoc(module))
+                continue
             title, *summary = inspect.getdoc(module).split('\n')
             idiomatic = strip_lines_from_test_function(inspect.getsourcelines(module.test_idiomatic)[0])
             harmful = strip_lines_from_test_function(inspect.getsourcelines(module.test_harmful)[0])
