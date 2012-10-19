@@ -23,7 +23,6 @@ FORMAT = """{heading}{title}
 ~~~~
 
 """
-
 def strip_lines_from_test_function(lines):
     # skip 'def test_...'
     start = 1
@@ -34,15 +33,18 @@ def strip_lines_from_test_function(lines):
     return ''.join(lines[start:])
 
 if __name__ == '__main__':
+    section_order = [ 'control_structures', 'formatting', 'functions', 'managing_resources',
+            'recipes', 'script_writing', 'working_with_data']
     output_file_name = sys.argv[1]
     modules = list()
-    for root, dirnames, filenames in os.walk(os.getcwd()):
-        for filename in fnmatch.filter(filenames, '*.py'):
-            if filename not in ('__init__.py', 'generate.py'):
-                full_path = os.path.join(root, filename)
-                module_name = os.path.splitext(filename)[0].replace('/', '.')
-                depth = 1 + os.path.relpath(root).count('/')
-                modules.append((importlib.machinery.SourceFileLoader(module_name, full_path).load_module(module_name), depth))
+    for section in section_order:
+        for root, dirnames, filenames in os.walk(os.path.join(os.getcwd(), section)):
+            for filename in fnmatch.filter(filenames, '*.py'):
+                if filename not in ('__init__.py', 'generate.py'):
+                    full_path = os.path.join(root, filename)
+                    module_name = os.path.splitext(filename)[0].replace('/', '.')
+                    depth = 1 + os.path.relpath(root).count('/')
+                    modules.append((importlib.machinery.SourceFileLoader(module_name, full_path).load_module(module_name), depth))
 
     with open(output_file_name, 'w') as output_handle:
         for module, heading in modules:
