@@ -3,3 +3,4 @@
 *.ropeproject
 .coverage
 output
+writing_idiomatic_python.md
