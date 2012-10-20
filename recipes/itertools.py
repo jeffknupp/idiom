@@ -4,8 +4,12 @@ If you frequent sites like StackOverflow, you may notice that the answer to ques
 """
 
 def test_idiomatic():
+    """
+    """
     pass
 
 
 def test_harmful():
+    """
+    """
     pass
