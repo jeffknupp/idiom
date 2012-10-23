@@ -1,22 +1,22 @@
 import os.path
 import fnmatch
-import collections
 import inspect
 import importlib
 import sys
 
-
 DOCSTRING_SEPARATOR = '    \"\"\"\n'
-FORMAT = """{idiom_heading}{title}
+DEFINE = 'def {name}():\n'
+FORMAT = """#### {title}
+
 {summary}
 
-{code_heading} Harmful
+###### Harmful
 
 ~~~~{{.python}}
 {harmful}
 ~~~~
 
-{code_heading} Idiomatic
+###### Idiomatic
 
 ~~~~{{.python}}
 {idiomatic}
@@ -25,47 +25,48 @@ FORMAT = """{idiom_heading}{title}
 """
 
 
-def strip_lines_from_test_function(lines):
-    # skip 'def test_...'
-    start = 1
+def strip_lines_from_test_function(lines, code_object):
+    """Strip docstrings and test assertions from source"""
 
-    if lines[1] == DOCSTRING_SEPARATOR:
-        start = lines.index(DOCSTRING_SEPARATOR, 2) + 1
+    start = lines.index(DEFINE.format(name=code_object.__name__)) + 1
+    if DOCSTRING_SEPARATOR in lines:
+        index = lines.index(DOCSTRING_SEPARATOR, start) + 1
+        start = lines.index(DOCSTRING_SEPARATOR, index) + 1
 
-    return ''.join(lines[start:])
+    return ''.join([line for line in lines[start:] if 'assert' not in line])
 
 
-def get_heading_prefix(path, importance=0):
-    default_heading_level = 3 + os.path.relpath(path).count('/')
-    return '#' * (default_heading_level - importance)
+
+def get_heading_prefix(path):
+    return '#' * os.path.relpath(path).count('/')
+
+
+def should_include_line_break(path):
+    return os.path.relpath(path).count('/') <= 1
 
 
 def write_title(filename, output_handle):
-    title_heading_prefix = get_heading_prefix(filename, importance=1)
+    title_heading_prefix = get_heading_prefix(filename)
     with open(filename, 'r') as init_file:
         init_documentation = init_file.read().replace('\"', '')
-    output_handle.write(title_heading_prefix + init_documentation)
+    output_handle.write(title_heading_prefix + init_documentation + '\n')
 
 
 def get_relevant_code_lines(code_object):
     source_lines, _ = inspect.getsourcelines(code_object)
-    return strip_lines_from_test_function(source_lines)
+    return strip_lines_from_test_function(source_lines, code_object)
 
 
 def write_idiom(output_handle, filename):
     as_module_name = os.path.splitext(filename)[0].replace('/', '.')
     module = importlib.machinery.SourceFileLoader(
         as_module_name, filename).load_module(as_module_name)
-    idiom_heading = get_heading_prefix(filename)
-    code_heading = get_heading_prefix(filename, importance=-1)
     title, _, summary = inspect.getdoc(module).partition('\n')
     idiomatic = get_relevant_code_lines(module.test_idiomatic)
     harmful = get_relevant_code_lines(module.test_harmful)
 
-    output_handle.write(FORMAT.format(
-        idiom_heading=idiom_heading, title=title,
-        summary=summary, code_heading=code_heading,
-        harmful=harmful, idiomatic=idiomatic))
+    output_handle.write(FORMAT.format( title=title,
+        summary=summary, harmful=harmful, idiomatic=idiomatic))
 
 
 def write_section(section_name):

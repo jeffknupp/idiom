@@ -8,8 +8,7 @@ In the Harmful code below, what happens if ```some_function_that_throws_exceptio
 
 import inspect
 import warnings
-from nose.tools.trivial import assert_false
-from nose.tools.nontrivial import raises, with_setup
+from nose.tools.trivial import assert_false, assert_raises
 
 class WarningException(Exception):
     pass
@@ -23,21 +22,17 @@ def some_function_that_throws_exceptions(line):
 warnings.showwarning = file_warning
 path_to_file = inspect.getfile(inspect.currentframe())
 
-@raises(Exception)
 def test_idiomatic():
+    with assert_raises(Exception):
+        with open(path_to_file, 'r') as file_handle:
+            for line in file_handle:
+                if some_function_that_throws_exceptions(line):
+                    print('No! An Exception!')
+        # No need to explicitly call 'close'. Handled by the File context manager
 
-    with open(path_to_file, 'r') as file_handle:
-        for line in file_handle:
+def test_harmful():
+    with assert_raises(Exception), assert_raises(WarningException):
+        file_handle = open(path_to_file, 'r')
+        for line in file_handle.readlines():
             if some_function_that_throws_exceptions(line):
                 print('No! An Exception!')
-    # No need to explicitly call 'close'. Handled by the File context manager
-
-
-
-@raises(Exception, WarningException)
-def test_harmful():
-
-    file_handle = open(path_to_file, 'r')
-    for line in file_handle.readlines():
-        if some_function_that_throws_exceptions(line):
-            print('No! An Exception!')
