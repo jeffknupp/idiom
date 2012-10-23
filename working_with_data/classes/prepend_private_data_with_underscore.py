@@ -23,3 +23,11 @@ Before, I hinted that the single and double underscore prefix were more than mer
 fact that prepending two underscore to an attribute name invokes Python's name mangling. This has the effect of
 making it far less likely somone who subclasses your class with inadvertently replace your class's attribute with something unintended.
 If ```Foo``` is a class,  the definintion ```def __bar()``` will be 'mangled' to _classname__attributename.
+"""
+
+def test_idiomatic():
+    pass
+
+
+def test_harmful():
+    pass

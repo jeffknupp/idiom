@@ -28,56 +28,64 @@ FORMAT = """#### {title}
 def strip_lines_from_test_function(lines, code_object):
     """Strip docstrings and test assertions from source"""
 
+    # Begin after the function definition 'def ...'
     start = lines.index(DEFINE.format(name=code_object.__name__)) + 1
     if DOCSTRING_SEPARATOR in lines:
         index = lines.index(DOCSTRING_SEPARATOR, start) + 1
         start = lines.index(DOCSTRING_SEPARATOR, index) + 1
 
+    # Strip out any assert_* lines, which are used for internal testing.
     return ''.join([line for line in lines[start:] if 'assert' not in line])
 
 
-
 def get_heading_prefix(path):
+    """Return the Markdown header string based on the
+    depth of the path. This allows nested topics to be
+    properly added as subtopics of their parent.
+    """
     return '#' * os.path.relpath(path).count('/')
 
 
-def should_include_line_break(path):
-    return os.path.relpath(path).count('/') <= 1
-
-
-def write_title(filename, output_handle):
+def get_formatted_title(path):
+    """Return the title of a new section given the path to the section"""
+    filename = os.path.join(path, '__init__.py')
     title_heading_prefix = get_heading_prefix(filename)
     with open(filename, 'r') as init_file:
         init_documentation = init_file.read().replace('\"', '')
-    output_handle.write(title_heading_prefix + init_documentation + '\n')
+    return title_heading_prefix + init_documentation + '\n'
 
 
 def get_relevant_code_lines(code_object):
+    """Return the code of a code object stripped of commenting
+    and documentation"""
     source_lines, _ = inspect.getsourcelines(code_object)
     return strip_lines_from_test_function(source_lines, code_object)
 
 
-def write_idiom(output_handle, filename):
+def get_formatted_idiom(filename):
+    """Return the formatted text for a complete idiom given the path
+    to the Python file in which it resides."""
     as_module_name = os.path.splitext(filename)[0].replace('/', '.')
-    module = importlib.machinery.SourceFileLoader(
-        as_module_name, filename).load_module(as_module_name)
+    module = importlib.import_module(as_module_name)
     title, _, summary = inspect.getdoc(module).partition('\n')
     idiomatic = get_relevant_code_lines(module.test_idiomatic)
     harmful = get_relevant_code_lines(module.test_harmful)
 
-    output_handle.write(FORMAT.format( title=title,
-        summary=summary, harmful=harmful, idiomatic=idiomatic))
+    return (FORMAT.format( title=title, summary=summary, harmful=harmful, idiomatic=idiomatic))
 
 
-def write_section(section_name):
+def write_section(section_name, output_file_name):
+    """Append a complete idiom 'chapter' given a specific section
+    name"""
     section_path = os.path.join(os.getcwd(), section_name)
-    for root, dirnames, filenames in os.walk(section_path):
-        for filename in fnmatch.filter(filenames, '*.py'):
-            full_path = os.path.join(root, filename)
-            if filename == '__init__.py':
-                write_title(full_path, output_handle)
-            else:
-                write_idiom(output_handle, full_path)
+    with open(output_file_name, 'a') as output_handle:
+        for root, dirnames, filenames in os.walk(section_path):
+            if '__pycache__' in root:
+                continue
+            output_handle.write(get_formatted_title(root))
+            for filename in fnmatch.filter(filenames, '[a-z]*.py'):
+                relative_path = os.path.join(os.path.relpath(root), filename)
+                output_handle.write(get_formatted_idiom(relative_path))
 
 if __name__ == '__main__':
     section_order = ['control_structures',
@@ -89,6 +97,5 @@ if __name__ == '__main__':
                      'working_with_data']
 
     output_file_name = sys.argv[1]
-    with open(output_file_name, 'w') as output_handle:
-        for section in section_order:
-            write_section(section)
+    for section in section_order:
+        write_section(section, output_file_name)
