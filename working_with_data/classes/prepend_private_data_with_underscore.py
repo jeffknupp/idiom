@@ -26,87 +26,50 @@ making it far less likely somone who subclasses your class with inadvertently re
 If ```Foo``` is a class,  the definintion ```def __bar()``` will be 'mangled' to _classname__attributename.
 """
 
-from nose.tools.trivial import assert_raises
+from nose.tools.trivial import assert_raises, assert_equals
 
 def test_harmful():
 
-    class User():
-        Root, Normal = 0, 1
+    class Mapping:
+        def __init__(self, iterable):
+            self.items_list = []
+            self.update(iterable)
 
-        def __init__(self, name, id_number):
-            self.name = name
-            self.id_number = id_number
-            self.privledge = self.calculate_priveledges()
+        def update(self, iterable):
+            for item in iterable:
+                self.items_list.append(item)
 
-        def calculate_priveledges(self):
-            if self.id_number == 0:
-                return self.Root
-            else:
-                return self.Normal
+    class MappingSubclass(Mapping):
 
-        def can_deploy_software(self):
-            return self.privledge == self.Root
-
-    # ... and later ...
-
-    class SuperUser(User):
-        Admin, Developer = 2, 3
-
-        def calculate_priveledges(self, id_number, user_level):
-            if user_level > 0:
-                if id_number < 10:
-                    return self.Admin
-                else:
-                    return self.Developer
-            else:
-                return super(SuperUser, self).calculate_priveledges(id_number)
-
-        def can_erase_filesystem(self):
-            return self.privledge in ('Root', 'Admin', 'Developer')
+        def update(self, keys, values):
+            # provides new signature for update()
+            for item in zip(keys, values):
+                self.items_list.append(item)
 
     with assert_raises(TypeError):
-        jeff = SuperUser('Jeff', 0)
-        print (jeff.can_erase_filesystem())
-
+        mapping = MappingSubclass([0, 1, 2])
 
 def test_idiomatic():
 
-    class User():
-        Root, Normal = 0, 1
+    class Mapping:
+        def __init__(self, iterable):
+            self.items_list = []
+            self.__update(iterable)
 
-        def __init__(self, name, id_number):
-            self.name = name
-            self.id_number = id_number
-            self.privledge = self.__calculate_priveledges(id_number)
+        def update(self, iterable):
+            for item in iterable:
+                self.items_list.append(item)
 
-        def __calculate_priveledges(self, id_number):
-            if id_number == 0:
-                return self.Root
-            else:
-                return self.Normal
+        __update = update   # private copy of original update() method
 
-        calculate_priveledges = __calculate_priveledges
+    class MappingSubclass(Mapping):
 
-        def can_deploy_software(self):
-            return self.privledge == self.Root
+        def update(self, keys, values):
+            # provides new signature for update()
+            # but does not break __init__()
+            for item in zip(keys, values):
+                self.items_list.append(item)
 
-    # ... and later ...
-
-    class SuperUser(User):
-
-        Admin, Developer = 2, 3
-
-        def calculate_priveledges(self, id_number, user_level):
-            if user_level > 0:
-                if id_number < 10:
-                    return self.Admin
-                else:
-                    return self.Developer
-            else:
-                return super(SuperUser, self).calculate_priveledges(id_number)
-
-        def can_deploy_software(self):
-            return self.privledge in (self.Root, self.Admin, self.Developer)
-
-    jeff = SuperUser('Jeff', 1)
-    print (jeff.can_deploy_software())
+    mapping = MappingSubclass(range(3))
+    mapping.update(mapping.items_list, ['zero', 'one', 'two'])
+    assert_equals(mapping.items_list, [0, 1, 2, (0, 'zero'), (1, 'one'), (2, 'two')])
