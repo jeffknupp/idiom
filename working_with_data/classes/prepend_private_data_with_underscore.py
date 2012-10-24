@@ -26,64 +26,32 @@ making it far less likely somone who subclasses your class with inadvertently re
 If ```Foo``` is a class,  the definintion ```def __bar()``` will be 'mangled' to _classname__attributename.
 """
 
+from nose.tools.trivial import assert_raises
+
 def test_harmful():
 
     class User():
-        self.Root, self.Normal = 0, 1
+        Root, Normal = 0, 1
+
         def __init__(self, name, id_number):
             self.name = name
             self.id_number = id_number
-            self.privledge = self.__calculate_priveledges()
+            self.privledge = self.calculate_priveledges()
 
         def calculate_priveledges(self):
             if self.id_number == 0:
-                return Root
-            else:
-                return Normal
-
-    # ... and later ...
-
-    class SuperUser(User):
-        self.Admin, self.Developer = 2, 3
-        def calculate_priveledges(self, user_level):
-            if user_level > 0:
-                if id_number < 10:
-                    return Admin
-                else:
-                    return Developer
-            else:
-                return super(SuperUser, self).calculate_priveledges(id_number)
-
-        def can_erase_filesystem(self):
-            return self.privledge in ('Root', 'Admin', 'Developer')
-
-    jeff = SuperUser('Jeff', 0)
-    print (jeff.get_priveledges())
-
-
-def test_idiomatic():
-
-    class User():
-        self.Root, self.Normal = 0, 1
-
-        def __init__(self, name, id_number):
-            self.name = name
-            self.id_number = id_number
-            if self.privledge = self.__calculate_priveledges(id_number)
-
-        def calculate_priveledges(self, id_number):
-            if id_number == 0:
                 return self.Root
             else:
                 return self.Normal
 
-        __calculate_priveledges = calculate_priveledges
+        def can_deploy_software(self):
+            return self.privledge == self.Root
 
     # ... and later ...
 
     class SuperUser(User):
+        Admin, Developer = 2, 3
 
-        self.Admin, self.Developer = 2, 3
         def calculate_priveledges(self, id_number, user_level):
             if user_level > 0:
                 if id_number < 10:
@@ -91,12 +59,54 @@ def test_idiomatic():
                 else:
                     return self.Developer
             else:
-                return super(SuperUser, self).get_priveledges(id_number)
-        def
+                return super(SuperUser, self).calculate_priveledges(id_number)
 
         def can_erase_filesystem(self):
             return self.privledge in ('Root', 'Admin', 'Developer')
 
+    with assert_raises(TypeError):
+        jeff = SuperUser('Jeff', 0)
+        print (jeff.can_erase_filesystem())
+
+
+def test_idiomatic():
+
+    class User():
+        Root, Normal = 0, 1
+
+        def __init__(self, name, id_number):
+            self.name = name
+            self.id_number = id_number
+            self.privledge = self.__calculate_priveledges(id_number)
+
+        def __calculate_priveledges(self, id_number):
+            if id_number == 0:
+                return self.Root
+            else:
+                return self.Normal
+
+        calculate_priveledges = __calculate_priveledges
+
+        def can_deploy_software(self):
+            return self.privledge == self.Root
+
+    # ... and later ...
+
+    class SuperUser(User):
+
+        Admin, Developer = 2, 3
+
+        def calculate_priveledges(self, id_number, user_level):
+            if user_level > 0:
+                if id_number < 10:
+                    return self.Admin
+                else:
+                    return self.Developer
+            else:
+                return super(SuperUser, self).calculate_priveledges(id_number)
+
+        def can_deploy_software(self):
+            return self.privledge in (self.Root, self.Admin, self.Developer)
 
     jeff = SuperUser('Jeff', 1)
-    print (jeff.calculate_priveledges(1, 10))
+    print (jeff.can_deploy_software())
