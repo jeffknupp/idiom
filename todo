@@ -4,7 +4,7 @@ set comprehension vs list comprehension
 namedtuples
 +++underscore for variables not used
 +++rest for unpacking lists
-commenting with """
+---commenting with """ (in PEP8)
 ---use list() and dict() instead of [] and {} // IDIOMATIC?
 property decorator for classes
 __repr__ for interpreter readable representation of class
