@@ -43,23 +43,39 @@ def test_harmful():
 
     class Baz(Foo):
         def get_value(self, some_new_parameter):
+            """Since 'get_value' is called from the base class's
+            __init__ method and the base class definition doesn't
+            take a parameter, trying to create a Baz instance will fail
+
+            """
             pass
 
     class Qux(Foo):
+        """We aren't aware of Foo's internals, and we innocently
+        create an instance attribute named 'id' and set it to 42. This
+        overwrites Foo's id attribute and we inadvertently blow up the earth.
+
+        """
         def __init__(self):
             super(Qux, self).__init__()
             self.id = 42 # No relation to Foo's id, purely coincidental
 
 
+    q = Qux()
     assert_raises(TypeError, Baz)
-    assert_true(Qux().should_destroy_earth())
+    assert_true(q.should_destroy_earth())
+    assert_equal(q.id, 42)
 
 def test_idiomatic():
 
     class Foo():
         def __init__(self):
+            """Since 'id' is of vital importance to us, we don't want a
+            derived class accidentally overwriting it. We'll prepend
+            with double underscores to introduce name mangling.
+            """
             self.__id = 8
-            self.__value = self.__get_value()
+            self.value = self.__get_value() # Call our 'private copy'
 
         def get_value(self):
             pass
@@ -67,20 +83,32 @@ def test_idiomatic():
         def should_destroy_earth(self):
             return self.__id == 42
 
+        # Here, we're storing an 'private copy' of get_value,
+        # and assigning it to '__get_value'. Even if a derived class
+        # overrides get_value is a way incompatible with ours, we're fine
         __get_value = get_value
 
 
-    class Baz(Foo):
 
+    class Baz(Foo):
         def get_value(self, some_new_parameter):
             pass
 
     class Qux(Foo):
         def __init__(self):
+            """Now when we set 'id' to 42, it's not the same 'id' that
+            'should_destroy_earth' is concerned with. In fact, if you inspect
+            a Qux object, you'll find it doesn't have an __id attribute. So we
+            can't mistakenly change Foo's __id attribute even
+            if we wanted to.
+
+            """
             self.id = 42 # No relation to Foo's id, purely coincidental
             super(Qux, self).__init__()
 
 
+    q = Qux()
     assert_true(Baz())
-    assert_equal(Qux().id, 42)
-    assert_false(Qux().should_destroy_earth())
+    assert_equal(q.id, 42)
+    assert_false(q.should_destroy_earth())
+    assert_raises(AttributeError, getattr, q, '__id')
