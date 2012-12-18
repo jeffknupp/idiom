@@ -1,11 +1,11 @@
 +++UPPER_CASE for global variables
 set comprehension vs list comprehension
-single underscore for 'private' data/functions
++++single underscore for 'private' data/functions
 namedtuples
 +++underscore for variables not used
 +++rest for unpacking lists
-commenting with """
-use list() and dict() instead of [] and {}
+---commenting with """ (in PEP8)
+---use list() and dict() instead of [] and {} // IDIOMATIC?
 property decorator for classes
 __repr__ for interpreter readable representation of class
 +++use __str__ for human readable representation of class
@@ -14,7 +14,7 @@ default arguments
 returning tuples from functions
 +++chaining string functions ( my_string.strip().replace('/', ' ') )
 ternary statement ( value = True if thing else False
-avoid using lists or dictionaries as default values in functions
++++avoid using lists or dictionaries as default values in functions
 +++string formatting using 'format()'
 HALF DONE os.path to work with files and directories
 HALF DONE else in for loop
@@ -31,3 +31,4 @@ don't use from package import *
 use from package import (long, list, of, things, to, import) to break imports on
     lines
 use try in import statement to check if package is available
+is None vs ==

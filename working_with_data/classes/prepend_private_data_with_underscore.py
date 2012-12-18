@@ -60,7 +60,6 @@ def test_harmful():
             super(Qux, self).__init__()
             self.id = 42 # No relation to Foo's id, purely coincidental
 
-
     q = Qux()
     assert_raises(TypeError, Baz)
     assert_true(q.should_destroy_earth())
@@ -105,7 +104,6 @@ def test_idiomatic():
             """
             self.id = 42 # No relation to Foo's id, purely coincidental
             super(Qux, self).__init__()
-
 
     q = Qux()
     assert_true(Baz())
