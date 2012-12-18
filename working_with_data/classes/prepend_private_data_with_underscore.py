@@ -1,5 +1,5 @@
 """
-Prepend 'private' class members with a single underscore
+Use underscores in function and variable names to help mark "private" data
 
 All attributes of a class, be they data or functions, are inherently "public" in Python.
 A client is free to add attributes to a class after it's been defined. In addition,
@@ -26,77 +26,61 @@ making it far less likely somone who subclasses your class with inadvertently re
 If ```Foo``` is a class,  the definintion ```def __bar()``` will be 'mangled' to _classname__attributename.
 """
 
+from nose.tools.trivial import assert_true, assert_false, assert_raises, assert_equal
+
 def test_harmful():
 
-    class User():
-        self.Root, self.Normal = 0, 1
-        def __init__(self, name, id_number):
-            self.name = name
-            self.id_number = id_number
-            self.privledge = self.__calculate_priveledges()
+    class Foo():
+        def __init__(self):
+            self.id = 8
+            self.value = self.get_value()
 
-        def calculate_priveledges(self):
-            if self.id_number == 0:
-                return Root
-            else:
-                return Normal
+        def get_value(self):
+            pass
 
-    # ... and later ...
+        def should_destroy_earth(self):
+            return self.id == 42
 
-    class SuperUser(User):
-        self.Admin, self.Developer = 2, 3
-        def calculate_priveledges(self, user_level):
-            if user_level > 0:
-                if id_number < 10:
-                    return Admin
-                else:
-                    return Developer
-            else:
-                return super(SuperUser, self).calculate_priveledges(id_number)
+    class Baz(Foo):
+        def get_value(self, some_new_parameter):
+            pass
 
-        def can_erase_filesystem(self):
-            return self.privledge in ('Root', 'Admin', 'Developer')
+    class Qux(Foo):
+        def __init__(self):
+            super(Qux, self).__init__()
+            self.id = 42 # No relation to Foo's id, purely coincidental
 
-    jeff = SuperUser('Jeff', 0)
-    print (jeff.get_priveledges())
 
+    assert_raises(TypeError, Baz)
+    assert_true(Qux().should_destroy_earth())
 
 def test_idiomatic():
 
-    class User():
-        self.Root, self.Normal = 0, 1
+    class Foo():
+        def __init__(self):
+            self.__id = 8
+            self.__value = self.__get_value()
 
-        def __init__(self, name, id_number):
-            self.name = name
-            self.id_number = id_number
-            if self.privledge = self.__calculate_priveledges(id_number)
+        def get_value(self):
+            pass
 
-        def calculate_priveledges(self, id_number):
-            if id_number == 0:
-                return self.Root
-            else:
-                return self.Normal
+        def should_destroy_earth(self):
+            return self.__id == 42
 
-        __calculate_priveledges = calculate_priveledges
-
-    # ... and later ...
-
-    class SuperUser(User):
-
-        self.Admin, self.Developer = 2, 3
-        def calculate_priveledges(self, id_number, user_level):
-            if user_level > 0:
-                if id_number < 10:
-                    return self.Admin
-                else:
-                    return self.Developer
-            else:
-                return super(SuperUser, self).get_priveledges(id_number)
-        def
-
-        def can_erase_filesystem(self):
-            return self.privledge in ('Root', 'Admin', 'Developer')
+        __get_value = get_value
 
 
-    jeff = SuperUser('Jeff', 1)
-    print (jeff.calculate_priveledges(1, 10))
+    class Baz(Foo):
+
+        def get_value(self, some_new_parameter):
+            pass
+
+    class Qux(Foo):
+        def __init__(self):
+            self.id = 42 # No relation to Foo's id, purely coincidental
+            super(Qux, self).__init__()
+
+
+    assert_true(Baz())
+    assert_equal(Qux().id, 42)
+    assert_false(Qux().should_destroy_earth())
