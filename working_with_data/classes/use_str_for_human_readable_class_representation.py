@@ -25,7 +25,7 @@ def test_idiomatic():
 def test_harmful():
     """
     >>> test_harmful()
-    <...Point object at...>
+    <...Point ... at...>
     """
     class Point():
         def __init__(self, x, y):
