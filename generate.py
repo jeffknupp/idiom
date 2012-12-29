@@ -74,13 +74,18 @@ def get_formatted_idiom(filename):
     return (FORMAT.format( title=title, summary=summary, harmful=harmful, idiomatic=idiomatic))
 
 
-def write_section(section_name, output_file_name):
+def write_section(section_name, version, output_file_name):
     """Append a complete idiom 'chapter' given a specific section
     name"""
     section_path = os.path.join(os.getcwd(), section_name)
-    with open(output_file_name, 'a') as output_handle:
+    versioned_output_filename = '{}_{}.md'.format(output_file_name, version) 
+    version_directory_name = version + 'only'
+    with open(versioned_output_filename, 'a') as output_handle:
+        
         for root, dirnames, filenames in os.walk(section_path):
             if '__pycache__' in root:
+                continue
+            if 'only' in root and root != version_directory_name:
                 continue
             output_handle.write(get_formatted_title(root))
             for filename in fnmatch.filter(filenames, '[a-z]*.py'):
@@ -96,6 +101,7 @@ if __name__ == '__main__':
                      'script_writing',
                      'working_with_data']
 
-    output_file_name = sys.argv[1]
+    version = sys.argv[1]
+    output_file_name = sys.argv[2]
     for section in section_order:
-        write_section(section, output_file_name)
+        write_section(section, version, output_file_name)
