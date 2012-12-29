@@ -22,7 +22,7 @@ def test_idiomatic():
     """
     my_container = ['Larry', 'Moe', 'Curly']
     for index, element in enumerate(my_container):
-        print (index, element)
+        print ('{} {}'.format(index, element))
 
 
 def test_harmful():
@@ -35,5 +35,5 @@ def test_harmful():
     my_container = ['Larry', 'Moe', 'Curly']
     index = 0
     for element in my_container:
-        print (index, element)
+        print ('{} {}'.format(index, element))
         index += 1
