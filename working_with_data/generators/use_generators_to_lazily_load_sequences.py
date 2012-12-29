@@ -1,5 +1,5 @@
 """
-Use generators to lazily load iterable sequences
+Use generators to lazily load infinite sequences
 
 Often, it's useful to provide a way to iterate over a sequence that's essientially infinite. Other times, you want need
 to provide an interface to a sequence that's incredibly expensive to calculate, and you don't want your user sitting
