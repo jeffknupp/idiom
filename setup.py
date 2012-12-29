@@ -9,5 +9,6 @@ setup(name='Writing Idiomatic Python',
       author_email='jeff@jeffknupp.com',
       url='http://www.jeffknupp.com',
       packages=['control_structures', 'formatting', 'functions', 'managing_resources', 'recipes',
-                'script_writing', 'working_with_data']
+                'script_writing', 'working_with_data'],
+      scripts=['generate.py'],
       )
