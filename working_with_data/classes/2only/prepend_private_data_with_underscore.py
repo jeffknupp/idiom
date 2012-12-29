@@ -30,7 +30,7 @@ from nose.tools.trivial import assert_true, assert_false, assert_raises, assert_
 
 def test_harmful():
 
-    class Foo():
+    class Foo(object):
         def __init__(self):
             self.id = 8
             self.value = self.get_value()
@@ -67,7 +67,7 @@ def test_harmful():
 
 def test_idiomatic():
 
-    class Foo():
+    class Foo(object):
         def __init__(self):
             """Since 'id' is of vital importance to us, we don't want a
             derived class accidentally overwriting it. We'll prepend
