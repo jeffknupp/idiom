@@ -4,15 +4,12 @@ Unlike the ```main()``` function available in some languages, Python has no buil
 """
 
 import sys
+from nose.tools.trivial import assert_equals
 
 sys.argv = ['dummy', '4', '2']
 __name__ = '__main__'
 
 def test_idiomatic():
-    """
-    >>> test_idiomatic()
-    2.0
-    """
     import sys
     import os
 
@@ -23,13 +20,11 @@ def test_idiomatic():
         first_number = float(sys.argv[1])
         second_number = float(sys.argv[2])
         if second_number != '0':
-            print(divide(first_number, second_number))
+            output = divide(first_number, second_number)
+
+    assert_equals(output, 2.0)
 
 def test_harmful():
-    """
-    >>> test_harmful()
-    2.0
-    """
     import sys
     import os
 
@@ -40,4 +35,7 @@ def test_harmful():
         return a/b
 
     if SECOND_NUMBER != '0':
-        print(divide(FIRST_NUMBER, SECOND_NUMBER))
+        output = divide(FIRST_NUMBER, SECOND_NUMBER)
+
+
+    assert_equals(output, 2.0)

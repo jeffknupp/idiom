@@ -4,24 +4,12 @@ Programmers coming languages lacking a for_each style construct are used to iter
 """
 
 def test_idiomatic():
-    """
-    >>> test_idiomatic()
-    Larry
-    Moe
-    Curly
-    """
     my_list = ['Larry', 'Moe', 'Curly']
     for element in my_list:
         print (element)
 
 
 def test_harmful():
-    """
-    >>> test_harmful()
-    Larry
-    Moe
-    Curly
-    """
     my_list = ['Larry', 'Moe', 'Curly']
     index = 0
     while index < len(my_list):
