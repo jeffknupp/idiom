@@ -1,1 +1,1 @@
-Python 2.7 Only
+"""Python 2.7 Only"""
