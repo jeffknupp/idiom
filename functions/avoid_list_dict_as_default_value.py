@@ -23,9 +23,9 @@ def test_idiomatic():
     # [2]
     # [3]
 
-    assert_equals(f(1), [1])
-    assert_equals(f(2), [2])
-    assert_equals(f(3), [3])
+    assert f(1) == [1]
+    assert f(2) == [2]
+    assert f(3) == [3]
 
 def test_harmful():
     # The default value [of a function] is evaluated only once. This makes a difference when the default is a mutable object such as a list, dictionary, or instances of most classes. For example, the following function accumulates the arguments passed to it on subsequent calls.
@@ -44,6 +44,6 @@ def test_harmful():
     # [1, 2]
     # [1, 2, 3]
 
-    assert_equals(f(1), [1, 2, 3, 1])
-    assert_equals(f(2), [1, 2, 3, 1, 2])
-    assert_equals(f(3), [1, 2, 3, 1, 2, 3])
+    assert f(1), [1, 2, 3 == 1]
+    assert f(2), [1, 2, 3, 1 == 2]
+    assert f(3), [1, 2, 3, 1, 2 == 3]

@@ -18,7 +18,7 @@ def test_idiomatic():
     uptime_in_seconds = 60 * 60 * 24
     display_uptime(uptime_in_seconds)
 
-    assert_equals(display_uptime(uptime_in_seconds), 'The process was up 100% of the day')
+    assert display_uptime(uptime_in_seconds) == 'The process was up 100% of the day'
 def test_harmful():
     seconds_in_a_day = 60 * 60 * 24
     # ...
@@ -31,4 +31,4 @@ def test_harmful():
     uptime_in_seconds = 60 * 60 * 24
     display_uptime(uptime_in_seconds)
 
-    assert_equals(display_uptime(uptime_in_seconds), 'The process was up 100% of the day')
+    assert display_uptime(uptime_in_seconds) == 'The process was up 100% of the day'

@@ -20,7 +20,7 @@ def test_idiomatic():
 
     # Prints '1, 2'
 
-    assert_equals(str(p), '1, 2')
+    assert str(p), '1 == 2'
 
 
 def test_harmful():

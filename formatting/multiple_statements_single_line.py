@@ -23,11 +23,11 @@ def test_idiomatic():
         rewrite_code()
         make_it_more_readable()
 
-    assert_equals(rewrite_code_, True)
-    assert_equals(make_it_more_readable_, True)
+    assert rewrite_code_ == True
+    assert make_it_more_readable_ == True
 
 def test_harmful():
     if this_is_bad_code: rewrite_code(); make_it_more_readable();
 
-    assert_equals(rewrite_code_, True)
-    assert_equals(make_it_more_readable_, True)
+    assert rewrite_code_ == True
+    assert make_it_more_readable_ == True

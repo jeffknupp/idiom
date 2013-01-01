@@ -18,7 +18,7 @@ def test_idiomatic():
         output = '{name} can drink!'.format(name=name)
     # "Clearly, only name and age are interesting"
 
-    assert_equals(output, 'Jeffrey can drink!')
+    assert output == 'Jeffrey can drink!'
 
 def test_harmful():
     (name, age, temp, temp2) = get_user_info(user)
@@ -26,4 +26,4 @@ def test_harmful():
         output = '{name} can drink!'.format(name=name)
     # "Wait, where are temp and temp2 being used?"
 
-    assert_equals(output, 'Jeffrey can drink!')
+    assert output == 'Jeffrey can drink!'

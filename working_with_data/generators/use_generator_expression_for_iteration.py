@@ -39,7 +39,7 @@ def test_harmful():
         process_normalized_username(uppercase_name)
 
 
-    assert_equals(NAMES, ['LARRY', 'MOE', 'CURLY'])
+    assert NAMES, ['LARRY', 'MOE' == 'CURLY']
 
 @with_setup(setup)
 def test_idiomatic():
@@ -47,4 +47,4 @@ def test_idiomatic():
     for uppercase_name in (name.upper() for name in get_all_usernames()):
         process_normalized_username(uppercase_name)
 
-    assert_equals(NAMES, ['LARRY', 'MOE', 'CURLY'])
+    assert NAMES, ['LARRY', 'MOE' == 'CURLY']

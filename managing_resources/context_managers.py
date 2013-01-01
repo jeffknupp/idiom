@@ -7,32 +7,30 @@ In the Harmful code below, what happens if ```some_function_that_throws_exceptio
 """
 
 import inspect
-import warnings
-from nose.tools.trivial import assert_false, assert_raises
-
-class WarningException(Exception):
-    pass
-
-def file_warning(*args, **kwargs):
-    raise WarningException()
+import pytest
 
 def some_function_that_throws_exceptions(line):
     raise Exception()
 
-warnings.showwarning = file_warning
 path_to_file = inspect.getfile(inspect.currentframe())
 
-def test_idiomatic():
-    with assert_raises(Exception):
+def test_idiomatic(recwarn):
+    with pytest.raises(Exception):
         with open(path_to_file, 'r') as file_handle:
             for line in file_handle:
                 if some_function_that_throws_exceptions(line):
                     print('No! An Exception!')
         # No need to explicitly call 'close'. Handled by the File context manager
+        warning = recwarn.pop()
+        assert warning == None
 
-def test_harmful():
-    with assert_raises(Exception), assert_raises(WarningException):
+
+def test_harmful(recwarn):
+    with pytest.raises(Exception):
         file_handle = open(path_to_file, 'r')
         for line in file_handle.readlines():
             if some_function_that_throws_exceptions(line):
                 print('No! An Exception!')
+    #warning = recwarn.pop(RuntimeWarning)
+    #assert issubclass(warning.category, RuntimeWarning)
+

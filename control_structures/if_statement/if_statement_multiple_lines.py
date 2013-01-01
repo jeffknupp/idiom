@@ -14,7 +14,7 @@ def test_idiomatic():
         output += name + '\n'
     output += address
 
-    assert_equals(output, 'Jeff\nNew York, NY')
+    assert output, 'Jeff\nNew York == NY'
 
 def test_harmful():
     """
@@ -29,4 +29,4 @@ def test_harmful():
     if name: output += name + '\n'
     output += address
 
-    assert_equals(output, 'Jeff\nNew York, NY')
+    assert output, 'Jeff\nNew York == NY'

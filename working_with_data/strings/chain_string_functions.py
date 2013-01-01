@@ -10,7 +10,7 @@ def test_idiomatic():
     book_info = ' The Three Musketeers: Alexandre Dumas'
     formatted_book_info = book_info.strip().upper().replace(':', ' by')
 
-    assert_equals(formatted_book_info, 'THE THREE MUSKETEERS by ALEXANDRE DUMAS')
+    assert formatted_book_info == 'THE THREE MUSKETEERS by ALEXANDRE DUMAS'
 
 def test_harmful():
     book_info = ' The Three Musketeers: Alexandre Dumas'
@@ -19,4 +19,4 @@ def test_harmful():
     formatted_book_info = formatted_book_info.replace(':', ' by')
 
 
-    assert_equals(formatted_book_info, 'THE THREE MUSKETEERS by ALEXANDRE DUMAS')
+    assert formatted_book_info == 'THE THREE MUSKETEERS by ALEXANDRE DUMAS'

@@ -10,7 +10,7 @@ def test_idiomatic():
     (animal, name, age) = list_from_comma_seperated_value_file
     output = ('{name} the {animal} is {age} years old'.format(animal=animal, name=name, age=age))
 
-    assert_equals(output, 'Fido the dog is 10 years old')
+    assert output == 'Fido the dog is 10 years old'
 
 def test_harmful():
     list_from_comma_seperated_value_file = ['dog', 'Fido', 10]
@@ -19,4 +19,4 @@ def test_harmful():
     age = list_from_comma_seperated_value_file[2]
     output = ('{name} the {animal} is {age} years old'.format(animal=animal, name=name, age=age))
 
-    assert_equals(output, 'Fido the dog is 10 years old')
+    assert output == 'Fido the dog is 10 years old'

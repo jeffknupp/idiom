@@ -22,7 +22,7 @@ def test_idiomatic():
         if second_number != '0':
             output = divide(first_number, second_number)
 
-    assert_equals(output, 2.0)
+    assert output == 2.0
 
 def test_harmful():
     import sys
@@ -38,4 +38,4 @@ def test_harmful():
         output = divide(FIRST_NUMBER, SECOND_NUMBER)
 
 
-    assert_equals(output, 2.0)
+    assert output == 2.0

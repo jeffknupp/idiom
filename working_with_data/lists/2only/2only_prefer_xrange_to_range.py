@@ -18,7 +18,7 @@ def test_harmful():
             even_number = index
             break
 
-    assert_equals(even_number, 0)
+    assert even_number == 0
 
 def test_idiomatic():
     even_number = int()
@@ -27,4 +27,4 @@ def test_idiomatic():
             even_number = index
             break
 
-    assert_equals(even_number, 0)
+    assert even_number == 0
