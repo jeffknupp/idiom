@@ -14,23 +14,19 @@ def some_function_that_throws_exceptions(line):
 
 path_to_file = inspect.getfile(inspect.currentframe())
 
-def test_idiomatic(recwarn):
+def test_idiomatic():
     with pytest.raises(Exception):
         with open(path_to_file, 'r') as file_handle:
             for line in file_handle:
                 if some_function_that_throws_exceptions(line):
                     print('No! An Exception!')
         # No need to explicitly call 'close'. Handled by the File context manager
-        warning = recwarn.pop()
-        assert warning == None
 
 
-def test_harmful(recwarn):
+def test_harmful():
     with pytest.raises(Exception):
         file_handle = open(path_to_file, 'r')
         for line in file_handle.readlines():
             if some_function_that_throws_exceptions(line):
                 print('No! An Exception!')
-    #warning = recwarn.pop(RuntimeWarning)
-    #assert issubclass(warning.category, RuntimeWarning)
 
