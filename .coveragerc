@@ -1,0 +1,7 @@
+[run]
+omit=
+    .tox**
+    **/__init__.py
+    conftest.py
+    setup.py
+    generate.py
