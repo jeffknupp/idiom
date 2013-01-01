@@ -4,7 +4,7 @@ Unlike the ```main()``` function available in some languages, Python has no buil
 """
 
 import sys
-from nose.tools.trivial import assert_equals
+
 
 sys.argv = ['dummy', '4', '2']
 __name__ = '__main__'

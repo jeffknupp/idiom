@@ -26,7 +26,7 @@ making it far less likely somone who subclasses your class with inadvertently re
 If ```Foo``` is a class,  the definintion ```def __bar()``` will be 'mangled' to _classname__attributename.
 """
 
-from nose.tools.trivial import assert_true, assert_false, assert_raises, assert_equal
+import pytest
 
 def test_harmful():
 
@@ -61,9 +61,10 @@ def test_harmful():
             self.id = 42 # No relation to Foo's id, purely coincidental
 
     q = Qux()
-    assert_raises(TypeError, Baz)
-    assert_true(q.should_destroy_earth())
-    assert_equal(q.id, 42)
+    with pytest.raises(TypeError):
+        b = Baz()
+    assert q.should_destroy_earth()
+    assert q.id == 42
 
 def test_idiomatic():
 
@@ -106,7 +107,8 @@ def test_idiomatic():
             super(Qux, self).__init__()
 
     q = Qux()
-    assert_true(Baz())
-    assert_equal(q.id, 42)
-    assert_false(q.should_destroy_earth())
-    assert_raises(AttributeError, getattr, q, '__id')
+    assert Baz()
+    assert q.id == 42
+    assert not q.should_destroy_earth()
+    with pytest.raises(AttributeError):
+        getattr(q, '__id')

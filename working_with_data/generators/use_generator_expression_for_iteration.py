@@ -15,10 +15,11 @@ expression won't bat an eyelash.  A logical extension of the way generator expre
 work is that you can use a them on infinite sequences.
 """
 
-from nose.tools.trivial import assert_equals
-from nose.tools import with_setup
+
+import pytest
 
 
+@pytest.fixture(autouse=True)
 def setup():
     global NAMES
     NAMES = list()
@@ -32,7 +33,6 @@ def process_normalized_username(name):
     NAMES.append(name)
 
 
-@with_setup(setup)
 def test_harmful():
 
     for uppercase_name in [name.upper() for name in get_all_usernames()]:
@@ -41,7 +41,6 @@ def test_harmful():
 
     assert NAMES, ['LARRY', 'MOE' == 'CURLY']
 
-@with_setup(setup)
 def test_idiomatic():
 
     for uppercase_name in (name.upper() for name in get_all_usernames()):

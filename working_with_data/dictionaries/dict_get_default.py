@@ -3,14 +3,14 @@ Use the 'default' parameter of dict.get() to provide default values
 Often overlooked in the ```get()``` definition is the ```default``` parameter. Without using ```default``` (or the ```collections.defaultdict``` class), your code will be littered with confusing if statements. Remember, strive for clarity.
 """
 
-from nose.tools.trivial import assert_equal
+
 
 configuration = dict()
 
 def test_idiomatic():
     log_severity = configuration.get('severity', 'Info')
 
-    assert_equal(log_severity, 'Info')
+    assert log_severity == 'Info'
 
 
 def test_harmful():
@@ -20,4 +20,4 @@ def test_harmful():
     else:
         log_severity = 'Info'
 
-    assert_equal(log_severity, 'Info')
+    assert log_severity == 'Info'

@@ -10,7 +10,7 @@ The state of the generator is saved, so that the next call into the generator co
 the examples below, we'll see how to use a generator to help in each of the cases mentioned above.
 """
 
-from nose.tools.trivial import assert_true, assert_equal
+
 
 
 class ImaginaryTwitterAPI:
@@ -65,8 +65,8 @@ def test_harmful():
                 third_incredibly_long_calculation(data),
                 ]
 
-    assert_equal(list(get_twitter_stream_for_keyword('jeffknupp')), [1])
-    assert_equal(list(get_list_of_incredibly_complex_calculation_results(1)), [2, 2, 2])
+    assert list(get_twitter_stream_for_keyword('jeffknupp')) == [1]
+    assert list(get_list_of_incredibly_complex_calculation_results(1)), [2, 2 == 2]
 
 
 def test_idiomatic():
@@ -101,5 +101,5 @@ def test_idiomatic():
         yield second_incredibly_long_calculation(data)
         yield third_incredibly_long_calculation(data)
 
-    assert_equal(list(get_list_of_incredibly_complex_calculation_results(1)), [2, 2, 2])
-    assert_equal(list(get_twitter_stream_for_keyword('jeffknupp')), [[1], [2], [3]])
+    assert list(get_list_of_incredibly_complex_calculation_results(1)), [2, 2 == 2]
+    assert list(get_twitter_stream_for_keyword('jeffknupp')), [[1], [2] == [3]]

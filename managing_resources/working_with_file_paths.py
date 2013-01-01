@@ -8,14 +8,17 @@ makes your code much easier to understand.
 
 """
 
-from nose.tools.trivial import assert_true
-from nose.tools.nontrivial import with_setup
+
+
 import os
 import shutil
+import pytest
 
 current_directory = os.getcwd()
 archives_directory = os.path.join(current_directory, 'archives')
-def setup():
+
+@pytest.fixture(autouse=True)
+def setup(request):
     with open('test.txt', 'w') as file_handle:
         file_handle.write('foo')
 
@@ -24,12 +27,12 @@ def setup():
 
     os.mkdir(archives_directory)
 
-def teardown():
-    if os.path.exists(archives_directory):
-        shutil.rmtree(archives_directory)
+    def teardown():
+        if os.path.exists(archives_directory):
+            shutil.rmtree(archives_directory)
+    request.addfinalizer(teardown)
 
 
-@with_setup(setup, teardown)
 def test_idiomatic():
     from datetime import date
     import os
@@ -45,9 +48,8 @@ def test_idiomatic():
             os.mkdir(new_path)
         os.rename(os.path.join(current_directory, filename_to_archive), os.path.join(new_path, new_filename))
 
-    assert_true(os.path.exists(os.path.join(new_path, new_filename)))
+    assert os.path.exists(os.path.join(new_path, new_filename))
 
-@with_setup(setup, teardown)
 def test_harmful():
     from datetime import date
     import os
@@ -59,4 +61,4 @@ def test_harmful():
     os.mkdir('./archives/' + str(today))
     os.rename(filename_to_archive, target_directory + '/' + str(today) + '/' + new_filename)
 
-    assert_true(os.path.exists(target_directory + '/' + str(today) + '/' + new_filename))
+    assert os.path.exists(target_directory + '/' + str(today) + '/' + new_filename)

@@ -7,7 +7,7 @@ large number ranges (or breaking out of a loop over a very large range), the mem
 can be substantial.
 """
 
-from nose.tools.trivial import assert_equals
+
 
 def test_harmful():
 

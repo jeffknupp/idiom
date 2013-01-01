@@ -3,7 +3,7 @@ Use tuples to unpack data
 In Python, it is possible to 'unpack' data for multiple assignment. Those familiar with LISP may know this as 'desctructuring bind'.
 """
 
-from nose.tools.trivial import assert_equals
+
 
 def test_idiomatic():
     list_from_comma_seperated_value_file = ['dog', 'Fido', 10]

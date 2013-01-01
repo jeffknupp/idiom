@@ -5,7 +5,7 @@ Though not used often, Python's ```for``` loop can include an ```else``` clause.
 In the scenario below, we are running a report to check if any of the email addresses our users registered are malformed (users can register multiple addresses). The idiomatic version is more concise thanks to not having to deal with the ```has_malformed_email_address``` flag. What's more, *even if another programmer wasn't familiar with the ```for ... else``` idiom, our code is clear enough to teach them.*
 """
 
-from nose.tools.trivial import assert_equals
+
 
 class User():
     def __init__(self, name, email_list):

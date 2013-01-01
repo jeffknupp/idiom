@@ -3,7 +3,7 @@ Use all uppercase when declaring global constant values
 To distinguish constants defined at the module level (or global in a single script) from imported names, use all uppercase letters.
 """
 
-from nose.tools.trivial import assert_equals
+
 
 def test_idiomatic():
     SECONDS_IN_A_DAY = 60 * 60 * 24
