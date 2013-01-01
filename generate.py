@@ -24,6 +24,12 @@ FORMAT = """#### {title}
 
 """
 
+TITLE_BLOCK = """% Writing Idiomatic Python
+% Jeff Knupp
+% 2012
+
+"""
+
 
 def strip_lines_from_test_function(lines, code_object):
     """Strip docstrings and test assertions from source"""
@@ -74,21 +80,21 @@ def get_formatted_idiom(filename):
     return (FORMAT.format( title=title, summary=summary, harmful=harmful, idiomatic=idiomatic))
 
 
-def write_section(section_name, version, output_file_name):
+def write_section(section_name, version, versioned_output_filename):
     """Append a complete idiom 'chapter' given a specific section
     name"""
     section_path = os.path.join(os.getcwd(), section_name)
-    versioned_output_filename = '{}_{}.md'.format(output_file_name, version) 
     version_directory_name = version + 'only'
     with open(versioned_output_filename, 'a') as output_handle:
         
         for root, dirnames, filenames in os.walk(section_path):
             if '__pycache__' in root:
                 continue
-            if 'only' in root and root != version_directory_name:
+            if 'only' in root and os.path.split(root)[1] != version_directory_name:
                 continue
-            output_handle.write(get_formatted_title(root))
-            for filename in fnmatch.filter(filenames, '[a-z]*.py'):
+            elif 'only' not in root:
+                output_handle.write(get_formatted_title(root))
+            for filename in fnmatch.filter(filenames, '[23a-z]*.py'):
                 relative_path = os.path.join(os.path.relpath(root), filename)
                 output_handle.write(get_formatted_idiom(relative_path))
 
@@ -103,5 +109,8 @@ if __name__ == '__main__':
 
     version = sys.argv[1]
     output_file_name = sys.argv[2]
+    versioned_output_filename = '{}_{}.md'.format(output_file_name, version) 
+    with open(versioned_output_filename, 'w') as file_handle:
+        file_handle.write(TITLE_BLOCK)
     for section in section_order:
-        write_section(section, version, output_file_name)
+        write_section(section, version, versioned_output_filename)
