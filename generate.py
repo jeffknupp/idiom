@@ -6,17 +6,22 @@ import sys
 
 DOCSTRING_SEPARATOR = '    \"\"\"\n'
 DEFINE = 'def {name}():\n'
-FORMAT = """#### {title}
+NO_CODE_FORMAT = """### {title}
 
 {summary}
 
-###### Harmful
+"""
+FORMAT = """### {title}
+
+{summary}
+
+#### Harmful
 
 ~~~~{{.python}}
 {harmful}
 ~~~~
 
-###### Idiomatic
+#### Idiomatic
 
 ~~~~{{.python}}
 {idiomatic}
@@ -74,10 +79,13 @@ def get_formatted_idiom(filename):
     as_module_name = os.path.splitext(filename)[0].replace('/', '.')
     module = importlib.import_module(as_module_name)
     title, _, summary = inspect.getdoc(module).partition('\n')
-    idiomatic = get_relevant_code_lines(module.test_idiomatic)
-    harmful = get_relevant_code_lines(module.test_harmful)
+    try:
+        idiomatic = get_relevant_code_lines(module.test_idiomatic)
+        harmful = get_relevant_code_lines(module.test_harmful)
 
-    return (FORMAT.format( title=title, summary=summary, harmful=harmful, idiomatic=idiomatic))
+        return (FORMAT.format(title=title, summary=summary, harmful=harmful, idiomatic=idiomatic))
+    except AttributeError:
+        return (NO_CODE_FORMAT.format(title=title, summary=summary))
 
 
 def write_section(section_name, version, versioned_output_filename):
@@ -86,7 +94,7 @@ def write_section(section_name, version, versioned_output_filename):
     section_path = os.path.join(os.getcwd(), section_name)
     version_directory_name = version + 'only'
     with open(versioned_output_filename, 'a') as output_handle:
-        
+
         for root, dirnames, filenames in os.walk(section_path):
             if '__pycache__' in root:
                 continue
@@ -109,7 +117,7 @@ if __name__ == '__main__':
 
     version = sys.argv[1]
     output_file_name = sys.argv[2]
-    versioned_output_filename = '{}_{}.md'.format(output_file_name, version) 
+    versioned_output_filename = '{}_{}.md'.format(output_file_name, version)
     with open(versioned_output_filename, 'w') as file_handle:
         file_handle.write(TITLE_BLOCK)
     for section in section_order:

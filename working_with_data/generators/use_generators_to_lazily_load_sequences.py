@@ -11,8 +11,6 @@ the examples below, we'll see how to use a generator to help in each of the case
 """
 
 
-
-
 class ImaginaryTwitterAPI:
 
     def __init__(self):

@@ -1,9 +1,9 @@
 """
 Use Context Managers to ensure resources are properly managed
 Similar to the RAII principle in languages like C++ and D, context managers
-(objects meant to be used with the ```with``` statement) can make resource
+(objects meant to be used with the `with` statement) can make resource
 management both safer and more explicit. The canonical example is file IO.
-In the Harmful code below, what happens if ```some_function_that_throws_exceptions``` does, in fact, throw an exception? Since we haven't caught it in the code listed, it will propagate up the stack. We've hit an exit point in our code that might have been overlooked, and we now have no way to close the opened file. In addition to those in the standard libraries (for working with things like file IO, synchronization, managing mutable state) developers are free to create their own.
+In the Harmful code below, what happens if `some_function_that_throws_exceptions` does, in fact, throw an exception? Since we haven't caught it in the code listed, it will propagate up the stack. We've hit an exit point in our code that might have been overlooked, and we now have no way to close the opened file. In addition to those in the standard libraries (for working with things like file IO, synchronization, managing mutable state) developers are free to create their own.
 """
 
 import inspect
