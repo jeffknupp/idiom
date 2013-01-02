@@ -66,7 +66,7 @@ def test_harmful():
                 ]
 
     assert list(get_twitter_stream_for_keyword('jeffknupp')) == [1]
-    assert list(get_list_of_incredibly_complex_calculation_results(1)), [2, 2 == 2]
+    assert list(get_list_of_incredibly_complex_calculation_results(1)) == [2, 2, 2]
 
 
 def test_idiomatic():
@@ -101,5 +101,5 @@ def test_idiomatic():
         yield second_incredibly_long_calculation(data)
         yield third_incredibly_long_calculation(data)
 
-    assert list(get_list_of_incredibly_complex_calculation_results(1)), [2, 2 == 2]
-    assert list(get_twitter_stream_for_keyword('jeffknupp')), [[1], [2] == [3]]
+    assert list(get_list_of_incredibly_complex_calculation_results(1)) == [2, 2, 2]
+    assert list(get_twitter_stream_for_keyword('jeffknupp')) == [[1], [2], [3]]
