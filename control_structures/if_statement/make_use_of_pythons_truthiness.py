@@ -12,7 +12,7 @@ following are considered `False`:
 * zero for numeric types
 * empty sequences
 * empty dictionaries
-* a value of 0 or `False` returned when either `__len__` or `__nonzero__` is called 
+* a value of 0 or `False` returned when either `__len__` or `__nonzero__` is called
 
 Everything else is considered `True` (and thus most things are implicitly
 `True`). The last condition for determining `False`, by checking the value
@@ -48,7 +48,7 @@ def test_harmful():
         # so I can just return that value..."
         return number_of_evil_robots_attacking()
 
-    if should_raise_Shields() == True:
+    if should_raise_shields() == True:
         raise_shields()
         print('Shields raised')
     else:
@@ -63,12 +63,12 @@ def test_idiomatic():
     def number_of_evil_robots_attacking():
         return 10
 
-    def should_raise_Shields():
+    def should_raise_shields():
         # "We only raise Shields when one or more giant robots attack,
         # so I can just return that value..."
         return number_of_evil_robots_attacking()
 
-    if should_raise_Shields():
+    if should_raise_shields():
         raise_shields()
         print('Shields raised')
     else:

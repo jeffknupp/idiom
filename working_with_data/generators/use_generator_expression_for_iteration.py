@@ -8,16 +8,17 @@ tool for the job, but there's an even better Python built-in: a generator expres
 
 The main difference? A list comprehension
 generates a list object and fills in all of the elements immediately. For large lists, this can be prohibitively costly. The
-generator returned by a generator expression, on the other hand, generates each element "on-demand". That list of upper case 
-user names you want to print out?  Probably not a problem. But what if you wanted to write out the title of every book known 
-to the Library of Congress? You'd likely run out of memory in generating your list comprehension, while a generator 
-expression won't bat an eyelash.  A logical extension of the way generator expressions 
+generator returned by a generator expression, on the other hand, generates each element "on-demand". That list of upper case
+user names you want to print out?  Probably not a problem. But what if you wanted to write out the title of every book known
+to the Library of Congress? You'd likely run out of memory in generating your list comprehension, while a generator
+expression won't bat an eyelash.  A logical extension of the way generator expressions
 work is that you can use a them on infinite sequences.
 """
 
 
 import pytest
 
+NAMES = list()
 
 @pytest.fixture(autouse=True)
 def setup():

@@ -17,11 +17,13 @@ class ImaginaryTwitterAPI:
         self.count = 0
 
     def can_get_stream_data(self, keyword):
-        return self.count < 3
+        if keyword:
+            return self.count < 3
 
     def get_stream(self, keyword):
-        self.count += 1
-        return [self.count]
+        if keyword:
+            self.count += 1
+            return [self.count]
 
 
 def process_tweet(tweet):
