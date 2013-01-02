@@ -4,7 +4,7 @@ Prefer a generator expression to a list comprehension for simple iteration
 When dealing with sequences, it is common to need to iterate over a slightly modified version of the sequence
 a single time. For example, you may want to print out the first names of all of your users in all capital letters.
 Your first instinct should be to build and iterate over the sequence in place. List comprehensions seem like the ideal
-tool for the job, but there's an even better Python builtin: a generator expression.
+tool for the job, but there's an even better Python built-in: a generator expression.
 
 The main difference? A list comprehension
 generates a list object and fills in all of the elements immediately. For large lists, this can be prohibitively costly. The

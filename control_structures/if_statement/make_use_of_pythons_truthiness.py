@@ -2,7 +2,7 @@
 Avoid comparing directly to `True`, `False`, or `None`
 
 For any object, be it a built-in or user defined, there is a "truthiness"
-assocaited with the object. When checking if a condition is true, prefer relying
+associated with the object. When checking if a condition is true, prefer relying
 on the implicit "truthiness" of the object in the conditional statement. The
 rules regarding "truthiness" are reasonably straightforward. All of the
 following are considered `False`:
@@ -43,12 +43,12 @@ def test_harmful():
     def number_of_evil_robots_attacking():
         return 10
 
-    def should_raise_sheilds():
-        # "We only raise sheilds when one or more giant robots attack,
+    def should_raise_shields():
+        # "We only raise Shields when one or more giant robots attack,
         # so I can just return that value..."
         return number_of_evil_robots_attacking()
 
-    if should_raise_sheilds() == True:
+    if should_raise_Shields() == True:
         raise_shields()
         print('Shields raised')
     else:
@@ -63,12 +63,12 @@ def test_idiomatic():
     def number_of_evil_robots_attacking():
         return 10
 
-    def should_raise_sheilds():
-        # "We only raise sheilds when one or more giant robots attack,
+    def should_raise_Shields():
+        # "We only raise Shields when one or more giant robots attack,
         # so I can just return that value..."
         return number_of_evil_robots_attacking()
 
-    if should_raise_sheilds():
+    if should_raise_Shields():
         raise_shields()
         print('Shields raised')
     else:

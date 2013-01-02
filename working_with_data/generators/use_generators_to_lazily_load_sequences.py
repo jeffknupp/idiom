@@ -1,12 +1,12 @@
 """
 Use generators to lazily load infinite sequences
 
-Often, it's useful to provide a way to iterate over a sequence that's essientially infinite. Other times, you want need
+Often, it's useful to provide a way to iterate over a sequence that's essentially infinite. Other times, you want need
 to provide an interface to a sequence that's incredibly expensive to calculate, and you don't want your user sitting
 on their hands waiting for you to finish building a list.
 
 In both cases, generators are your friend. A generator is a special type of coroutine which returns an Iterable.
-The state of the generator is saved, so that the next call into the generator contiues where it left off. In
+The state of the generator is saved, so that the next call into the generator continues where it left off. In
 the examples below, we'll see how to use a generator to help in each of the cases mentioned above.
 """
 
@@ -92,7 +92,7 @@ def test_idiomatic():
         """A simple example to be sure, but now when the client code
         iterates over the call to
         'get_list_of_incredibly_complex_calculation_results', we only do as
-        much work as neccessary to generate the current item.
+        much work as necessary to generate the current item.
 
         """
         yield first_incredibly_long_calculation(data)
