@@ -21,4 +21,5 @@ def test_idiomatic():
 
 
 def test_harmful():
-    from foo import *
+    ##! from foo import *
+    pass

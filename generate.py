@@ -29,6 +29,12 @@ FORMAT = """### {title}
 
 """
 
+PAGE_BREAK = """
+
+\\newpage
+
+"""
+
 TITLE_BLOCK = """% Writing Idiomatic Python
 % Jeff Knupp
 % 2012
@@ -46,7 +52,7 @@ def strip_lines_from_test_function(lines, code_object):
         start = lines.index(DOCSTRING_SEPARATOR, index) + 1
 
     # Strip out any assert_* lines, which are used for internal testing.
-    return ''.join([line for line in lines[start:] if 'assert' not in line])
+    return ''.join([line for line in lines[start:] if 'assert' not in line]).replace('##!', '')
 
 
 def get_heading_prefix(path):
@@ -63,7 +69,7 @@ def get_formatted_title(path):
     title_heading_prefix = get_heading_prefix(filename)
     with open(filename, 'r') as init_file:
         init_documentation = init_file.read().replace('\"', '')
-    return title_heading_prefix + init_documentation + '\n'
+    return PAGE_BREAK + title_heading_prefix + init_documentation + '\n'
 
 
 def get_relevant_code_lines(code_object):
@@ -104,7 +110,7 @@ def write_section(section_name, version, versioned_output_filename):
                 output_handle.write(get_formatted_title(root))
             for filename in fnmatch.filter(filenames, '[23a-z]*.py'):
                 relative_path = os.path.join(os.path.relpath(root), filename)
-                output_handle.write(get_formatted_idiom(relative_path))
+                output_handle.write(get_formatted_idiom(relative_path) + PAGE_BREAK)
 
 if __name__ == '__main__':
     section_order = ['control_structures',
