@@ -5,6 +5,7 @@
 
 #Find this directory 
 template_home=$(dirname $(readlink -f $0))
+documentclass=report
 
 paper=a4paper
 margin=1cm
@@ -37,7 +38,7 @@ pandoc --latex-engine xelatex \
 -V mainfont="$mainfont" -V sansfont="$sansfont" -V monofont="$monofont" \
 -V geometry=$geometry -V alignment=$alignment -V columns=$columns \
 -V fontsize=$fontsize -V nohyphenation=$nohyphenation \
--V toc=$toc \
+-V documentclass=$documentclass \
 $@
 
 
