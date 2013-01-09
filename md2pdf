@@ -1,0 +1,44 @@
+#!/bin/sh
+# Wrapper script around pandoc / markdown2pdf 
+# Provides templates to apply with pdf processing
+# Copyright Claes Holmerson 2010, GPL licensed (see COPYING for details)
+
+#Find this directory 
+template_home=$(dirname $(readlink -f $0))
+
+paper=a4paper
+hmargin=.5cm
+vmargin=.5cm
+fontsize=12pt
+#fontsize=11pt
+#fontsize=12pt
+
+#mainfont=Cambria
+#sansfont=Corbel
+#monofont=Consolas
+mainfont="DejaVu Serif"
+sansfont="DejaVu Sans"
+monofont="Source Code Pro"
+language=english
+#language=swedish
+nohyphenation=false
+
+columns=onecolumn
+#columns=twocolumn
+
+geometry=portrait
+#geometry=landscape
+
+#alignment=flushleft
+#alignment=flushright
+alignment=center
+
+pandoc --latex-engine xelatex \
+-V language=$language -V paper=$paper -V hmargin=$hmargin -V vmargin=$vmargin \
+-V mainfont="$mainfont" -V sansfont="$sansfont" -V monofont="$monofont" \
+-V geometry=$geometry -V alignment=$alignment -V columns=$columns \
+-V fontsize=$fontsize -V nohyphenation=$nohyphenation \
+-V toc=$toc \
+$@
+
+
