@@ -112,7 +112,7 @@ if __name__ == '__main__':
                      'functions',
                      'managing_resources',
                      'recipes',
-                     'script_writing',
+                     'organizing_your_code',
                      'working_with_data']
 
     version = sys.argv[1]
