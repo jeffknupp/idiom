@@ -8,7 +8,8 @@ template_home=$(dirname $(readlink -f $0))
 documentclass=report
 
 paper=a4paper
-margin=1cm
+hmargin=2cm
+vmargin=2cm
 fontsize=12pt
 #fontsize=11pt
 #fontsize=12pt
@@ -34,7 +35,7 @@ geometry=portrait
 alignment=center
 
 pandoc --latex-engine xelatex \
--V language=$language -V paper=$paper -V geometry:margin=$margin \
+-V language=$language -V paper=$paper -V geometry:hmargin=$hmargin -V geometry:vmargin=$vmargin \
 -V mainfont="$mainfont" -V sansfont="$sansfont" -V monofont="$monofont" \
 -V geometry=$geometry -V alignment=$alignment -V columns=$columns \
 -V fontsize=$fontsize -V nohyphenation=$nohyphenation \

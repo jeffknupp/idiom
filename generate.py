@@ -3,7 +3,10 @@ import fnmatch
 import inspect
 import importlib
 import sys
+import re
 
+INDEX_RE = re.compile(r'`(__.*?|[^_].*?)`')
+INDEX_SUB = r'\index{\1} `\1`'
 DOCSTRING_SEPARATOR = '    \"\"\"\n'
 DEFINE = 'def {name}():\n'
 NO_CODE_FORMAT = """### {title}
@@ -69,7 +72,7 @@ def get_formatted_title(path):
     title_heading_prefix = get_heading_prefix(filename)
     with open(filename, 'r') as init_file:
         init_documentation = init_file.read().replace('\"', '')
-    return PAGE_BREAK + title_heading_prefix + init_documentation + '\n'
+    return title_heading_prefix + init_documentation + '\n'
 
 
 def get_relevant_code_lines(code_object):
@@ -89,9 +92,11 @@ def get_formatted_idiom(filename):
         idiomatic = get_relevant_code_lines(module.test_idiomatic)
         harmful = get_relevant_code_lines(module.test_harmful)
 
-        return (FORMAT.format(title=title, summary=summary, harmful=harmful, idiomatic=idiomatic))
+        formatted_idiom = FORMAT.format(title=title, summary=summary, harmful=harmful, idiomatic=idiomatic)
+        return re.sub(INDEX_RE, INDEX_SUB, formatted_idiom)
     except AttributeError:
-        return (NO_CODE_FORMAT.format(title=title, summary=summary))
+        formatted_idiom = NO_CODE_FORMAT.format(title=title, summary=summary)
+        return re.sub(INDEX_RE, INDEX_SUB, formatted_idiom)
 
 
 def write_section(section_name, version, versioned_output_filename):

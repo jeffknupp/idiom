@@ -28,9 +28,11 @@ def test_harmful():
     # I have two options...
 
     def so_many_options():
-        # I can tack on new parameters, but only if I make all of them optional...
-        def make_api_call(foo, bar, baz, qux=None, foo_polarity=None, baz_coefficient=None,
-                          quux_capacitor=None, bar_has_hopped=None, true=None, false=None,
+        # I can tack on new parameters, but only if I make
+        # all of them optional...
+        def make_api_call(foo, bar, baz, qux=None, foo_polarity=None,
+                          baz_coefficient=None, quux_capacitor=None,
+                          bar_has_hopped=None, true=None, false=None,
                           file_not_found=None):  # ... and so on ad infinitum
             return file_not_found
 
@@ -40,10 +42,13 @@ def test_harmful():
             return make_api_call(foo, bar, baz) - qux
 
         def make_api_call_v3(foo, bar, baz, qux, foo_polarity):
-            return make_api_call_v2(foo, bar, baz, qux) if foo_polarity != 'reversed' else None
+            if foo_polarity != 'reversed':
+                return make_api_call_v2(foo, bar, baz, qux)
+            return None
 
         def make_api_call_v4(foo, bar, baz, qux, foo_polarity, baz_coefficient):
-            return make_api_call_v3(foo, bar, baz, qux, foo_polarity) * baz_coefficient
+            return make_api_call_v3(foo, bar, baz,
+                                    qux, foo_polarity) * baz_coefficient
 
         def make_api_call_v5(foo, bar, baz, qux, foo_polarity, baz_coefficient,
                              quux_capacitor):
@@ -55,7 +60,8 @@ def test_harmful():
                              quux_capacitor, bar_has_hopped):
             if bar_has_hopped:
                 baz_coefficient *= -1
-            return make_api_call_v5(foo, bar, baz, qux, foo_polarity, baz_coefficient,
+            return make_api_call_v5(foo, bar, baz, qux,
+                                    foo_polarity, baz_coefficient,
                                     quux_capacitor)
 
         def make_api_call_v7(foo, bar, baz, qux, foo_polarity, baz_coefficient,
@@ -68,7 +74,8 @@ def test_harmful():
             return false
 
         def make_api_call_v9(foo, bar, baz, qux, foo_polarity, baz_coefficient,
-                             quux_capacitor, bar_has_hopped, true, false, file_not_found):
+                             quux_capacitor, bar_has_hopped, true,
+                             false, file_not_found):
             return file_not_found
 
 

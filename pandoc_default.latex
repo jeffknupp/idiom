@@ -1,6 +1,7 @@
 \documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$lang$,$endif$]{$documentclass$}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage{makeidx}
 \usepackage{amssymb,amsmath}
 \usepackage{ifxetex,ifluatex}
 \usepackage{fixltx2e} % provides \textsubscript
@@ -115,6 +116,7 @@ $endif$
 $if(verbatim-in-note)$
 \VerbatimFootnotes % allows verbatim text in footnotes
 $endif$
+\makeindex
 $if(lang)$
 \ifxetex
   \usepackage{polyglossia}
@@ -171,4 +173,5 @@ $for(include-after)$
 $include-after$
 
 $endfor$
+\printindex
 \end{document}
