@@ -5,8 +5,8 @@ import importlib
 import sys
 import re
 
-INDEX_RE = re.compile(r'`(__.*?|[^_].*?)`')
-INDEX_SUB = r'\index{\1} `\1`'
+INDEX_RE = re.compile(r'`(.*?)`')
+INDEX_SUB = r'\index{{{}}} `{}`'
 DOCSTRING_SEPARATOR = '    \"\"\"\n'
 DEFINE = 'def {name}():\n'
 NO_CODE_FORMAT = """### {title}
@@ -44,6 +44,10 @@ TITLE_BLOCK = """% Writing Idiomatic Python
 
 """
 
+
+def get_formatted_index_entry(match):
+    matched_value = match.group(1)
+    return INDEX_SUB.format(matched_value.replace('_', '\\_'), matched_value)
 
 def strip_lines_from_test_function(lines, code_object):
     """Strip docstrings and test assertions from source"""
@@ -93,10 +97,17 @@ def get_formatted_idiom(filename):
         harmful = get_relevant_code_lines(module.test_harmful)
 
         formatted_idiom = FORMAT.format(title=title, summary=summary, harmful=harmful, idiomatic=idiomatic)
-        return re.sub(INDEX_RE, INDEX_SUB, formatted_idiom)
     except AttributeError:
         formatted_idiom = NO_CODE_FORMAT.format(title=title, summary=summary)
-        return re.sub(INDEX_RE, INDEX_SUB, formatted_idiom)
+
+    return re.sub(INDEX_RE, get_formatted_index_entry, formatted_idiom)
+#    try:
+#        for match in re.finditer(INDEX_RE, formatted_idiom):
+#            escape_underscores = INDEX_SUB.format(match.group(0).replace('_', '\_'), match.group(0))
+#            formatted_idiom = formatted_idiom[match.start(0):] + escape_underscores + formatted_idiom[:match.end(0)+1]
+#    except TypeError:
+#        pass
+#    return formatted_idiom
 
 
 def write_section(section_name, version, versioned_output_filename):
