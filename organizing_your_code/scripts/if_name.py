@@ -1,6 +1,11 @@
 """
-Use the `if __name__=='__main__'` pattern to allow a file to be both imported and run directly
-Unlike the `main()` function available in some languages, Python has no built-in notion of a main entry point.  Rather, the interpreter immediately begins executing statements upon loading a Python source file. If you want a file to function both as an importable Python module and a stand-alone script, use the `if __name__ == '__main__'` idiom.
+Use the ``if __name__ == '__main__'`` pattern to allow a file to be both
+imported and run directly Unlike the `main()` function available in some
+languages, Python has no built-in notion of a main entry point.  Rather,
+the interpreter immediately begins executing statements upon loading a
+Python source file. If you want a file to function both as an importable
+Python module and a stand-alone script, use the ``if __name__ == '__main__'``
+idiom.
 """
 
 import sys

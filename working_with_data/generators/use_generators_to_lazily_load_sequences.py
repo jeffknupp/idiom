@@ -1,13 +1,17 @@
 """
-Use generators to lazily load infinite sequences
+Use a ``generator`` to lazily load infinite sequences
 
-Often, it's useful to provide a way to iterate over a sequence that's essentially infinite. Other times, you want need
-to provide an interface to a sequence that's incredibly expensive to calculate, and you don't want your user sitting
-on their hands waiting for you to finish building a list.
+Often, it's useful to provide a way to iterate over a ``sequence`` that's
+essentially infinite. Other times, you need to provide an interface
+to a ``sequence`` that's incredibly expensive to calculate, and
+you don't want your user sitting on their hands waiting for you to
+finish building a list.
 
-In both cases, generators are your friend. A generator is a special type of coroutine which returns an Iterable.
-The state of the generator is saved, so that the next call into the generator continues where it left off. In
-the examples below, we'll see how to use a generator to help in each of the cases mentioned above.
+In both cases, ``generator``s are your friend. A ``generator`` is a special
+type of coroutine which returns an ``iterable``.  The state of the
+``generator`` is saved, so that the next call into the ``generator`` continues
+where it left off. In the examples below, we'll see how to
+use a ``generator`` to help in each of the cases mentioned above.
 """
 
 

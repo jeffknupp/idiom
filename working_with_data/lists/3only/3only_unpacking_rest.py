@@ -1,6 +1,10 @@
 """
-Use the `*` operator to represent the "rest" of a list
-Sometimes with lists, especially when dealing with the arguments to functions, it's useful to extract the first few elements but also keep the 'rest' of the list for use later. Python 2 has no easy way to accomplish this aside from using slices as shown below. Python 3 allows you to use the `*` unpacking operator on the left hand side of an assignment to represent the rest of a sequence.
+Use the ``* operator`` to represent the "rest" of a list
+Often times, especially when dealing with the arguments to functions, it's
+useful to extract the first few elements of a list while keeping the "rest"
+for use later. Python 2 has no easy way to accomplish this aside from using
+slices as shown below. Python 3 allows you to use the ``* operator`` on the
+left hand side of an assignment to represent the rest of a ``sequence``.
 """
 
 def test_idiomatic():

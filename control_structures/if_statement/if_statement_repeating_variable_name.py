@@ -1,6 +1,8 @@
 """
-Avoid repeating variable name in compound if Statement
-When one wants to check against a number of values, repeatedly listing the variable whose value is being checked is unnecessarily verbose. Using a temporary collection makes the intention clear.
+Avoid repeating variable name in compound ``if`` statement
+When one wants to check a variable against a number of values,
+repeatedly listing the variable being checked is unnecessarily verbose.
+Using an ``iterable`` makes the code more clear and improves readability.
 """
 
 

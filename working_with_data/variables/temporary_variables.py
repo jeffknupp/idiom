@@ -1,6 +1,7 @@
 """
-Avoid using a temporary variable when swapping two variables
-There is no reason to swap using a temporary variable in Python. We can use tuples to make our intention more clear.
+Avoid using a temporary variable when performing a ``swap`` of two values
+There is no reason to ``swap`` using a temporary variable in Python. We can
+use tuples to make our intention more clear.
 """
 
 def test_idiomatic():

@@ -5,7 +5,7 @@ import importlib
 import sys
 import re
 
-INDEX_RE = re.compile(r'`(.*?)`')
+INDEX_RE = re.compile(r'``(.*?)``')
 INDEX_SUB = r'\index{{{}}} `{}`'
 DOCSTRING_SEPARATOR = '    \"\"\"\n'
 DEFINE = 'def {name}():\n'

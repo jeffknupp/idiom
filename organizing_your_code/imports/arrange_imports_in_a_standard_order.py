@@ -1,15 +1,18 @@
 """
-Arrange your `import` statements in a standard order
-As projects grow (especially those using web frameworks), so do the number of import statements.
-Stick *all* of your `import` statements at the top of each file, choose a standard order for your import statements, and stick with it. While the actual ordering is not as
-important, the following is the order recommended by Python's Programming FAQ:
+Arrange your ``import`` statements in a standard order
+As projects grow (especially those using web frameworks), so do the number of
+import statements.  Stick *all* of your ``import`` statements at the top of
+each file, choose a standard order for your import statements, and stick
+with it. While the actual ordering is not as important, the following is the
+order recommended by Python's Programming FAQ:
 
 1. standard library modules
 1. third-party library modules installed in site-packages
 1. modules local to the current project
 
-Many choose to arrange the imports in (roughly) alphabetical order. Others think that's ridiculous. In reality,
-it doesn't matter. What matters it that you *do* choose a standard order (and follow it of course).
+Many choose to arrange the imports in (roughly) alphabetical order. Others
+think that's ridiculous. In reality, it doesn't matter. What matters it
+that you *do* choose a standard order (and follow it of course).
 """
 
 
