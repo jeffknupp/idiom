@@ -17,9 +17,9 @@ fontsize=12pt
 #mainfont=Cambria
 #sansfont=Corbel
 #monofont=Consolas
-mainfont="DejaVu Serif"
-sansfont="DejaVu Sans"
-monofont="Source Code Pro"
+mainfont="Linux Libertine 0"
+sansfont="Linux Libertine 0"
+monofont="Linux Libertine 0"
 language=english
 #language=swedish
 nohyphenation=false
@@ -34,7 +34,7 @@ geometry=portrait
 #alignment=flushright
 alignment=center
 
-pandoc --latex-engine xelatex \
+pandoc \
 -V language=$language -V paper=$paper -V geometry:hmargin=$hmargin -V geometry:vmargin=$vmargin \
 -V mainfont="$mainfont" -V sansfont="$sansfont" -V monofont="$monofont" \
 -V geometry=$geometry -V alignment=$alignment -V columns=$columns \

@@ -1,12 +1,9 @@
 \documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$lang$,$endif$]{$documentclass$}
-\usepackage[T1]{fontenc}
+\usepackage{upquote}
 \usepackage{lmodern}
 \usepackage{makeidx}
-\usepackage{amssymb,amsmath}
 \usepackage{ifxetex,ifluatex}
 \usepackage{fixltx2e} % provides \textsubscript
-% use microtype if available
-\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
 \ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
   \usepackage[utf8]{inputenc}
 $if(euro)$
@@ -17,7 +14,7 @@ $endif$
   \ifxetex
     \usepackage{xltxtra,xunicode}
   \fi
-  \defaultfontfeatures{Mapping=tex-text,Scale=MatchLowercase}
+  \defaultfontfeatures{Scale=MatchLowercase}
   \newcommand{\euro}{€}
 $if(mainfont)$
     \setmainfont{$mainfont$}
@@ -27,9 +24,6 @@ $if(sansfont)$
 $endif$
 $if(monofont)$
     \setmonofont{$monofont$}
-$endif$
-$if(mathfont)$
-    \setmathfont{$mathfont$}
 $endif$
 \fi
 $if(geometry)$
@@ -84,7 +78,7 @@ $if(graphics)$
 $endif$
 \ifxetex
   \usepackage[setpagesize=false, % page size defined by xetex
-              unicode=false, % unicode breaks when used with xetex
+              unicode=true, % unicode breaks when used with xetex
               xetex]{hyperref}
 \else
   \usepackage[unicode=true]{hyperref}
