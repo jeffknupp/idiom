@@ -1,5 +1,6 @@
 \documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$lang$,$endif$]{$documentclass$}
-\usepackage{upquote}
+%\usepackage{sourcecodepro}
+\usepackage{DejaVuSans}
 \usepackage{lmodern}
 \usepackage{makeidx}
 \usepackage{ifxetex,ifluatex}
@@ -15,7 +16,6 @@ $endif$
     \usepackage{xltxtra,xunicode}
   \fi
   \defaultfontfeatures{Scale=MatchLowercase}
-  \newcommand{\euro}{€}
 $if(mainfont)$
     \setmainfont{$mainfont$}
 $endif$
