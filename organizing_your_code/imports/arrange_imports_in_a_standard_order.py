@@ -19,42 +19,45 @@ that you *do* choose a standard order (and follow it of course).
 def test_idiomatic():
     # Easy to see exactly what my dependencies are and where to make changes
     # if a module or package name changes
-    import concurrent.futures
-    import os.path
-    import sys
-    from flask import (Flask, request, session, g, redirect, url_for, abort,
-        render_template, flash, _app_ctx_stack)
-    import requests
-    import this_project.utilities.sentient_network as skynet
-    import this_project.widgets
+    ##!import concurrent.futures
+    ##!import os.path
+    ##!import sys
+    ##!from flask import (Flask, request, session, g, redirect, url_for, abort,
+    ##!    render_template, flash, _app_ctx_stack)
+    ##!import requests
+    ##!import this_project.utilities.sentient_network as skynet
+    ##!import this_project.widgets
 
+    assert True
 
 def test_harmful():
-    import os.path
+    ##!import os.path
 
     # Some function and class definitions, one of which uses os.path
     # ....
 
-    import concurrent.futures
-    from flask import render_template
+    ##!import concurrent.futures
+    ##!from flask import render_template
 
     # Stuff using futures and Flask's render_template
     # ....
 
-    from flask import (Flask, request, session, g, redirect, url_for, abort,
-        render_template, flash, _app_ctx_stack)
-    import requests
+    ##!from flask import (Flask, request, session, g, redirect, url_for, abort,
+    ##!    render_template, flash, _app_ctx_stack)
+    ##!import requests
 
     # Code using flask and requests
     # ....
 
-    if __name__ == '__main__':
-        # Imports when imported as a module are not so
-        # costly that they need to be relegated to inside
-        # an 'if __name__ == '__main__'' block...
-        import this_project.utilities.sentient_network as skynet
-        import this_project.widgets
-        import sys
+    ##!if __name__ == '__main__':
+    ##!    # Imports when imported as a module are not so
+    ##!    # costly that they need to be relegated to inside
+    ##!    # an 'if __name__ == '__main__'' block...
+    ##!    import this_project.utilities.sentient_network as skynet
+    ##!    import this_project.widgets
+    ##!    import sys
+
+    assert True
 
 # Congrats! If you made it to this point, imagine how much more difficult replacing Flask with
 # Bottle would be than if all imports were at the top of the file..

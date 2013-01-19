@@ -16,13 +16,17 @@ too long, use an ``as`` clause to shorten it.
 
 
 def test_idiomatic():
-    from foo import (bar, baz, qux,
-            quux, quuux)
+    pass
+    ##!from foo import (bar, baz, qux,
+    ##!        quux, quuux)
 
     # or even better...
-    import foo
+    ##!import foo
+
+    assert True
 
 
 def test_harmful():
     ##! from foo import *
-    pass
+
+    assert True

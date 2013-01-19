@@ -18,7 +18,7 @@ element "on-demand". That list of upper case user names you want to print out?
 Probably not a problem. But what if you wanted to write out the title of
 every book known to the Library of Congress? You'd likely run out of memory
 in generating your ``list comprehension``, while a ``generator expression``
-won't bat an eyelash.  A logical extension of the way ``generator expressions``
+won't bat an eyelash.  A logical extension of the way `generator expressions`
 work is that you can use a them on infinite sequences.
 """
 

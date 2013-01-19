@@ -24,7 +24,7 @@ too. Instead of checking `if foo == True`, you should simply check `if foo`.
 There are a number of reasons for this. The most obvious is that if your
 code changes and `foo` becomes an `int` instead of ``True`` or ``False``, your ``if``
 statement still works. Likewise, avoid comparing directly to ``False`` and ``None``
-and empty sequences like ``[]``, ``{}``, and ``()``. If a list named `my_list` is
+and empty sequences like `[]`, `{}`, and `()`. If a list named `my_list` is
 empty, calling `if my_list` will evaluate to ``False``.
 
 Just let Python's "truthiness" do the work for you.
