@@ -101,14 +101,6 @@ def get_formatted_idiom(filename):
         formatted_idiom = NO_CODE_FORMAT.format(title=title, summary=summary)
 
     return re.sub(INDEX_RE, get_formatted_index_entry, formatted_idiom)
-#    try:
-#        for match in re.finditer(INDEX_RE, formatted_idiom):
-#            escape_underscores = INDEX_SUB.format(match.group(0).replace('_', '\_'), match.group(0))
-#            formatted_idiom = formatted_idiom[match.start(0):] + escape_underscores + formatted_idiom[:match.end(0)+1]
-#    except TypeError:
-#        pass
-#    return formatted_idiom
-
 
 def write_section(section_name, version, versioned_output_filename):
     """Append a complete idiom 'chapter' given a specific section
@@ -129,13 +121,12 @@ def write_section(section_name, version, versioned_output_filename):
                 output_handle.write(get_formatted_idiom(relative_path) + PAGE_BREAK)
 
 if __name__ == '__main__':
-    section_order = ['control_structures',
-                     'formatting',
-                     'functions',
+    section_order = ['control_structures_and_functions',
+                     'working_with_data'
                      'managing_resources',
-                     'recipes',
                      'organizing_your_code',
-                     'working_with_data']
+                     'general_advice',
+                     ]
 
     version = sys.argv[1]
     output_file_name = sys.argv[2]
