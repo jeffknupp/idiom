@@ -68,4 +68,3 @@ def test_idiomatic():
     assert 'Knupp' in display(unique_surnames) 
     assert 'Simpson' in display(unique_surnames) 
     assert display(unique_surnames).count('Knupp') == 1
-
