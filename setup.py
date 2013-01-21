@@ -8,7 +8,7 @@ setup(name='Writing Idiomatic Python',
       author='Jeff Knupp',
       author_email='jeff@jeffknupp.com',
       url='http://www.jeffknupp.com',
-      packages=['control_structures', 'formatting', 'functions', 'managing_resources', 'recipes',
+      packages=['control_structures_and_functions', 'general_advice',
                 'organizing_your_code', 'working_with_data'],
       scripts=['generate.py'],
       )
