@@ -122,8 +122,7 @@ def write_section(section_name, version, versioned_output_filename):
 
 if __name__ == '__main__':
     section_order = ['control_structures_and_functions',
-                     'working_with_data'
-                     'managing_resources',
+                     'working_with_data',
                      'organizing_your_code',
                      'general_advice',
                      ]
