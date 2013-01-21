@@ -52,6 +52,8 @@ def get_formatted_index_entry(match):
 def strip_lines_from_test_function(lines, code_object):
     """Strip docstrings and test assertions from source"""
 
+    # Strip out any test_specific lines
+    lines = [line for line in lines if '##X' not in line]
     # Begin after the function definition 'def ...'
     start = lines.index(DEFINE.format(name=code_object.__name__)) + 1
     if DOCSTRING_SEPARATOR in lines:

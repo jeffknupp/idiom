@@ -16,7 +16,6 @@ too long, use an ``as`` clause to shorten it.
 
 
 def test_idiomatic():
-    pass
     ##!from foo import (bar, baz, qux,
     ##!        quux, quuux)
 

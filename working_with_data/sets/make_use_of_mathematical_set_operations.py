@@ -15,21 +15,22 @@ Don't worry; you don't need a degree in math to understand or use sets. You just
 need to remember a few simple operations:
 
 Union
-: The union of sets `A` and `B` (written `A | B` in Python) is the set of
-elements in `A`, `B`, or both `A` and `B`.
+
+:    The set of elements in `A`, `B`, or both `A` and `B` (written `A | B` in Python).
 
 Intersection
-: The intersection of sets `A` and `B` (written `A & B` in Python) is the set
-of elements in both `A` and `B`.
+
+:    The set of elements in both `A` and `B` (written `A & B` in Python).
 
 Difference
-: The difference of sets `A` and `B` (written `A - B` in Python) is the set of
-elements in `A` but not `B`. *Note: order matters here. `A - B` is not 
-necessarily the same as `B - A`.
+
+:    The set of elements in `A` but not `B` (written `A - B` in Python). 
+
+     *Note: order matters here. `A - B` is not necessarily the same as `B - A`.
 
 Symmetric Difference
-: The symmetric difference of sets `A` and `B` (written `A ^ B` in Python) is 
-the set of elements in either `A` or `B`, but not both `A` *and* `B`.
+
+:    The set of elements in either `A` or `B`, but not both `A` *and* `B` (written `A ^ B` in Python).
 
 When working with lists of data, questions like "How do I find all the elements 
 that appear in both of these `lists`," are common. Any time you need to choose

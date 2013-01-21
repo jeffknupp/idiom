@@ -38,8 +38,7 @@ def test_harmful():
         return 'Name: %s, Age: %i, Sex: %c' % (user.name, user.age, user.sex)
 
     assert get_formatted_user_info_worst(jeff) == 'Name: Jeff, Age: 30, Sex: M'
-    assert get_formatted_user_info_slightly_better(
-            jeff) == 'Name: Jeff, Age: 30, Sex: M'
+    assert get_formatted_user_info_slightly_better(jeff) == 'Name: Jeff, Age: 30, Sex: M'
 
 def test_idiomatic():
     

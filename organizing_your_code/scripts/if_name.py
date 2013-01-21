@@ -9,17 +9,18 @@ idiom.
 """
 
 import sys
+import pytest
 
 
-sys.argv = ['dummy', '4', '2']
-__name__ = '__main__'
 
 def test_idiomatic():
     """
     >>> test_idiomatic()
     2.0
     """
-    import sys
+    sys.argv = ['dummy', 4, 2] ##X
+    __name__ = '__main__' ##X
+    ##!import sys
     import os
 
     def divide(a, b):
@@ -30,15 +31,17 @@ def test_idiomatic():
     if __name__ == '__main__':
         first_number = float(sys.argv[1])
         second_number = float(sys.argv[2])
-        if second_number != '0':
+        if second_number != 0:
             print(divide(first_number, second_number))
+
 
 def test_harmful():
     """
-    >>> test_harmful()
+    >>> test_idiomatic()
     2.0
     """
-    import sys
+    sys.argv = ['dummy', 4, 2] ##X
+    ##!import sys
     import os
 
     FIRST_NUMBER = float(sys.argv[1])
@@ -50,5 +53,5 @@ def test_harmful():
     # I can't import this file (for the super
     # useful 'divide' function) without the following
     # code being executed.
-    if SECOND_NUMBER != '0':
+    if SECOND_NUMBER != 0:
         print(divide(FIRST_NUMBER, SECOND_NUMBER))
