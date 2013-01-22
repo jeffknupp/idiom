@@ -10,7 +10,7 @@ documentclass=report
 paper=a4paper
 hmargin=2cm
 vmargin=2cm
-fontsize=12pt
+fontsize=14pt
 #fontsize=11pt
 #fontsize=12pt
 
@@ -19,7 +19,7 @@ fontsize=12pt
 #monofont=Consolas
 mainfont="DejaVuSans"
 sansfont="DejaVuSans"
-monofont="DejaVuSansMono"
+monofont="Source Code Pro"
 language=english
 #language=swedish
 nohyphenation=false
