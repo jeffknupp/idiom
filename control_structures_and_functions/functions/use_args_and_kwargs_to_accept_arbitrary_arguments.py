@@ -3,10 +3,10 @@ Use ``*args`` and ``**kwargs`` to accept arbitrary arguments
 Oftentimes, functions need to accept an arbitrary list of
 ``positional parameters`` and/or ``keyword parameters``, use a subset of
 them, and forward the rest to another function. Using ``*args`` and ``**kwargs``
-as parameters allows a function to accept an aribtrary list of positional and
+as parameters allows a function to accept an arbitrary list of positional and
 arguments, respectively. The *Django* project make extensive use of this idiom.
 
-The idiom is also useful when maintaining backwards compatability in an API.
+The idiom is also useful when maintaining backwards compatibility in an API.
 If our function accepts arbitrary arguments, we are free to add new arguments
 in a new version while not breaking existing code using fewer arguments. As
 long as everything is properly documented, the "actual" parameters of a

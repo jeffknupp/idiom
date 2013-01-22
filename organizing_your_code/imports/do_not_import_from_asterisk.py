@@ -1,7 +1,7 @@
 """
 Do not use `from foo` ``import *`` to import the contents of a module.
 Considering the previous idiom, this one should be obvious. Using and
-asterik in an import (as in `from foo import *`) is an easy way to
+asterisk in an import (as in `from foo import *`) is an easy way to
 clutter your namespace. This may even cause issues if there are clashes
 between names you define and those defined in the package.
 

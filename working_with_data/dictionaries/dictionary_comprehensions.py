@@ -2,7 +2,7 @@
 Use a ``dict comprehension`` to build a ``dict`` clearly and efficiently
 The ``list comprehension`` is a well-known Python construct. Less well known is
 the ``dict comprehension``. Its purpose is identical: to construct a ``dict`` in
-place using the widly understood ``comprehension`` syntax.
+place using the widely understood ``comprehension`` syntax.
 """
 
 class User():

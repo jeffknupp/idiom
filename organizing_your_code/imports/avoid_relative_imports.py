@@ -10,7 +10,7 @@ on the file system.  If you are the module `package.sub_package.module` and
 need to ``import`` `package.other_module`, you can do so using the
 dotted `relative import` syntax: `from ..other_module import foo`. A
 single `.` represents the current package a module is contained in (like in
-a file syste). Each additional `.` is taken to mean "the parent package
+a file system). Each additional `.` is taken to mean "the parent package
 of", one level per dot.  Note that ``relative imports`` must use
 the `from ... import ...` style. `import foo` is always treated as an absolute
 import.
