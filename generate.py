@@ -49,6 +49,7 @@ def get_formatted_index_entry(match):
     matched_value = match.group(1)
     return INDEX_SUB.format(matched_value.replace('_', '\\_'), matched_value)
 
+
 def strip_lines_from_test_function(lines, code_object):
     """Strip docstrings and test assertions from source"""
 
@@ -104,6 +105,7 @@ def get_formatted_idiom(filename):
 
     return re.sub(INDEX_RE, get_formatted_index_entry, formatted_idiom)
 
+
 def write_section(section_name, version, versioned_output_filename):
     """Append a complete idiom 'chapter' given a specific section
     name"""
@@ -122,7 +124,8 @@ def write_section(section_name, version, versioned_output_filename):
                 relative_path = os.path.join(os.path.relpath(root), filename)
                 output_handle.write(get_formatted_idiom(relative_path) + PAGE_BREAK)
 
-if __name__ == '__main__':
+
+def main():
     section_order = ['control_structures_and_functions',
                      'working_with_data',
                      'organizing_your_code',
@@ -132,7 +135,12 @@ if __name__ == '__main__':
     version = sys.argv[1]
     output_file_name = sys.argv[2]
     versioned_output_filename = '{}_{}.md'.format(output_file_name, version)
-    with open(versioned_output_filename, 'w') as file_handle:
+    with open(versioned_output_filename, 'w') as file_handle, open('preface.md', 'r') as preface:
         file_handle.write(TITLE_BLOCK)
+        file_handle.write(preface.read() + PAGE_BREAK)
+
     for section in section_order:
         write_section(section, version, versioned_output_filename)
+
+if __name__ == '__main__':
+    sys.exit(main())

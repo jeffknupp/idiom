@@ -137,14 +137,16 @@ $endif$
 
 $for(include-before)$
 $include-before$
-
 $endfor$
+
 $if(toc)$
 {
 \hypersetup{linkcolor=black}
 \tableofcontents
 }
 $endif$
+
+
 $body$
 
 $if(natbib)$
