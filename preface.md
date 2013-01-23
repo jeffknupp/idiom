@@ -9,7 +9,7 @@ the better part of an afternoon. And these were simple, 300 line scripts. When l
 applications started appearing, the situation became dire.
 
 I couldn't understand why the quality of the code was so poor. These
-were smart, talented developers. I'd read reams of their C++ code and knew them
+were smart, talented developers. I'd read reams of their C++ and knew them
 to be capable of writing high quality code. Why then, was there such a difference in their Python?
 
 It boiled down to one, simple fact: **they weren't writing idiomatic Python code.**
@@ -43,5 +43,7 @@ With their permission, I'll be adding the names of all who contribute bug fixes
 and clarifications to the appendix.
 
 Cheers,
+
 Jeff Knupp
+
 *January, 2013*

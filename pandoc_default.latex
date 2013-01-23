@@ -131,9 +131,20 @@ $endif$
 \date{$date$}
 
 \begin{document}
+
 $if(title)$
 \maketitle
 $endif$
+
+Copyright 2013 by Jeff Knupp
+
+All rights reserved.
+
+No part of this book may be reproduced in any form or by any electronic
+or mechanical means without permission in writing from the author.
+
+Jeff Knupp 
+Visit me at www.jeffknupp.com
 
 $for(include-before)$
 $include-before$

@@ -39,8 +39,8 @@ PAGE_BREAK = """
 """
 
 TITLE_BLOCK = """% Writing Idiomatic Python
-% Jeff Knupp
-% 2012
+% by Jeff Knupp
+% 2013
 
 """
 
@@ -135,9 +135,8 @@ def main():
     version = sys.argv[1]
     output_file_name = sys.argv[2]
     versioned_output_filename = '{}_{}.md'.format(output_file_name, version)
-    with open(versioned_output_filename, 'w') as file_handle, open('preface.md', 'r') as preface:
+    with open(versioned_output_filename, 'w') as file_handle:
         file_handle.write(TITLE_BLOCK)
-        file_handle.write(preface.read() + PAGE_BREAK)
 
     for section in section_order:
         write_section(section, version, versioned_output_filename)
