@@ -26,11 +26,11 @@ hastily written list first appeared in a [blog post](http://www.jeffknupp.com/bl
 
 But I knew there were many more useful idioms than those in my initial list. I
 also strongly believed that other programmers, new to Python, would find the
-compliation of idioms as helpful as did my colleagues. And so this book was
+compilation of idioms as helpful as did my colleagues. And so this book was
 born.
 
 The experience of writing a technical book is humbling. It is far more
-difficult than I ever imagined. I have a newfound respect for those who do so
+difficult than I ever imagined. I have a new found respect for those who do so
 professionally. It is an arduous, painstaking process where progress is
 agonizingly slow. I never imagined that the most comprehensive automated 
 build and test system I would ever use would be building and testing *a book*.
