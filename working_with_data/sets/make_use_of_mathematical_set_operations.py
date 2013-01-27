@@ -32,8 +32,8 @@ Symmetric Difference
 
 :    The set of elements in either `A` or `B`, but not both `A` *and* `B` (written `A ^ B` in Python).
 
-When working with lists of data, questions like "How do I find all the elements 
-that appear in both of these `lists`," are common. Any time you need to choose
+When working with lists of data, a common task is finding the elements 
+that appear in all of the lists. Any time you need to choose
 elements from two or more sequences based on properties of sequence membership,
 **look to use a ``set``**.
 
