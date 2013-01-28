@@ -14,7 +14,7 @@ def test_idiomatic():
     """
     some_list = ['a', 'b', 'c', 'd', 'e']
     (first, second, *rest) = some_list
-    print (rest)
+    print(rest)
 
 
 def test_harmful():
@@ -24,4 +24,4 @@ def test_harmful():
     """
     some_list = ['a', 'b', 'c', 'd', 'e']
     (first, second, rest) = some_list[0], some_list[1], some_list[2:]
-    print (rest)
+    print(rest)
