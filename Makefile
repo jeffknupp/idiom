@@ -7,7 +7,7 @@ all: clean
 		pandoc --toc -N -S --epub-metadata=metadata.xml --epub-cover-image=python3.jpg writing_idiomatic_python_3.md -o ~/deploy_files/writing_idiomatic_python_3.epub 
 		~/tools/kindlegen/kindlegen -gif ~/deploy_files/writing_idiomatic_python_2.epub -o writing_idiomatic_python_2.mobi
 		~/tools/kindlegen/kindlegen -gif ~/deploy_files/writing_idiomatic_python_3.epub -o writing_idiomatic_python_3.mobi
-		xelatex writing_idiomatic_python_2.latex 1>/dev/null
+		xelatex writing_idiomatic_python_2.latex #1>/dev/null
 		xelatex writing_idiomatic_python_3.latex 1>/dev/null
 		makeindex writing_idiomatic_python_2.idx 1>/dev/null
 		makeindex writing_idiomatic_python_3.idx 1>/dev/null

@@ -1,13 +1,13 @@
-\documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$lang$,$endif$]{$documentclass$}
+\documentclass[$if(fontsize)$$fontsize$,$endif$]{$documentclass$}
 %\usepackage{sourcecodepro}
 \usepackage{upquote}
-\usepackage{DejaVuSans}
+%\usepackage{DejaVuSans}
 \usepackage{lmodern}
 \usepackage{makeidx}
 \usepackage{ifxetex,ifluatex}
 \usepackage{fixltx2e} % provides \textsubscript
 \ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
-  \usepackage[ascii]{inputenc}
+  \usepackage[utf-8]{inputenc}
 $if(euro)$
   \usepackage{eurosym}
 $endif$
@@ -115,7 +115,6 @@ $endif$
 $for(header-includes)$
 $header-includes$
 $endfor$
-
 $if(title)$
 \title{$title$}
 $endif$
@@ -123,10 +122,12 @@ $endif$
 \date{$date$}
 
 \begin{document}
-
+\frontmatter
 $if(title)$
 \maketitle
 $endif$
+
+\newpage
 
 Copyright 2013 by Jeff Knupp
 
@@ -145,12 +146,12 @@ $endfor$
 $if(toc)$
 {
 \hypersetup{linkcolor=black}
-\setcounter{tocdepth}{$toc-depth$}
+\setsecnumdepth{subsubsection}
 \tableofcontents
 }
 $endif$
-
-
+\newpage
+\mainmatter
 $body$
 
 $if(natbib)$
@@ -174,5 +175,6 @@ $for(include-after)$
 $include-after$
 
 $endfor$
+\backmatter
 \printindex
 \end{document}
