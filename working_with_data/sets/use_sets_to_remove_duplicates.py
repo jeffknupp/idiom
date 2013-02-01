@@ -9,7 +9,7 @@ answer to our problem:
 
 1. A ``set`` contains only unique elements
 1. Adding an already existing element to a ``set`` is essentially "ignored"
-1. A ``set`` can be built from any ``Iterable``
+1. A ``set`` can be built from any ``Iterable`` whose elements are hashable
 
 Continuing the example, we may have an existing `display` function
 that accepts a ``sequence`` and displays its elements in one of many formats.
