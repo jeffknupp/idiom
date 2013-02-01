@@ -4,7 +4,7 @@ This is a book born in the programming trenches. I was on a team of talented C++
 
 The code was **awful**.
 
-Many scripts were so convoluted I couldn't follow them without investing an
+Many scripts were so convoluted I couldn't follow them without investing
 the better part of an afternoon. And these were simple, 300 line scripts. When larger
 applications started appearing, the situation became dire.
 
