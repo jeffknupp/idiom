@@ -46,9 +46,12 @@ def test_idiomatic():
     if (os.path.isdir(target_directory)):
         if not os.path.exists(new_path):
             os.mkdir(new_path)
-        os.rename(os.path.join(current_directory, filename_to_archive), os.path.join(new_path, new_filename))
+        os.rename(
+            os.path.join(current_directory, filename_to_archive),
+            os.path.join(new_path, new_filename))
 
     assert os.path.exists(os.path.join(new_path, new_filename))
+
 
 def test_harmful():
     from datetime import date
@@ -59,6 +62,9 @@ def test_harmful():
     target_directory = './archives'
     today = date.today()
     os.mkdir('./archives/' + str(today))
-    os.rename(filename_to_archive, target_directory + '/' + str(today) + '/' + new_filename)
+    os.rename(
+        filename_to_archive,
+        target_directory + '/' + str(today) + '/' + new_filename)
 
-    assert os.path.exists(target_directory + '/' + str(today) + '/' + new_filename)
+    assert os.path.exists(target_directory + '/' + str(
+        today) + '/' + new_filename)

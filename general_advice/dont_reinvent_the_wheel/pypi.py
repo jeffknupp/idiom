@@ -24,5 +24,5 @@ will download the latest version of the package and install it in your
 
 If you create a package that seems generally useful, strongly consider giving
 back to the Python community by publishing it to PyPI. Doing so is a
-straightforward process, and future developers will (hopefully) thanks you.
+straightforward process, and future developers will (hopefully) thank you.
 """
