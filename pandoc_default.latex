@@ -1,7 +1,7 @@
-\documentclass[$if(fontsize)$$fontsize$,$endif$]{$documentclass$}
+\documentclass[oneside,$if(fontsize)$$fontsize$,$endif$]{$documentclass$}
 %\usepackage{sourcecodepro}
 \usepackage{upquote}
-%\usepackage{DejaVuSans}
+%\usepackage{DejaVu}
 \usepackage{lmodern}
 \usepackage{makeidx}
 \usepackage{ifxetex,ifluatex}
@@ -112,6 +112,8 @@ $if(lang)$
   \usepackage[$lang$]{babel}
 \fi
 $endif$
+\setlrmarginsandblock{1cm}{1cm}{1}
+\checkandfixthelayout[fixed]
 $for(header-includes)$
 $header-includes$
 $endfor$

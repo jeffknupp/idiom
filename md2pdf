@@ -7,10 +7,10 @@
 template_home=$(dirname $(readlink -f $0))
 documentclass=memoir
 
-paper=a4paper
+paper=letter
 #hmargin=2cm
 #vmargin=2cm
-fontsize=14pt
+fontsize=12pt
 #fontsize=11pt
 #fontsize=12pt
 
@@ -19,7 +19,7 @@ fontsize=14pt
 #monofont=Consolas
 #mainfont="DejaVuSans"
 #sansfont="DejaVuSans"
-monofont="Source Sans Pro"
+monofont="Source Code Pro"
 #monofont="DejaVuSansMono"
 language=english
 #language=swedish
