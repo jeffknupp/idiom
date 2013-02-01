@@ -22,8 +22,9 @@ should work for any class you create.
 ``if`` statements in Python make use of "truthiness" implicitly, and you should
 too. Instead of checking if a variable `foo` is `True` like this
 
-    #!py
+~~~~{.python}
     if foo == True:
+~~~~
 
 you should simply check `if foo:`.
 
@@ -44,11 +45,12 @@ There *are* times, however, when comparing directly to `None` is not just
 recommended, but required. A function checking if an argument whose default
 value is `None` was actually set must compare directly to `None` like so:
 
-    #!py
+~~~~{.python}
     def insert_value(value, position=None):
         \"\"\"Inserts a value into my container, optionally at the specified position\"\"\"
         if position is not None:
             ...
+~~~~
 
 What's wrong with `if position:`? Well, if someone wanted to insert into position `0`,
 the function would act as if position hadn't been set, since `0` evaluates to `False`.
