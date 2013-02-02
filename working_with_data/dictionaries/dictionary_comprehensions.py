@@ -27,7 +27,8 @@ def test_harmful():
     assert 'Moe' not in user_email
 
 def test_idiomatic():
-    user_email = {user.name: user.email for user in users_list if user.email}
+    user_email = {user.name: user.email
+                  for user in users_list if user.email}
 
     assert user_email['Larry'] == 'larry@gmail.com'
     assert user_email['Curly'] == 'curly@gmail.com'

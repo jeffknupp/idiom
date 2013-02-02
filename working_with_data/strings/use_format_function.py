@@ -29,13 +29,15 @@ def test_harmful():
 
     def get_formatted_user_info_worst(user):
         # Tedious to type and prone to conversion errors
-        return 'Name: ' + user.name + ', Age: ' + str(user.age) + ', Sex: ' + user.sex
+        return 'Name: ' + user.name + ', Age: ' + \
+                str(user.age) + ', Sex: ' + user.sex
 
     def get_formatted_user_info_slightly_better(user):
-        # No visible connection between the format string placeholders and
-        # values to use. Also, why do I have to know the type? Don't these types
-        # all have __str__ functions?
-        return 'Name: %s, Age: %i, Sex: %c' % (user.name, user.age, user.sex)
+        # No visible connection between the format string placeholders
+        # and values to use. Also, why do I have to know the type?
+        # Don't these types all have __str__ functions?
+        return 'Name: %s, Age: %i, Sex: %c' % (
+            user.name, user.age, user.sex)
 
     assert get_formatted_user_info_worst(jeff) == 'Name: Jeff, Age: 30, Sex: M'
     assert get_formatted_user_info_slightly_better(jeff) == 'Name: Jeff, Age: 30, Sex: M'

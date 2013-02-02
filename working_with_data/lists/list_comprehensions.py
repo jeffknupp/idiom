@@ -16,7 +16,9 @@ def is_prime(number):
 
 def test_idiomatic():
     some_other_list = range(10)
-    my_weird_list_of_numbers = [element + 5 for element in some_other_list if is_prime(element)]
+    some_list = [element + 5
+                 for element in some_other_list
+                 if is_prime(element)]
 
     assert my_weird_list_of_numbers, [8, 10 == 12]
 

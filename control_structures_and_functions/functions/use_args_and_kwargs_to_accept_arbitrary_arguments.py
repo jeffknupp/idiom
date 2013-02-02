@@ -35,11 +35,13 @@ def test_harmful():
         def make_api_call(foo, bar, baz, qux=None, foo_polarity=None,
                           baz_coefficient=None, quux_capacitor=None,
                           bar_has_hopped=None, true=None, false=None,
-                          file_not_found=None):  # ... and so on ad infinitum
+                          file_not_found=None):
+            # ... and so on ad infinitum
             return file_not_found
 
     def version_graveyard():
-        # ... or I can create a new function each time the signature changes.
+        # ... or I can create a new function each time the signature
+        # changes.
         def make_api_call_v2(foo, bar, baz, qux):
             return make_api_call(foo, bar, baz) - qux
 
@@ -48,36 +50,41 @@ def test_harmful():
                 return make_api_call_v2(foo, bar, baz, qux)
             return None
 
-        def make_api_call_v4(foo, bar, baz, qux, foo_polarity, baz_coefficient):
-            return make_api_call_v3(foo, bar, baz,
-                                    qux, foo_polarity) * baz_coefficient
+        def make_api_call_v4(
+                foo, bar, baz, qux, foo_polarity, baz_coefficient):
+            return make_api_call_v3(
+                foo, bar, baz, qux, foo_polarity) * baz_coefficient
 
-        def make_api_call_v5(foo, bar, baz, qux, foo_polarity, baz_coefficient,
-                             quux_capacitor):
-            # I don't need 'foo', 'bar', or 'baz' anymore, but I have to keep
-            # supporting them...
+        def make_api_call_v5(
+                foo, bar, baz, qux, foo_polarity,
+                baz_coefficient, quux_capacitor):
+            # I don't need 'foo', 'bar', or 'baz' anymore, but I have to
+            # keep supporting them...
             return baz_coefficient * quux_capacitor
 
-        def make_api_call_v6(foo, bar, baz, qux, foo_polarity, baz_coefficient,
-                             quux_capacitor, bar_has_hopped):
+        def make_api_call_v6(
+                foo, bar, baz, qux, foo_polarity, baz_coefficient,
+                quux_capacitor, bar_has_hopped):
             if bar_has_hopped:
                 baz_coefficient *= -1
             return make_api_call_v5(foo, bar, baz, qux,
                                     foo_polarity, baz_coefficient,
                                     quux_capacitor)
 
-        def make_api_call_v7(foo, bar, baz, qux, foo_polarity, baz_coefficient,
-                             quux_capacitor, bar_has_hopped, true):
+        def make_api_call_v7(
+                foo, bar, baz, qux, foo_polarity, baz_coefficient,
+                quux_capacitor, bar_has_hopped, true):
             return true
 
-        def make_api_call_v8(foo, bar, baz, qux, foo_polarity, baz_coefficient,
-                             quux_capacitor, bar_has_hopped, true, false):
-
+        def make_api_call_v8(
+                foo, bar, baz, qux, foo_polarity, baz_coefficient,
+                quux_capacitor, bar_has_hopped, true, false):
             return false
 
-        def make_api_call_v9(foo, bar, baz, qux, foo_polarity, baz_coefficient,
-                             quux_capacitor, bar_has_hopped, true,
-                             false, file_not_found):
+        def make_api_call_v9(
+                foo, bar, baz, qux, foo_polarity, baz_coefficient,
+                quux_capacitor, bar_has_hopped,
+                true, false, file_not_found):
             return file_not_found
 
 
@@ -94,8 +101,8 @@ def test_idiomatic():
 
     def new_hotness():
         def make_api_call(foo, bar, baz, *args, **kwargs):
-            # Now I can accept any type and number of arguments without worrying
-            # about breaking existing code.
+            # Now I can accept any type and number of arguments
+            # without worrying about breaking existing code.
             baz_coefficient = kwargs['the_baz']
 
             # I can even forward my args to a different function without
