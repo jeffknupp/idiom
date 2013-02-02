@@ -7,7 +7,7 @@ Python has a language-defined standard set of formatting rules known as [PEP8](h
 ------------------- -------------------------- -------------------------------------------------------
 Class               Camel case                 class StringManipulator():
 Variable            Words joined by underscore words_joined_by_underscore = True
-Function            Words joined by underscore def are_words_joined_by_underscore(words):
+Function            Words joined by underscore def joined_by_underscore(words):
 Constant            All uppercase              SECRET_KEY = 42
 
 Table: *Unless wildly unreasonable, abbreviations should not be used (acronyms are fine if in common use, like 'HTTP')*
