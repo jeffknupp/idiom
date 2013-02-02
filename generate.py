@@ -62,7 +62,7 @@ def strip_lines_from_test_function(lines, code_object):
         start = lines.index(DOCSTRING_SEPARATOR, index) + 1
 
     # Strip out any assert_* lines, which are used for internal testing.
-    return ''.join([line for line in lines[start:] if 'assert' not in line]).replace('##!', '')
+    return ''.join([line[4:] for line in lines[start:] if 'assert' not in line]).replace('##!', '')
 
 
 def get_heading_prefix(path):
