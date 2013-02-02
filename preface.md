@@ -1,41 +1,29 @@
+\newpage
+
 # Preface
 
-This is a book born in the programming trenches. I was on a team of talented C++ server developers who were beginning to use Python for ancillary tasks. Though none had previous experience with Python, they were all able to become productive in the language quickly. They wrote log scrapers, report generators, simple web applications, you name it. There was only one problem.
+There's a famous old quote about writing maintainable software:
 
-The code was **awful**.
+    Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live.
+    --John Woods comp.lang.c++
 
-Many scripts were so convoluted I couldn't follow them without investing
-the better part of an afternoon. And these were simple, 300 line scripts. When larger
-applications started appearing, the situation became dire.
+While I'm not usually one for aphorisms, this one strikes a cord with me. Maybe it's because I've spent my professional career writing software at huge companies, but I have yet to inherit code that didn't eventually cause me to curse the original author at some point. Everyone (besides you, of course, dear reader) struggles to write code that's easy to maintain. When Python became popular, many thought that, because of its terseness, it would naturally lead to more maintainable software.
 
-I couldn't understand why the quality of the code was so poor. These
-were smart, talented developers. I'd read reams of their C++ and knew them
-to be capable of writing high quality code. Why then, was there such a difference in their Python?
+Alas, maintainability is not an emergent property of using an expressive language. Badly written Python code is just as unmaintainable as badly written C++, Perl, Java and all the rest of the languages known for their, *ahem*, readability. Terse code is not a free lunch.
 
-It boiled down to one, simple fact: **they weren't writing idiomatic Python code.**
+So what do we do? Resign ourselves to maintaining code we can't understand? Rant on Twitter and The Daily WTF about the awful code we have to work on? What must we do to stop the pain?
 
-Because they hadn't been around Python long enough to pick up what was
-"Pythonic", they unknowingly wrote working Python that looked like a cross
-between Bash scripts and Perl. That's what they were familiar with, so that was the style
-in which they wrote. And it was a nightmare.
+**Write. Idiomatic. Code.**
 
-What they needed was a list of idioms in an easy to digest format. A series of
-"This, not that" examples to expose them to the "Pythonic" way to complete
-common tasks. When I couldn't find such a list that was both up-to-date and maintained, I wrote one. That
-hastily written list first appeared in a [blog post](http://www.jeffknupp.com/blog/2012/10/04/writing-idiomatic-python/), after being the basis for a presentation I gave to my team. 
+It's that simple. Idioms in a programming language are a sort of lingua franca to let future readers know exactly what we're trying to accomplish. We may document our code extensively, write exhaustive unit tests, and hold code reviews three times a day, but the fact remains: when someone else needs to make changes, the code is king. All the documentation in the world won't help you understand unreadable code. After all, how can they even be sure the code is doing what the documentation says?
 
-But I knew there were many more useful idioms than those in my initial list. I
-also strongly believed that other programmers, new to Python, would find the
-compilation of idioms as helpful as did my colleagues. And so this book was
-born.
+Most of the time we're looking at someone else's code, it's because there's a problem. But idiomatic code helps here, too. Even if it's wrong, when code is written idiomatically, it's far easier spot bugs. Idiomatic code reduces the cognitive load on the reader. After learning a language's idioms, you'll spend less time wondering "Wait, why are they using a named tuple there" and more time understanding what the code actually does.
 
-The experience of writing a technical book is humbling. It has been far more
-difficult than I imagined. I have a new found respect for those who do so
-professionally. Writing a book full of example code is an arduous, painstaking process; progress is
-agonizingly slow. I never imagined that the most comprehensive automated 
-build and test system I would ever use would be building and testing *a book*.
+After you learn and internalize a language's idioms, reading the code of a like-minded developer feels like speed reading. You're no longer stopping at every line, trying to figure out what it does while struggling to keep in mind what came before. Instead, you'll find yourself almost skimming the code, thinking things like 'OK, open a file, transform the contents to a sorted list, generate the giant report in a thread-safe way.' When you have that level of insight into code someone else wrote, there's no bug you can't fix and no enhancement you can't make.
 
-That being said, I hope you find the book useful. It is meant to be a living
+All of this sounds great, right? There's only one catch: you have to know and use a language's idioms to benefit. Enter Writing Idiomatic Python. What started as a hasty blog post of idioms (fueled largely by my frustration while fixing the code of experienced developers new to Python) is now a full-fledged eBook.
+
+I hope you find the book useful. It is meant to be a living
 document, updated in near-real time with corrections, clarifications, and
 additions. If you find an error in the text or have difficulty deciphering a
 passage, please feel free to email me at [jeff@jeffknupp.com](mailto:jeff@jeffknupp.com).
@@ -47,3 +35,21 @@ Cheers,
 Jeff Knupp
 
 *January, 2013*
+
+\newpage
+
+# Change List
+
+## Version 1.1, February 2, 2013
+
+* **New idiom:** "Use ``sys.exit`` in your script to return proper error codes" idiom
+* Greatly expanded discussion in "Avoid comparing directly to True, False, or None" and
+    added mention of comparison to None when checking if optional arguments were
+    set (to match the idiom "Avoid using '', \[], and {} as default parameters to functions".
+* Expanded "Use the ``* operator`` to represent the "rest" of a list" idiom expanded with
+    additional cases
+* Fixed various typos and grammatical changes
+* Changed font size and various layout issues (some of which caused text to run
+  off the page
+
+\newpage

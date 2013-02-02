@@ -39,7 +39,7 @@ pandoc \
 -V language=$language -V paper=$paper -V geometry:hmargin=$hmargin -V geometry:vmargin=$vmargin \
 -V mainfont="$mainfont" -V sansfont="$sansfont" -V monofont="$monofont" \
 -V geometry=$geometry -V alignment=$alignment -V columns=$columns \
--V fontsize=$fontsize -V nohyphenation=$nohyphenation -B preface.tex \
+-V fontsize=$fontsize -V nohyphenation=$nohyphenation \
 -V documentclass=$documentclass \
 $@
 
