@@ -23,7 +23,7 @@ Before, I hinted that the single and double underscore prefix were more than mer
 fact that prepending attribute names in a class *does actually do something*. Prepending a single underscore means that the
 symbol won't be imported if the '__all__' idiom is used. Prepending two underscores to an attribute name invokes Python's name mangling. This has the effect of
 making it far less likely someone who subclasses your class with inadvertently replace your class's attribute with something unintended.
-If `Foo` is a class,  the definition `def __bar()` will be 'mangled' to _classname__attributename.
+If `Foo` is a class,  the definition `def __bar()` will be 'mangled' to `_classname__attributename`.
 """
 
 import pytest
@@ -110,5 +110,4 @@ def test_idiomatic():
     assert Baz()
     assert q.id == 42
     assert not q.should_destroy_earth()
-    with pytest.raises(AttributeError):
-        getattr(q, '__id')
+    getattr(q, '__id')

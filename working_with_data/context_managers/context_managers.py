@@ -27,7 +27,7 @@ def some_function_that_throws_exceptions(line):
 path_to_file = inspect.getfile(inspect.currentframe())
 
 def test_idiomatic():
-    with pytest.raises(Exception):
+    with pytest.raises(Exception): ##X
         with open(path_to_file, 'r') as file_handle:
             for line in file_handle:
                 if some_function_that_throws_exceptions(line):
@@ -36,7 +36,7 @@ def test_idiomatic():
 
 
 def test_harmful():
-    with pytest.raises(Exception):
+    with pytest.raises(Exception): ##X
         file_handle = open(path_to_file, 'r')
         for line in file_handle.readlines():
             if some_function_that_throws_exceptions(line):

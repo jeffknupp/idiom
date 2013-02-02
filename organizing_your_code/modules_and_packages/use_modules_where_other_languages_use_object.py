@@ -6,8 +6,8 @@ in general using a language that facilitates it) use ``classes`` and
 ``polymorphism`` relatively sparingly. There are a number of reasons why.
 
 Most data that would otherwise stored in a ``class`` can be represented
-using the simple ``list``, ``dict``, and ``set`` types. Add to that
-the fact Python has a wide variety of built in functions and standard
+using the simple ``list``, ``dict``, and ``set`` types.  Python has a wide
+variety of built-in functions and standard
 library modules optimized (both in design and implementation) to interact
 with them. One can make a compelling case that classes should be used only
 when necessary and almost never at API boundaries.
