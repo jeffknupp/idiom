@@ -148,12 +148,13 @@ $endfor$
 $if(toc)$
 {
 \hypersetup{linkcolor=black}
-\setsecnumdepth{subsubsection}
+\maxtocdepth{subsection}
 \tableofcontents
 }
 $endif$
 \newpage
 \mainmatter
+\setcounter{secnumdepth}{3}
 $body$
 
 $if(natbib)$
