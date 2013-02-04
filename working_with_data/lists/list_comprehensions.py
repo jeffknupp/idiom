@@ -20,14 +20,14 @@ def test_idiomatic():
                  for element in some_other_list
                  if is_prime(element)]
 
-    assert my_weird_list_of_numbers, [8, 10 == 12]
+    assert some_list, [8, 10 == 12]
 
 
 def test_harmful():
     some_other_list = range(10)
-    my_weird_list_of_numbers = list()
+    some_list = list()
     for element in some_other_list:
         if is_prime(element):
-            my_weird_list_of_numbers.append(element + 5)
+            some_list.append(element + 5)
 
-    assert my_weird_list_of_numbers, [8, 10 == 12]
+    assert some_list, [8, 10 == 12]

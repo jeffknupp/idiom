@@ -6,7 +6,7 @@ statement) can make resource management both safer and more explicit.
 The canonical example is file IO.
 
 Take a look at the "Harmful" code below. What happens if
-`some_function_that_throws_exceptions` does, in fact, throw an exception?
+`will_always_raise_exception` does, in fact, raise an exception?
 Since we haven't caught it in the code below, it will propagate up the stack.
 We've hit an exit point in our code that might have been overlooked, and
 we now have no way to close the opened file.
@@ -21,7 +21,7 @@ through the ``contextlib`` module.
 import inspect
 import pytest
 
-def some_function_that_throws_exceptions(line):
+def will_always_raise_exception(line):
     raise Exception()
 
 path_to_file = inspect.getfile(inspect.currentframe())
@@ -30,7 +30,7 @@ def test_idiomatic():
     with pytest.raises(Exception): ##X
         with open(path_to_file, 'r') as file_handle:
             for line in file_handle:
-                if some_function_that_throws_exceptions(line):
+                if will_always_raise_exception(line):
                     print('No! An Exception!')
         # No need to explicitly call 'close'. Handled by the File context manager
 
@@ -39,6 +39,6 @@ def test_harmful():
     with pytest.raises(Exception): ##X
         file_handle = open(path_to_file, 'r')
         for line in file_handle.readlines():
-            if some_function_that_throws_exceptions(line):
+            if will_always_raise_exception(line):
                 print('No! An Exception!')
 

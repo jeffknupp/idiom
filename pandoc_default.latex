@@ -117,17 +117,13 @@ $endif$
 $for(header-includes)$
 $header-includes$
 $endfor$
-$if(title)$
-\title{$title$}
-$endif$
-\author{$for(author)$$author$$sep$ \and $endfor$}
-\date{$date$}
+\title{Writing Idiomatic Python}
+\author{Jeff Knupp}
+\date{2013}
 
 \begin{document}
 \frontmatter
-$if(title)$
 \maketitle
-$endif$
 
 \newpage
 

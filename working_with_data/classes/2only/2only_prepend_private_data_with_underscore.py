@@ -61,8 +61,11 @@ def test_harmful():
             self.id = 42 # No relation to Foo's id, purely coincidental
 
     q = Qux()
-    with pytest.raises(TypeError):
-        b = Baz()
+    with pytest.raises(TypeError): ##X
+        b = Baz() ##X
+    ##!b = Baz()  # Raises 'TypeError'
+    ##!q.should_destroy_earth()  # returns True
+    ##!q.id == 42  # returns True
     assert q.should_destroy_earth()
     assert q.id == 42
 
@@ -107,7 +110,9 @@ def test_idiomatic():
             super(Qux, self).__init__()
 
     q = Qux()
+    ##!b = Baz()  # Works find now
+    ##!q.should_destroy_earth()  # returns False
+    ##!q.id == 42  # returns True
     assert Baz()
     assert q.id == 42
     assert not q.should_destroy_earth()
-    getattr(q, '__id')
