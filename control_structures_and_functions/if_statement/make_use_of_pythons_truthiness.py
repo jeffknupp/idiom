@@ -47,7 +47,8 @@ value is `None` was actually set must compare directly to `None` like so:
 
 ~~~~{.python}
 def insert_value(value, position=None):
-    \"\"\"Inserts a value into my container, optionally at the specified position\"\"\"
+    \"\"\"Inserts a value into my container, optionally at the
+    specified position\"\"\"
     if position is not None:
         ...
 ~~~~
