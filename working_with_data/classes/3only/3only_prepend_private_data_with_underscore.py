@@ -110,7 +110,7 @@ def test_idiomatic():
             super(Qux, self).__init__()
 
     q = Qux()
-    ##!b = Baz()  # Works find now
+    ##!b = Baz()  # Works fine now
     ##!q.should_destroy_earth()  # returns False
     ##!q.id == 42  # returns True
     assert Baz()
