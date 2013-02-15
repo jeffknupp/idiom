@@ -15,7 +15,7 @@ of", one level per dot.  Note that ``relative imports`` must use
 the `from ... import ...` style. `import foo` is always treated as an absolute
 import.
 
-Alternatively, using an `absolute import` you would write
+Alternatively, using an `absolute import` you would write \n
 `import package.other_module` (possibly with an ``as`` clause to
 alias the module to a shorter name.
 

@@ -60,8 +60,8 @@ def test_harmful():
         process_tweet(tweet)
 
     # Uh, I want to keep showing tweets until the program is quit.
-    # What do I do now? Just keep calling get_twitter_stream_for_keyword?
-    # That seems stupid.
+    # What do I do now? Just keep calling 
+    # get_twitter_stream_for_keyword?  That seems stupid.
 
     def get_list_of_incredibly_complex_calculation_results(data):
         return [first_incredibly_long_calculation(data),
@@ -95,10 +95,11 @@ def test_idiomatic():
         process_tweet(tweet)
 
     def get_list_of_incredibly_complex_calculation_results(data):
-        """A simple example to be sure, but now when the client code
-        iterates over the call to
-        'get_list_of_incredibly_complex_calculation_results', we only do as
-        much work as necessary to generate the current item.
+        """A simple example to be sure, but now when the client 
+        code iterates over the call to
+        'get_list_of_incredibly_complex_calculation_results', 
+        we only do as much work as necessary to generate the 
+        current item.
 
         """
         yield first_incredibly_long_calculation(data)

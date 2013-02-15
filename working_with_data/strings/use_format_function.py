@@ -45,9 +45,12 @@ def test_harmful():
 def test_idiomatic():
 
     def get_formatted_user_info(user):
-        # Clear and concise. At a glance I can tell exactly what the output
-        # should be.
-        return 'Name: {user.name}, Age: {user.age}, Sex: {user.sex}'.format(
-                user=user)
+        # Clear and concise. At a glance I can tell exactly what 
+        # the output should be. Note: this string could be returned
+        # directly, but the string itself is too long to fit on the
+        # page.
+        output = 'Name: {user.name}, Age: {user.age}'
+        ', Sex: {user.sex}'.format(user=user)
+        return output
 
     assert get_formatted_user_info(jeff) == 'Name: Jeff, Age: 30, Sex: M'

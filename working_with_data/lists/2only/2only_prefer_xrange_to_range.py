@@ -12,7 +12,8 @@ performance gains can be substantial.
 
 def test_harmful():
 
-    # A loop over a large range that breaks out early: a double whammy!
+    # A loop over a large range that breaks out 
+    # early: a double whammy!
     even_number = int()
     for index in range (1000000):
         if index % 2 == 0:

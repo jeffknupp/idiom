@@ -45,20 +45,23 @@ def test_harmful():
         def get_value(self, some_new_parameter):
             """Since 'get_value' is called from the base class's
             __init__ method and the base class definition doesn't
-            take a parameter, trying to create a Baz instance will fail
+            take a parameter, trying to create a Baz instance will 
+            fail.
 
             """
             pass
 
     class Qux(Foo):
         """We aren't aware of Foo's internals, and we innocently
-        create an instance attribute named 'id' and set it to 42. This
-        overwrites Foo's id attribute and we inadvertently blow up the earth.
+        create an instance attribute named 'id' and set it to 42. 
+        This overwrites Foo's id attribute and we inadvertently 
+        blow up the earth.
 
         """
         def __init__(self):
             super(Qux, self).__init__()
-            self.id = 42 # No relation to Foo's id, purely coincidental
+            self.id = 42 
+            # No relation to Foo's id, purely coincidental
 
     q = Qux()
     with pytest.raises(TypeError): ##X
@@ -73,12 +76,13 @@ def test_idiomatic():
 
     class Foo():
         def __init__(self):
-            """Since 'id' is of vital importance to us, we don't want a
-            derived class accidentally overwriting it. We'll prepend
-            with double underscores to introduce name mangling.
+            """Since 'id' is of vital importance to us, we don't 
+            want a derived class accidentally overwriting it. We'll
+            prepend with double underscores to introduce name 
+            mangling.
             """
             self.__id = 8
-            self.value = self.__get_value() # Call our 'private copy'
+            self.value = self.__get_value() # Our 'private copy'
 
         def get_value(self):
             pass
@@ -87,8 +91,9 @@ def test_idiomatic():
             return self.__id == 42
 
         # Here, we're storing an 'private copy' of get_value,
-        # and assigning it to '__get_value'. Even if a derived class
-        # overrides get_value is a way incompatible with ours, we're fine
+        # and assigning it to '__get_value'. Even if a derived 
+        # class overrides get_value is a way incompatible with 
+        # ours, we're fine
         __get_value = get_value
 
 
@@ -99,14 +104,15 @@ def test_idiomatic():
 
     class Qux(Foo):
         def __init__(self):
-            """Now when we set 'id' to 42, it's not the same 'id' that
-            'should_destroy_earth' is concerned with. In fact, if you inspect
-            a Qux object, you'll find it doesn't have an __id attribute. So we
-            can't mistakenly change Foo's __id attribute even
-            if we wanted to.
+            """Now when we set 'id' to 42, it's not the same 'id' 
+            that 'should_destroy_earth' is concerned with. In fact, 
+            if you inspect a Qux object, you'll find it doesn't 
+            have an __id attribute. So we can't mistakenly change 
+            Foo's __id attribute even if we wanted to.
 
             """
-            self.id = 42 # No relation to Foo's id, purely coincidental
+            self.id = 42 
+            # No relation to Foo's id, purely coincidental
             super(Qux, self).__init__()
 
     q = Qux()
