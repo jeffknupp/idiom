@@ -1,4 +1,4 @@
-\documentclass[oneside,$if(fontsize)$$fontsize$,$endif$]{$documentclass$}
+\documentclass[ebook,11pt]{$documentclass$}
 %\usepackage{sourcecodepro}
 \usepackage{upquote}
 %\usepackage{DejaVu}
@@ -28,6 +28,10 @@ $if(monofont)$
     \setmonofont{$monofont$}
 $endif$
 \fi
+\setlrmarginsandblock{.375in}{.25in}{*}
+\setulmarginsandblock{2cm}{2cm}{*}
+\setheaderspaces{.25in}{*}{*}
+\checkandfixthelayout[fixed]
 $if(geometry)$
 \usepackage[$for(geometry)$$geometry$$sep$,$endfor$]{geometry}
 $endif$
@@ -93,9 +97,6 @@ $if(strikeout)$
 % avoid problems with \sout in headers with hyperref:
 \pdfstringdefDisableCommands{\renewcommand{\sout}{}}
 $endif$
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\emergencystretch}{3em}  % prevent overfull lines
 $if(numbersections)$
 $else$
 \setcounter{secnumdepth}{0}
@@ -112,8 +113,6 @@ $if(lang)$
   \usepackage[$lang$]{babel}
 \fi
 $endif$
-\setlrmarginsandblock{1cm}{1cm}{1}
-\checkandfixthelayout[fixed]
 $for(header-includes)$
 $header-includes$
 $endfor$
