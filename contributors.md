@@ -9,3 +9,4 @@ greatly helped improve the quality of this text.
 * Michael G. Lerner
 * Daniel Smith
 * Arne Sellmann
+* Nick Van Hoogenstyn
