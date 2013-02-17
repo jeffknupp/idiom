@@ -51,7 +51,12 @@ Jeff Knupp
     additional cases
 * Fixed page numbering issue causing numbers in table of contents and index not
   to match the text
-* Fixed various typos and grammatical changes
+* Fixed various typos and grammatical errors
 * Changed font size and various layout issues (some of which caused text to run
   off the page
 * Changed preface text
+
+## Version 1.2, February 17, 2013
+
+* Improved formatting for epub and Kindle versions
+* Fixed various typos and grammatical errors
