@@ -43,7 +43,7 @@ and you're only helping yourself by doing so.
 """
 
 def test_harmful():
-    def calculate_stastics(value_list):
+    def calculate_statistics(value_list):
 
         # calculates various statistics for a list of numbers
         
@@ -52,7 +52,7 @@ def test_harmful():
         pass ##!
 
 def test_idiomatic():
-    def calculate_stastics(value_list):
+    def calculate_statistics(value_list):
         """Return a tuple containing the  mean, median, and mode of a list of integers
 
         Arguments:
