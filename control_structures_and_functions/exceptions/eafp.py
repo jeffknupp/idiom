@@ -36,24 +36,32 @@ EAFP-style code presents the end goal first. The error handling code that follow
 is easier to read; you already know the operation that could have failed.
 """
 
-test_dict = {'a': 'a value'}
+config_dict_good = {'ENABLE_LOGGING': True, 'DEFAULT_LOG_LEVEL': 1}
+config_dict_bad = {'DEFAULT_LOG_LEVEL': 1}
 
 def test_harmful():
     def get_log_level(config_dict):
-        if not 'MINIMUM_LOG_LEVEL' in config_dict:
-            return 0
-        elif not 'MAXIMUM_LOG_LEVEL' in config_dict
-            return 0
-        max_level = config_dict['MAXIMUM_LOG_LEVEL'] 
-        min_level = config_dict['MINIMUM_LOG_LEVEL']
-        average_log_level = (max_level - min_level) / 2
-        # TODO: add some thread unsafe code that's fixed by Exception checking.
-        # Logging is stupid example
-            
+        if 'ENABLE_LOGGING' in config_dict:
+            if config_dict['ENABLE_LOGGING'] != True:
+                return None
+            elif not 'DEFAULT_LOG_LEVEL' in config_dict:
+                return None
+            else: return config_dict['DEFAULT_LOG_LEVEL']
+        else:
+            return None
 
+    assert (get_log_level(config_dict_good) == 1)
+    assert (get_log_level(config_dict_bad) is None)
+        #
 def test_idiomatic():
-    def print_dict_element(value, dictionary):
+    def get_log_level(config_dict):
         try:
-            print(dictionary[value])
-        except KeyError, TypeError:
-            pass
+            if config_dict['ENABLE_LOGGING']:
+                return config_dict['DEFAULT_LOG_LEVEL']
+        except KeyError:
+            # if either value wasn't present, a KeyError will be raised, so
+            # return None
+            return None
+
+    assert (get_log_level(config_dict_good) == 1)
+    assert (get_log_level(config_dict_bad) is None)
