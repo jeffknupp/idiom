@@ -20,8 +20,6 @@ code *never* generates an exception. Almost none of the idioms described in this
 book are meant to be mechanically followed: use your head.
 """
 
-import requests
-
 def test_harmful():
     ##! import requests
     def get_json_response(url):
@@ -29,7 +27,7 @@ def test_harmful():
             r = requests.get(url)
             return r.json()
         except:
-            print 'Oops, something went wrong!'
+            print('Oops, something went wrong!')
             return None
 
 def test_idiomatic():
