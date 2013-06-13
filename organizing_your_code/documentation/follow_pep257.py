@@ -44,12 +44,12 @@ and you're only helping yourself by doing so.
 
 def test_harmful():
     def calculate_statistics(value_list):
-
+        ##!
         # calculates various statistics for a list of numbers
         
-        # body of the function...
+        ##!<The body of the function>
         
-        pass ##!
+        pass ##X
 
 def test_idiomatic():
     def calculate_statistics(value_list):
@@ -61,5 +61,6 @@ def test_idiomatic():
         value_list -- a list of integer values
 
         """
-        # body of the function...
-        pass ##!
+        ##!<The body of the function>
+        
+        pass ##X
