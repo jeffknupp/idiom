@@ -21,7 +21,7 @@ book are meant to be mechanically followed: use your head.
 """
 
 def test_harmful():
-    ##! import requests
+    ##!import requests
     def get_json_response(url):
         try:
             r = requests.get(url)
@@ -31,7 +31,7 @@ def test_harmful():
             return None
 
 def test_idiomatic():
-    ##! import requests
+    ##!import requests
     def get_json_response(url):
         return requests.get(url).json()
 

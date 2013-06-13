@@ -107,7 +107,7 @@ def write_section(section_name, version, versioned_output_filename):
     version_directory_name = version + 'only'
     with open(versioned_output_filename, 'a') as output_handle:
 
-        for root, dirnames, filenames in os.walk(section_path):
+        for root, _, filenames in os.walk(section_path):
             if '__pycache__' in root:
                 continue
             if 'only' in root and os.path.split(root)[1] != version_directory_name:
