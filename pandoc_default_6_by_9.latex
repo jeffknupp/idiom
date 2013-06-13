@@ -1,13 +1,13 @@
 \documentclass[ebook,11pt]{$documentclass$}
 %\usepackage{sourcecodepro}
-\usepackage{upquote}
+%\usepackage{upquote}
 %\usepackage{DejaVu}
-\usepackage{lmodern}
+%\usepackage{lmodern}
 \usepackage{makeidx}
 \usepackage{ifxetex,ifluatex}
 \usepackage{fixltx2e} % provides \textsubscript
 \ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
-  \usepackage[utf-8]{inputenc}
+  \usepackage{inputenc}
 $if(euro)$
   \usepackage{eurosym}
 $endif$

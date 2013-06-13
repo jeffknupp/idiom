@@ -53,7 +53,9 @@ def test_harmful():
 
 def test_idiomatic():
     def calculate_statistics(value_list):
-        """Return a tuple containing the  mean, median, and mode of a list of integers
+        """Return a tuple containing the  mean, median, 
+        and mode of a list of integers
+        
 
         Arguments:
         value_list -- a list of integer values
