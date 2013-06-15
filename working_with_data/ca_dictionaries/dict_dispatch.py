@@ -50,7 +50,7 @@ def test_idiomatic():
     def apply_operation(left_operand, right_operand, operator):
         import operator as op
         operator_mapper = {'+': op.add, '-': op.sub, 
-                '*': op.mul, r'\\': op.div}
+                '*': op.mul, '/': op.truediv}
         return operator_mapper[operator](left_operand, right_operand)
 
     assert apply_operation(1, 2, '+') == 3
