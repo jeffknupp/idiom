@@ -18,8 +18,8 @@ So how does this help us with `switch...case` statements? Rather than trying to
 emulate the exact functionality, we can take advantage of the fact that
 functions are first class object and can be stored as values in a `dict`.
 Returning to the calculator example, storing the string operator (e.g. "+") as
-the key and it's assocated function as the value, we arrive at a clear, readable
-way to acheive the same functionality as `switch...case`.
+the key and it's associated function as the value, we arrive at a clear, readable
+way to achieve the same functionality as `switch...case`.
 
 This idiom is useful for more than just picking a function to dispatch using a
 string key. It can be generalized to *anything* that can be used as a `dict`
