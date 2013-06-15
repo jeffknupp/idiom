@@ -15,4 +15,45 @@ concept*, and many other powerful concepts use first-class functions as a
 building block.
 
 So how does this help us with `switch...case` statements? Rather than trying to
-emulate the exact functionality 
+emulate the exact functionality, we can take advantage of the fact that
+functions are first class object and can be stored as values in a `dict`.
+Returning to the calculator example, storing the string operator (e.g. "+") as
+the key and it's assocated function as the value, we arrive at a clear, readable
+way to acheive the same functionality as `switch...case`.
+
+This idiom is useful for more than just picking a function to dispatch using a
+string key. It can be generalized to *anything* that can be used as a `dict`
+key, which in Python is just about everything. Using this method, one could 
+create a Factory class that chooses which type to instantiate via a parameter.
+Or it could be used to store states and their transitions when building a state
+machine. Once you fully appreciate the power of "everything is an object",
+you'll find elegant solutions to once-difficult problems.
+"""
+
+def test_harmful():
+    def apply_operation(left_operand, right_operand, operator):
+        if operator == '+':
+            return left_operand + right_operand
+        elif operator == '-':
+            return left_operand - right_operand
+        elif operator == '*':
+            return left_operand * right_operand
+        elif operator == '/':
+            return left_operand / right_operand
+
+    assert apply_operation(1, 2, '+') == 3
+    assert apply_operation(1, 2, '-') == -1
+    assert apply_operation(2, 2, '*') == 4
+    assert apply_operation(9, 3, '/') == 3
+    
+def test_idiomatic():
+    def apply_operation(left_operand, right_operand, operator):
+        import operator as op
+        operator_mapper = {'+': op.add, '-': op.sub, 
+                '*': op.mul, r'\\': op.div}
+        return operator_mapper[operator](left_operand, right_operand)
+
+    assert apply_operation(1, 2, '+') == 3
+    assert apply_operation(1, 2, '-') == -1
+    assert apply_operation(2, 2, '*') == 4
+    assert apply_operation(9, 3, '/') == 3
