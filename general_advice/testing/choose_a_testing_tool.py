@@ -14,7 +14,7 @@ includes:
 * Automated test discovery
 * Object-oriented resources for creating test cases and test suites 
 * An easy to use command line interface
-* Ability to selectivly enable/disable a subset of tests
+* Ability to selectively enable/disable a subset of tests
 
 If you find the `unittest` module lacking in functionality or writing test code
 not as intuitive as you'd like, there are a number of third-party tools
