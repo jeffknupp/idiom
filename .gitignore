@@ -5,6 +5,10 @@
 .coverage
 output
 writing_idiomatic_python.md
+writing_idiomatic_python_2.*
+writing_idiomatic_python_3.*
+contributors.latex
+*.bak
 .tox
 MANIFEST
 build
