@@ -2,7 +2,8 @@
 
 I actively solicit feedback on bugs, typos, grammatical and spelling errors, and
 unclear portions of the text. The following **awesome** individuals have
-greatly helped improve the quality of this text.
+greatly helped improve the quality of this text by emailing me about an issue
+they found.
 
 * R. Daneel Olivaw
 * Jonathon Capps
@@ -10,3 +11,8 @@ greatly helped improve the quality of this text.
 * Daniel Smith
 * Arne Sellmann
 * Nick Van Hoogenstyn
+* Kiran Gangadharan
+* Brian Brechbuhl
+* Mike White
+* Brandon Devine
+* Johannes Krampf
