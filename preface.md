@@ -60,3 +60,33 @@ Jeff Knupp
 
 * Improved formatting for epub and Kindle versions
 * Fixed various typos and grammatical errors
+
+## Version 1.3, June 16, 2013
+
+* **3 New Sections: Exceptions, Testing, Documentation**
+    * These will be expanded in future versions
+* **New Idiom:** "Use a `dict` as a substitute for a `switch...case` statement"
+* **Python 2.7+ New Idiom:** "Use the function-based version of `print`"
+    * Previously, the use of `print()` as a function in the Python 2.7+ edition
+      code samples was a source of confusion as the `import` statement enabling
+      it was omitted for brevity
+* "Convetions" section outlining a number of conventions used in the book.
+  Specifically, those listed were identified by readers as a source of
+  confusion.
+* **11 new idioms and 3 new sections in total**
+
+# Conventions
+
+This book adopts a number of conventions for convenience and readability
+purposes. Two in particular bear mentioning explicitly to clear up any
+confusion:
+
+* `print()` is used as a function in both editions of the book. In the 2.7+
+edition, there is an idiom devoted to using print in this way through the
+statement `from __future__ import print_function`. In all other code samples,
+this import statement is omitted for brevity.
+* In some code samples, PEP-8 and/or PEP-257 are violated to accomodate
+formatting limitations or for brevity. In particular, most functions in
+code samples do not contain docstrings. Here again, the book has an explicit
+idiom regarding the consistent use of docstrings; they are ommitted for brevity.
+This may change in future versions

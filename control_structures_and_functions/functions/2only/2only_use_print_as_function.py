@@ -18,41 +18,9 @@ easy as possible, using the fuction-based `print` is recommended.
 """
 
 def test_harmful():
-    def print_user_details(name, age, location):
-        """ >>> print_user_details('Jeff', 30, 'New York City')
-        Jeff 30 New York City
-        """
-        print name, age, location
+    ##!print 1, 'foo', __name__
+    pass ##X
 
-    # ... later, we want to change the function to 
-    # separate items with a comma
-
-    print_user_details('Jeff', 30, 'New York City') ##!
-
-    def print_user_details(name, age, location):
-        """ >>> 
-        Jeff, 30, New York City
-        """
-        # changing the original version is not straightforward
-        print name + ', ' + age + ', ' + location
-
-    print_user_details('Jeff', 30, 'New York City') ##!
-    
 def test_idiomatic():
-    from __future__ import print_function 
-
-    def print_user_details(name, age, location):
-        """ >>> print_user_details('Jeff', 30, 'New York City')
-        Jeff 30 New York City
-        """
-        print (name, age, location)
-
-    # ... later, we want to change the function to 
-    # separate items with a comma
-
-    def print_user_details(name, age, location):
-        """ >>> print_user_details('Jeff', 30, 'New York City')
-        Jeff, 30, New York City
-        """
-        # change is mechanical and straightforward
-        print (name, age, location, sep=', ')
+    ##!from __future__ import print_function
+    print(1, 'foo', __name__)

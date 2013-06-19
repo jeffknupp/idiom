@@ -1,5 +1,5 @@
 """
-Use underscores in function and variable names to help mark "private" data
+Use leading underscores in function and variable names to denote "private" data
 
 All attributes of a class, be they data or functions, are inherently "public" in Python.
 A client is free to add attributes to a class after it's been defined. In addition,
