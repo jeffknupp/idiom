@@ -107,14 +107,15 @@ def write_section(section_name, version, versioned_output_filename):
     version_directory_name = version + 'only'
     with open(versioned_output_filename, 'a') as output_handle:
 
-        for root, _, filenames in os.walk(section_path):
+        for root, dirnames, filenames in os.walk(section_path, topdown=True):
+            dirnames[:] = sorted(dirnames)
             if '__pycache__' in root:
                 continue
             if 'only' in root and os.path.split(root)[1] != version_directory_name:
                 continue
             elif 'only' not in root:
                 output_handle.write(get_formatted_title(root))
-            for filename in fnmatch.filter(filenames, '[23a-z]*.py'):
+            for filename in sorted(fnmatch.filter(filenames, '[23a-z]*.py')):
                 relative_path = os.path.join(os.path.relpath(root), filename)
                 output_handle.write(get_formatted_idiom(relative_path) + PAGE_BREAK)
 
