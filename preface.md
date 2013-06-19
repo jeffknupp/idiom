@@ -90,3 +90,8 @@ formatting limitations or for brevity. In particular, most functions in
 code samples do not contain docstrings. Here again, the book has an explicit
 idiom regarding the consistent use of docstrings; they are ommitted for brevity.
 This may change in future versions
+* All code samples, if they were part of a stand-alone script, would include
+an `if __name__ == '__main__'` statement and a `main()` function, as described
+by the idioms *"Use the `if __name__ == '__main__'` pattern to allow a file to be both imported and run directly"*
+and *"Use ``sys.exit`` in your script to return proper error codes"*. These
+statements are ommitted in code samples for brevity.
