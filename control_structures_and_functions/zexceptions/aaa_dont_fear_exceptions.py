@@ -14,7 +14,7 @@ program is more difficult to follow, they create a burden on calling code when
 allowed to propagate up a call chain, and in many languages they impose a stiff
 performance penalty. These facts have led to a general vilification of exceptions. 
 Many organizations have explicit coding standards that forbid their use 
-(see, for example, (Google's official C++ Style Guide)[http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml#Exceptions] ).
+(see, for example, [Google's official C++ Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml#Exceptions) ).
 
 Python takes a different view. Exceptions can be found in almost every popular
 third-party package, and the Python standard library makes liberal use of them.
