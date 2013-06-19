@@ -3,7 +3,7 @@ Get to know ``PyPI`` (the Python Package Index)
 If Python's standard library doesn't have a package relevant to your
 particular problem, the chances are good that [PyPI](http://pypi.python.org)
 does. As of this writing, there are over **27,000** packages maintained in
-the index.  If your looking to accomplish a particular task and can't find
+the index.  If you're looking to accomplish a particular task and can't find
 a relevant package in PyPI, chances are it doesn't exist.
 
 The index is fully searchable and contains both Python 2 and Python 3 based
