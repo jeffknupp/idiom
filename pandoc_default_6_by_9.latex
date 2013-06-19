@@ -1,8 +1,8 @@
 \documentclass[ebook,11pt]{$documentclass$}
 %\usepackage{sourcecodepro}
-%\usepackage{upquote}
+\usepackage{upquote}
 %\usepackage{DejaVu}
-%\usepackage{lmodern}
+\usepackage{lmodern}
 \usepackage{makeidx}
 \usepackage{ifxetex,ifluatex}
 \usepackage{fixltx2e} % provides \textsubscript
