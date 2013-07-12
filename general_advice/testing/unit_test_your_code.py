@@ -1,5 +1,5 @@
 """Use unit tests to aid in refactoring
-Idiomatic Python code terse and easy to read. Python developers
+Idiomatic Python code is terse and easy to read. Python developers
 are accustomed to getting results quickly without the need to give much thought
 to the organization of code. This is great for rapid prototyping
 and short scripts, but any non-trivial piece of software will likely be
