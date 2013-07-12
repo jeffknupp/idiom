@@ -66,5 +66,4 @@ def test_harmful():
         filename_to_archive,
         target_directory + '/' + str(today) + '/' + new_filename)
 
-    assert os.path.exists(target_directory + '/' + str(
-        today) + '/' + new_filename)
+    assert os.path.exists(target_directory + '/' + str(today) + '/' + new_filename)
