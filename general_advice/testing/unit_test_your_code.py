@@ -11,8 +11,8 @@ students' test scores and outputs the results in nicely-formatted HTML.
 This single function might be *refactored* into two smaller functions: one 
 to perform the calculations and the other to print the results as HTML. 
 After the refactoring, the resulting HTML output will be the same as 
-before, but the structure of the code itself was changed to increase readability.
-Refactoring is a deep topic and a full discussion is outside the scope of 
+before, but the structure of the code itself was changed to increase readability. Refactoring is a 
+deep topic and a full discussion is outside the scope of 
 this book, but it's likely something you'll find yourself doing often.
 
 As you're making changes, though, how do you know if you've inadvertently broken 
