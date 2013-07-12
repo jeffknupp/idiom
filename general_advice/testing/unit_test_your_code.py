@@ -8,10 +8,10 @@ and short scripts, but any non-trivial piece of software will likely be
 To *refactor* code is to restructure it without changing its observable 
 behavior. Imagine we have a function that calculates various statistics about 
 students' test scores and outputs the results in nicely-formatted HTML. 
-This single function might be broken into two smaller functions: one 
-to perform the calculations and the other to print the results as HTML). 
-The resulting HTML output will be the same as before, but the structure of the 
-code itself was changed to increase readability, among other things.  
+This single function might be *refactored* into two smaller functions: one 
+to perform the calculations and the other to print the results as HTML. 
+After the refactoring, the resulting HTML output will be the same as 
+before, but the structure of the code itself was changed to increase readability.
 Refactoring is a deep topic and a full discussion is outside the scope of 
 this book, but it's likely something you'll find yourself doing often.
 
