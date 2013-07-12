@@ -11,6 +11,10 @@ If our function accepts arbitrary arguments, we are free to add new arguments
 in a new version while not breaking existing code using fewer arguments. As
 long as everything is properly documented, the "actual" parameters of a
 function are not of much consequence.
+
+Of course, that's not to say that we should simply stop using named parameters
+in functions. Indeed, this should be our default. There are, however, a number of
+situations where the use of `*args` and `**kwargs` is useful or necessary.
 """
 
 

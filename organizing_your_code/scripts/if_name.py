@@ -24,7 +24,7 @@ def test_idiomatic():
     import os
 
     def divide(a, b):
-        return a/b
+        return a / b
 
     # Will only run if script is executed directly,
     # not when the file is imported as a module
@@ -48,7 +48,7 @@ def test_harmful():
     SECOND_NUMBER = float(sys.argv[2])
 
     def divide(a, b):
-        return a/b
+        return a / b
 
     # I can't import this file (for the super
     # useful 'divide' function) without the following
