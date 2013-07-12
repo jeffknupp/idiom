@@ -1,12 +1,31 @@
 """
-Avoid using `''`, `[]`, and `{}` as ``default parameters`` to functions
-Though this is explicitly mentioned in the Python tutorial, it nevertheless
-surprises even experienced developers. In short: prefer `names=None` to `names=[]`
-for default parameters to functions. Below is the Python Tutorial's treatment
-of the issue.
+Avoid using a mutable object as the `default value` for a function argument
+When the Python interpreter encouters a function definition, default arguments are evaulated
+to determine their value. This evaluation, however, occurs only once. *Calling*
+the function does not trigger another evaluation of the arguments.
+Since the computed value is used in all subsequent calls to the function,
+using a mutable object as a default value often yields unintended results. 
+
+A *mutable* object is one whose value can be changed directly. `list`, `dict`, `set`, and most
+class instances are mutable. We can *mutate* a `list` by calling `append`
+on it. The object has been changed to contain the `append`ed element.
+
+*Immutable* objects, by contrast, can not be altered after they are created. 
+`string`, `int`, and `tuple` objects are all examples of immutable objects. We
+can't directly change the value of a `string`, for example. All `string`
+operations that would alter a `string` instead return *new* `string` objects.
+
+So why does this matter for default arguments? Recall that the value 
+initially computed for a default arugment is reused each time the function is
+called. For immutable objects like `strings`, this is fine, since there is no way
+for us to change that value directly. For mutable objects, however,
+changing the value of a default argument will be reflected in subsequent calls 
+to the function. In the example below (taken from the offical Python tutorial),
+an empty `list` is used as a default argument value. If the function adds an
+element to that `list`, *the `list` argument will still contain that element the
+next time the function is called*. The `list` argument is not "reset" to an empty
+list; rather, the same `list` object is used for every call to that function.
 """
-
-
 
 def test_idiomatic():
     # If you don't want the default to be shared between subsequent
@@ -32,11 +51,6 @@ def test_idiomatic():
     assert f(3) == [3]
 
 def test_harmful():
-    # The default value [of a function] is evaluated only once. 
-    # This makes a difference when the default is a mutable object
-    # such as a list, dictionary, or instances of most classes. For
-    # example, the following function accumulates the arguments 
-    # passed to it on subsequent calls.
 
     def f(a, L=[]):
         L.append(a)
