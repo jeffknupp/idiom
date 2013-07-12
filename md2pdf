@@ -7,9 +7,9 @@
 template_home=$(dirname $(stat -f $0))
 documentclass=memoir
 
-fontsize=14pt
+fontsize=12pt
 
-#mainfont="DejaVuSans"
+mainfont="DejaVuSans"
 #sansfont="DejaVuSans"
 monofont="Source Code Pro"
 #monofont="DejaVuSansMono"
