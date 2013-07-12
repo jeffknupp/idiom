@@ -9,7 +9,7 @@ invoked directly.
 
 There's no good reason to shoehorn test code and application code into the same
 file, but there are a number of reasons not to. The documentation on Python's 
-`unittest` module lists succinctly enumerates these, so I'll simply list
+`unittest` module succinctly enumerates these, so I'll simply list
 their reasons here:
 
 * The test module can be run standalone from the command line.
