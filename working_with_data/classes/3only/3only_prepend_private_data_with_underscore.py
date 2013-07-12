@@ -90,9 +90,9 @@ def test_idiomatic():
         def should_destroy_earth(self):
             return self.__id == 42
 
-        # Here, we're storing an 'private copy' of get_value,
+        # Here, we're storing a 'private copy' of get_value,
         # and assigning it to '__get_value'. Even if a derived 
-        # class overrides get_value is a way incompatible with 
+        # class overrides get_value in a way incompatible with 
         # ours, we're fine
         __get_value = get_value
 
