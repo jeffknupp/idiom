@@ -10,5 +10,7 @@ writing_idiomatic_python_3.*
 contributors.latex
 *.bak
 .tox
+preface.latex
+htmlcov
 MANIFEST
 build
