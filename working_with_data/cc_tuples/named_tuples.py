@@ -1,19 +1,20 @@
 """
 Use `collections.namedtuple` to make `tuple`-heavy code more clear
 The `tuple` is a fantastically useful data structure in Python. Many libraries
-use ``tuples`` to represent data which is arranged in a spreadsheet-like 
+use ``tuples`` to represent data which is logically arranged in a spreadsheet-like 
 structure. Most database libraries, for example, use ``tuples`` to represent a
 single row in a database table. Queries that return multiple rows are
 represented as lists of ``tuples``.
 
-When working with ``tuples`` in this way, each element in the ``tuple`` has a
-specific meaning. In our database example, where a `tuple` represents a
-single row, each element corresponds to a specific column. Instead of writing
+When working with ``tuples`` in this way, each index in the ``tuple`` has a
+specific meaning. In our database example (where a `tuple` represents a
+single result row) each index corresponds to a specific column. Writing
 code that forces you to remember which index corresponds to which column (i.e. 
-``result[3]`` is the ``salary`` column), make use of
-``collections.namedtuple``. A `namedtuple` is a normal `tuple` with a few extra
-capabilities, the most important of which is the ability to access fields by
-names instead of just by index.
+``result[3]`` is the ``salary`` column) is confusing and error prone.
+
+Luckily, the `collections` module has an elegant solution: ``collections.namedtuple``.
+A `namedtuple` is a normal `tuple` with a few extra capabilities. Most importantly,
+``namedtuples`` give you the ability to access fields by names rather than by index.
 
 `collections.namedtuple` is a powerful tool for increasing the readability and
 maintainability of code. The example above was but one of the *many* cases where
