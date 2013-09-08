@@ -14,7 +14,7 @@ Python 2.6 included a mechanism for using the new `print()` function by
 including it in Python's standard mechanism for backporting changes from 
 Python 3 to Python 2: the `__future__` module. For both the reasons listed above
 and, more importantly, to make transitioning your code from Python 2 to 3 as
-easy as possible, using the fuction-based `print` is recommended.
+easy as possible, using the function-based `print` is recommended.
 """
 
 def test_harmful():
