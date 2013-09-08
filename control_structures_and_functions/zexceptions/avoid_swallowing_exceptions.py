@@ -12,7 +12,7 @@ something goes wrong. If you "swallow" an exception with a bare `except` clause,
 you suppress genuinely useful debugging information. If you need to know
 whenever an exception occurs but don't intend to deal with it (say for logging
 purposes), add a bare `raise` to the end of your `except` block. The bare
-`yield` re-raises the exception that was caught. This way, your code runs and
+`raise` re-raises the exception that was caught. This way, your code runs and
 the user still gets useful information when something goes wrong.
 
 Of course, there are valid reasons one would need to ensure some block of 
