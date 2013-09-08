@@ -59,7 +59,8 @@ def test_idiomatic():
             if config_dict['ENABLE_LOGGING']:
                 return config_dict['DEFAULT_LOG_LEVEL']
         except KeyError:
-            # if either value wasn't present, a KeyError will be raised, so
+            # if either value wasn't present, a 
+            # KeyError will be raised, so
             # return None
             return None
 

@@ -70,7 +70,7 @@ Jeff Knupp
     * Previously, the use of `print()` as a function in the Python 2.7+ edition
       code samples was a source of confusion as the `import` statement enabling
       it was omitted for brevity
-* "Convetions" section outlining a number of conventions used in the book.
+* "Conventions" section outlining a number of conventions used in the book.
   Specifically, those listed were identified by readers as a source of
   confusion.
 * **11 new idioms and 3 new sections in total**
