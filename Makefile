@@ -23,15 +23,15 @@ mobi: epub
 		#ebook-convert ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/writing_idiomatic_python_2.mobi
 		#ebook-convert ~/deploy_files/writing_idiomatic_python_3.epub ~/deploy_files/writing_idiomatic_python_3.mobi
 deploy: mobi pdf
-		#cp writing_idiomatic_python_2.pdf ~/deploy_files/WritingIdiomaticPython2.pdf
-		#cp writing_idiomatic_python_3.pdf ~/deploy_files/WritingIdiomaticPython3.pdf
-		#cp ./python2.jpg ~/deploy_files/WritingIdiomaticPython2_frontcover.jpg
-		#cp writing_idiomatic_python_3.pdf ~/deploy_files/WritingIdiomaticPython3.pdf
-		#cp ./python3.jpg ~/deploy_files/WritingIdiomaticPython3_frontcover.jpg
-		#mv writing_idiomatic_python_2.pdf ~/deploy_files/
-		#mv writing_idiomatic_python_3.pdf ~/deploy_files/
-		#cp ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/WritingIdiomaticPython2.epub
-		#cp ~/deploy_files/writing_idiomatic_python_3.epub ~/deploy_files/WritingIdiomaticPython3.epub
+		cp writing_idiomatic_python_2.pdf ~/deploy_files/WritingIdiomaticPython2.pdf
+		cp writing_idiomatic_python_3.pdf ~/deploy_files/WritingIdiomaticPython3.pdf
+		cp ./python2.jpg ~/deploy_files/WritingIdiomaticPython2_frontcover.jpg
+		cp writing_idiomatic_python_3.pdf ~/deploy_files/WritingIdiomaticPython3.pdf
+		cp ./python3.jpg ~/deploy_files/WritingIdiomaticPython3_frontcover.jpg
+		mv writing_idiomatic_python_2.pdf ~/deploy_files/
+		mv writing_idiomatic_python_3.pdf ~/deploy_files/
+		cp ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/WritingIdiomaticPython2.epub
+		cp ~/deploy_files/writing_idiomatic_python_3.epub ~/deploy_files/WritingIdiomaticPython3.epub
 
 clean:
 	rm -f writing_idiomatic_python*
