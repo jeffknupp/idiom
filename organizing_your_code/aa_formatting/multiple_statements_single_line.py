@@ -9,29 +9,12 @@ further confused.
 
 
 
-rewrite_code_ = False
-make_it_more_readable_ = False
-this_is_bad_code = True
-
-def rewrite_code():
-    global rewrite_code_
-    rewrite_code_ = True
-
-def make_it_more_readable():
-    global make_it_more_readable_
-    make_it_more_readable_ = True
-
+my_list = ['hello', 'there', 'jeff']
 
 def test_idiomatic():
-    if this_is_bad_code:
-        rewrite_code()
-        make_it_more_readable()
-
-    assert rewrite_code_ == True
-    assert make_it_more_readable_ == True
+    for element in my_list: 
+        print element
+        print '--------'
 
 def test_harmful():
-    if this_is_bad_code: rewrite_code(); make_it_more_readable();
-
-    assert rewrite_code_ == True
-    assert make_it_more_readable_ == True
+    for element in my_list: print element; print '--------'

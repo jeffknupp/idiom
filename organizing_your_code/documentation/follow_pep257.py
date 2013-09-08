@@ -2,8 +2,9 @@
 Follow the ``docstring`` conventions described in PEP-257 
 Given that Python has an official stance on code formatting, it should come as
 no surprise that a similar set of recommendations exist for documentation. In
-particular, PEP-257 sets forth rules for writing and formatting a `docstring`.
-A `docstring` is (according to PEP-257), "a string literal that occurs as 
+particular, [PEP-257](http://www.python.org/dev/peps/pep-0008/) sets forth 
+rules for writing and formatting a `docstring`. A `docstring` is (according to 
+PEP-257), "a string literal that occurs as 
 the first statement in a module, function, class, or method definition."
 Basically, it's a line or set of lines enclosed in triple-quotes
 which immediately follow `def`, `class`, or reside at the top of a file.
