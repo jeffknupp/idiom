@@ -13,8 +13,8 @@ my_list = ['hello', 'there', 'jeff']
 
 def test_idiomatic():
     for element in my_list: 
-        print element
-        print '--------'
+        print(element)
+        print('--------')
 
 def test_harmful():
-    for element in my_list: print element; print '--------'
+    for element in my_list: print (element); print ('--------')

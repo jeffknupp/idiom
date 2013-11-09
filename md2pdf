@@ -4,15 +4,14 @@
 # Copyright Claes Holmerson 2010, GPL licensed (see COPYING for details)
 
 #Find this directory 
-template_home=$(dirname $(stat -f $0))
 documentclass=memoir
 
 fontsize=12pt
 
 mainfont="DejaVuSans"
 #sansfont="DejaVuSans"
-monofont="Source Code Pro"
-#monofont="DejaVuSansMono"
+#monofont="Source Code Pro"
+monofont="DejaVuSansMono"
 language=english
 nohyphenation=false
 
