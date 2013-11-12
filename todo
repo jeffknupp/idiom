@@ -4,14 +4,14 @@ set comprehension vs list comprehension
 namedtuples
 +++underscore for variables not used
 +++rest for unpacking lists
----commenting with """ (in PEP8)
++++commenting with """ (in PEP8)
 ---use list() and dict() instead of [] and {} // IDIOMATIC?
 property decorator for classes
 __repr__ for interpreter readable representation of class
 +++use __str__ for human readable representation of class
 positional vs. keyword arguments
 default arguments
-returning tuples from functions
++++returning tuples from functions
 +++chaining string functions ( my_string.strip().replace('/', ' ') )
 ternary statement ( value = True if thing else False
 +++avoid using lists or dictionaries as default values in functions
