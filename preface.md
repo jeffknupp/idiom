@@ -75,6 +75,16 @@ Jeff Knupp
   confusion.
 * **11 new idioms and 3 new sections in total**
 
+## Version 1.4, November 22, 2013
+
+* **New Idiom:** "Make use of __init__.py files to simplify package interfaces"
+* **New Idiom:** "Use namedtuples to make tuple-heave code more clear"
+* **New Idiom:** "Use properties to future-proof your classes"
+* **Rewritten Idiom**: "Avoid '', [], and {} as default parameters to functions"
+    was rewritten for both correctness and clarity
+* Improved formatting for all versions
+* Fixed various typos and grammatical errors
+
 # Conventions
 
 This book adopts a number of conventions for convenience and readability
