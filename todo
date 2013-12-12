@@ -26,9 +26,9 @@ HALF DONE else in for loop
     ...     else:
     ...         # loop fell through without finding a factor
     ...         print(n, 'is a prime number')
-isinstance to check type ( if isinstance(value, (str, bytes)): )
-don't use from package import *
-use from package import (long, list, of, things, to, import) to break imports on
+++++ isinstance to check type ( if isinstance(value, (str, bytes)): )
+++++ don't use from package import *
+++++ use from package import (long, list, of, things, to, import) to break imports on
     lines
-use try in import statement to check if package is available
+++++ use try in import statement to check if package is available
 is None vs ==
