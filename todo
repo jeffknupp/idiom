@@ -10,7 +10,7 @@ set comprehension vs list comprehension
 __repr__ for interpreter readable representation of class
 +++use __str__ for human readable representation of class
 positional vs. keyword arguments
-default arguments
++++++default arguments
 returning tuples from functions
 +++chaining string functions ( my_string.strip().replace('/', ' ') )
 ternary statement ( value = True if thing else False
