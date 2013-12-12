@@ -2,6 +2,14 @@
 % Jeff Knupp
 % 2013
 
+# Dedication
+
+*For my girls, Elissa and Alexandra. Thanks for putting up with your husband/daddy living at Starbucks every weekend.*
+
+ - Love, Dad
+  
+  December, 2013
+
 # Preface
 
 There's a famous old quote about writing maintainable software:
