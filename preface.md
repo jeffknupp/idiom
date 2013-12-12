@@ -88,9 +88,16 @@ Jeff Knupp
 # Conventions
 
 This book adopts a number of conventions for convenience and readability
-purposes. Two in particular bear mentioning explicitly to clear up any
+purposes. A few in particular bear mentioning explicitly to clear up any
 confusion:
 
+* Each idiom that includes a sample shows both the idiomatic way of implementing
+the code as well as the "harmful" way. In many cases, the code listed as
+"harmful" is not harmful in the sense that writing code in that matter will
+cause problems. Rather, it is simply an example of how one might write the same
+code non-idiomatically. You may use the "harmful" examples as templates to
+search for in your own code. When you find code like that, replace it with the
+idiomatic version.
 * `print()` is used as a function in both editions of the book. In the 2.7+
 edition, there is an idiom devoted to using print in this way through the
 statement `from __future__ import print_function`. In all other code samples,

@@ -6,8 +6,8 @@ an expression (e.g. `return is_hotdog == True`). It just so happens that lone va
 evaluate to themselves (e.g. `return 3`).
 
 Knowing this, it's simple and more concise to simply return the result of an
-expression rather than creating a new variable to hold that result simply so you
-can return the variable on the next line.
+expression rather than creating a new variable to hold that result only to
+return the variable on the next line.
 
 """
 

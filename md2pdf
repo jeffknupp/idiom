@@ -8,10 +8,10 @@ documentclass=memoir
 
 fontsize=12pt
 
-mainfont="Liberation Sans"
-sansfont="Liberation Sans"
-#monofont="Source Code Pro"
-monofont="Inconsolata"
+mainfont="DejaVu Sans"
+sansfont="DejaVu Sans"
+monofont="Source Code Pro"
+#monofont="Inconsolata"
 language=english
 nohyphenation=false
 
