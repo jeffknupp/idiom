@@ -6,9 +6,9 @@
 
 *For my girls, Elissa and Alexandra. Thanks for putting up with your husband/daddy living at Starbucks every weekend.*
 
- - Love, Dad
+-- Love, Dad
   
-  December, 2013
+December, 2013
 
 # Preface
 
