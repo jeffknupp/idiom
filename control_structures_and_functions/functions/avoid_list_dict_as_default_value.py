@@ -1,6 +1,6 @@
 """
 Avoid using a mutable object as the `default value` for a function argument
-When the Python interpreter encouters a function definition, default arguments are evaulated
+When the Python interpreter encounters a function definition, default arguments are evaluated
 to determine their value. This evaluation, however, occurs only once. *Calling*
 the function does not trigger another evaluation of the arguments.
 Since the computed value is used in all subsequent calls to the function,
@@ -16,11 +16,11 @@ can't directly change the value of a `string`, for example. All `string`
 operations that would alter a `string` instead return *new* `string` objects.
 
 So why does this matter for default arguments? Recall that the value 
-initially computed for a default arugment is reused each time the function is
+initially computed for a default argument is reused each time the function is
 called. For immutable objects like `strings`, this is fine, since there is no way
 for us to change that value directly. For mutable objects, however,
 changing the value of a default argument will be reflected in subsequent calls 
-to the function. In the example below (taken from the offical Python tutorial),
+to the function. In the example below (taken from the official Python tutorial),
 an empty `list` is used as a default argument value. If the function adds an
 element to that `list`, *the `list` argument will still contain that element the
 next time the function is called*. The `list` argument is not "reset" to an empty
