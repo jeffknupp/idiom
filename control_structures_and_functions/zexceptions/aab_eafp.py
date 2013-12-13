@@ -46,7 +46,8 @@ def test_harmful():
                 return None
             elif not 'DEFAULT_LOG_LEVEL' in config_dict:
                 return None
-            else: return config_dict['DEFAULT_LOG_LEVEL']
+            else:
+                return config_dict['DEFAULT_LOG_LEVEL']
         else:
             return None
 
