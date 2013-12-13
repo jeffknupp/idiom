@@ -112,7 +112,7 @@ def test_idiomatic():
             for y in range(1, 3):
                 print(str(operator(x, y)) + '\n')
 
-    # op.add, sub, mul, and div are all functions witht the same implementation
+    # op.add, sub, mul, and div are all functions with the same implementation
     # as their literal equivalents (i.e. `op.add` is the same as `+`)
     for operator in (op.add, op.sub, op.mul, op.div):
         print_table(operator)

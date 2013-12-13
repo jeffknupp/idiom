@@ -1,5 +1,5 @@
 """
-Use ``return`` to evaluate expressions in addition to returning values
+Use ``return`` to evaluate expressions in addition to return values
 Often times, functions you write will return values. It is useful, however, to
 keep in mind that the ``return`` statement actually returns the result of evaluating
 an expression (e.g. `return is_hotdog == True`). It just so happens that lone variables
