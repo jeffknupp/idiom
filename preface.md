@@ -1,6 +1,6 @@
 % Writing Idiomatic Python
 % Jeff Knupp
-% 2013
+% Copyright 2013
 
 # Dedication
 
@@ -92,6 +92,26 @@ Jeff Knupp
     was rewritten for both correctness and clarity
 * Improved formatting for all versions
 * Fixed various typos and grammatical errors
+
+## Version 1.5, December 13, 2013
+
+* **11 New Idioms!**
+    * New idioms have been added across the board in a number of different
+    sections. Many of these are quite basic and thus imporant idioms to understand.
+    * **New Idiom:** "Chain comparisons to make if statements more concise"
+    * **New Idiom:** "Use 'if' and 'else' as a short ternary operator replacement"
+    * **New Idiom:** "Learn to treat functions as values"
+    * **New Idiom:** "Use 'return' to evaluate expressions as well as return values"
+    * **New Idiom:** "Learn to use 'keyword arguments' properly
+    * **New Idiom:** "Make use of appropriate 'assert' methods in unit tests"
+    * **New Idiom:** "Use a 'try' block to determine if a package is available"
+    * **New Idiom:** "Use tuples to organize a long list of modules to import"
+    * **New Idiom:** "Use 'ord' to get the ASCII code of a character and 'chr' to get
+    * **New Idiom:** "Use multiple assignment to condense variables all set to the same value"
+    the character from an ASCII code"
+    * **New Idiom:** "Use the 'isinstance' function to determine the type of an object"
+* Fixed various typos and grammatical errors
+* Added dedication page
 
 # Conventions
 
