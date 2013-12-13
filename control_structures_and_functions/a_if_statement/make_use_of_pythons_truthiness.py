@@ -78,7 +78,7 @@ def test_harmful():
     def should_raise_shields():
         # "We only raise Shields when one or more giant robots attack,
         # so I can just return that value..."
-        return number_of_evil_robots_attacking()
+        return number_of_evil_robots_attacking() >= 1
 
     if should_raise_shields() == True:
         raise_shields()
@@ -98,7 +98,7 @@ def test_idiomatic():
     def should_raise_shields():
         # "We only raise Shields when one or more giant robots attack,
         # so I can just return that value..."
-        return number_of_evil_robots_attacking()
+        return number_of_evil_robots_attacking() >= 1
 
     if should_raise_shields():
         raise_shields()
