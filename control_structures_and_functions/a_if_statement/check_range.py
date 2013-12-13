@@ -1,6 +1,6 @@
 """
 Chain comparisons to make if statements more concise
-When using if statments, make sure you're making the most out of the fact that
+When using if statements, make sure you're making the most out of the fact that
 comparisons can be chained arbitrarily. It both makes the statements more
 concise and can have a positive effect on performance.
 
