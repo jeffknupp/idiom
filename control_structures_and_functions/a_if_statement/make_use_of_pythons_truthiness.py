@@ -28,12 +28,13 @@ too. Instead of checking if a variable `foo` is `True` like this
 
 you should simply check `if foo:`.
 
-There are a number of reasons for this. The most obvious is that if your
+There are a number of reasons for this. The most obvious is so that if your
 code changes and `foo` becomes an `int` instead of ``True`` or ``False``, your ``if``
-statement still works. But at a deeper level, the reasoning is based on the
-difference between ``equality`` and ``identity``. Using ``==`` determines
-if two objects have the same value (as defined by their ``_eq`` attribute).
-Using ``is`` determines if the two objects are *actually the same object*.
+statement still works against checks for zero. But at a deeper level, the reasoning 
+is based on the difference between ``equality`` and ``identity``. 
+Using ``==`` determines if two objects have the same value (as defined by 
+their ``_eq`` attribute).  Using ``is`` determines if the two objects 
+are *actually the same underlying object*.
 
 *Note that while there are cases where ``is`` works as if it were comparing for equality, these are special cases and shouldn't be relied upon.*
 
@@ -77,7 +78,7 @@ def test_harmful():
     def should_raise_shields():
         # "We only raise Shields when one or more giant robots attack,
         # so I can just return that value..."
-        return number_of_evil_robots_attacking()
+        return number_of_evil_robots_attacking() >= 1
 
     if should_raise_shields() == True:
         raise_shields()
@@ -97,7 +98,7 @@ def test_idiomatic():
     def should_raise_shields():
         # "We only raise Shields when one or more giant robots attack,
         # so I can just return that value..."
-        return number_of_evil_robots_attacking()
+        return number_of_evil_robots_attacking() >= 1
 
     if should_raise_shields():
         raise_shields()

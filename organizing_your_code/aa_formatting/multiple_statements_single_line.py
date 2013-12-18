@@ -17,4 +17,4 @@ def test_idiomatic():
         print('--------')
 
 def test_harmful():
-    for element in my_list: print (element); print ('--------')
+    for element in my_list: print(element); print('--------')

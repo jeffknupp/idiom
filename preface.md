@@ -1,6 +1,14 @@
 % Writing Idiomatic Python
 % Jeff Knupp
-% 2013
+% Copyright 2013
+
+# Dedication
+
+*For my girls, Elissa and Alexandra. Thanks for putting up with your husband/daddy living at Starbucks every weekend.*
+
+-- Love, Dad
+  
+December, 2013
 
 # Preface
 
@@ -75,12 +83,49 @@ Jeff Knupp
   confusion.
 * **11 new idioms and 3 new sections in total**
 
+## Version 1.4, November 22, 2013
+
+* **New Idiom:** "Make use of __init__.py files to simplify package interfaces"
+* **New Idiom:** "Use namedtuples to make tuple-heave code more clear"
+* **New Idiom:** "Use properties to future-proof your classes"
+* **Rewritten Idiom**: "Avoid '', [], and {} as default parameters to functions"
+    was rewritten for both correctness and clarity
+* Improved formatting for all versions
+* Fixed various typos and grammatical errors
+
+## Version 1.5, December 13, 2013
+
+* **11 New Idioms!**
+    * New idioms have been added across the board in a number of different
+    sections. Many of these are quite basic and thus imporant idioms to understand.
+    * **New Idiom:** "Chain comparisons to make if statements more concise"
+    * **New Idiom:** "Use 'if' and 'else' as a short ternary operator replacement"
+    * **New Idiom:** "Learn to treat functions as values"
+    * **New Idiom:** "Use 'return' to evaluate expressions as well as return values"
+    * **New Idiom:** "Learn to use 'keyword arguments' properly
+    * **New Idiom:** "Make use of appropriate 'assert' methods in unit tests"
+    * **New Idiom:** "Use a 'try' block to determine if a package is available"
+    * **New Idiom:** "Use tuples to organize a long list of modules to import"
+    * **New Idiom:** "Use 'ord' to get the ASCII code of a character and 'chr' to get
+    * **New Idiom:** "Use multiple assignment to condense variables all set to the same value"
+    the character from an ASCII code"
+    * **New Idiom:** "Use the 'isinstance' function to determine the type of an object"
+* Fixed various typos and grammatical errors
+* Added dedication page
+
 # Conventions
 
 This book adopts a number of conventions for convenience and readability
-purposes. Two in particular bear mentioning explicitly to clear up any
+purposes. A few in particular bear mentioning explicitly to clear up any
 confusion:
 
+* Each idiom that includes a sample shows both the idiomatic way of implementing
+the code as well as the "harmful" way. In many cases, the code listed as
+"harmful" is not harmful in the sense that writing code in that matter will
+cause problems. Rather, it is simply an example of how one might write the same
+code non-idiomatically. You may use the "harmful" examples as templates to
+search for in your own code. When you find code like that, replace it with the
+idiomatic version.
 * `print()` is used as a function in both editions of the book. In the 2.7+
 edition, there is an idiom devoted to using print in this way through the
 statement `from __future__ import print_function`. In all other code samples,

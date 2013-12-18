@@ -7,9 +7,9 @@ markdown: preface
 		python3 generate.py 2 writing_idiomatic_python
 		python3 generate.py 3 writing_idiomatic_python
 pdf: markdown
-		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default_6_by_9.latex --toc -N writing_idiomatic_python_2.md -o writing_idiomatic_python_2.latex 
-		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default_6_by_9.latex --toc -N writing_idiomatic_python_3.md -o writing_idiomatic_python_3.latex 
-		xelatex writing_idiomatic_python_2.latex #1>/dev/null
+		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_2.md -o writing_idiomatic_python_2.latex 
+		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_3.md -o writing_idiomatic_python_3.latex 
+		xelatex writing_idiomatic_python_2.latex 1>/dev/null
 		xelatex writing_idiomatic_python_3.latex 1>/dev/null
 		makeindex writing_idiomatic_python_2.idx 2>/dev/null
 		makeindex writing_idiomatic_python_3.idx 2>/dev/null

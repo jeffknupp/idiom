@@ -8,12 +8,12 @@ handles this gracefully.
 def test_idiomatic():
     my_list = ['Larry', 'Moe', 'Curly']
     for element in my_list:
-        print (element)
+        print(element)
 
 
 def test_harmful():
     my_list = ['Larry', 'Moe', 'Curly']
     index = 0
     while index < len(my_list):
-        print (my_list[index])
+        print(my_list[index])
         index += 1

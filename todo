@@ -1,17 +1,18 @@
 +++UPPER_CASE for global variables
 set comprehension vs list comprehension
 +++single underscore for 'private' data/functions
-namedtuples
+++++namedtuples
 +++underscore for variables not used
 +++rest for unpacking lists
 +++commenting with """ (in PEP8)
 ---use list() and dict() instead of [] and {} // IDIOMATIC?
-property decorator for classes
+++++property decorator for classes
 __repr__ for interpreter readable representation of class
 +++use __str__ for human readable representation of class
 positional vs. keyword arguments
 default arguments
 +++returning tuples from functions
++++++default arguments
 +++chaining string functions ( my_string.strip().replace('/', ' ') )
 ternary statement ( value = True if thing else False
 +++avoid using lists or dictionaries as default values in functions
@@ -26,9 +27,9 @@ HALF DONE else in for loop
     ...     else:
     ...         # loop fell through without finding a factor
     ...         print(n, 'is a prime number')
-isinstance to check type ( if isinstance(value, (str, bytes)): )
-don't use from package import *
-use from package import (long, list, of, things, to, import) to break imports on
+++++ isinstance to check type ( if isinstance(value, (str, bytes)): )
+++++ don't use from package import *
+++++ use from package import (long, list, of, things, to, import) to break imports on
     lines
-use try in import statement to check if package is available
+++++ use try in import statement to check if package is available
 is None vs ==

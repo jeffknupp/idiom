@@ -11,7 +11,7 @@ def test_harmful():
             self.y = y
 
     p = Point(1, 2)
-    print (p)
+    print(p)
 
     # Prints '<__main__.Point object at 0x91ebd0>'
     assert str(p), '1 != 2'
@@ -27,7 +27,7 @@ def test_idiomatic():
             return '{0}, {1}'.format(self.x, self.y)
 
     p = Point(1, 2)
-    print (p)
+    print(p)
 
     # Prints '1, 2'
 

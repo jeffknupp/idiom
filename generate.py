@@ -58,7 +58,7 @@ def strip_lines_from_test_function(lines, code_object):
 
     # Strip out any assert_* lines, which are used for internal testing.
     good_lines = list()
-    for line in [line for line in lines[start:] if 'assert' not in line]:
+    for line in [line for line in lines[start:] if 'assert ' not in line]:
         if line.startswith("\n"):
             good_lines.append(line)
         else:
