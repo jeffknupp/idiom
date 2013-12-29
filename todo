@@ -7,7 +7,7 @@ set comprehension vs list comprehension
 ---commenting with """ (in PEP8)
 ---use list() and dict() instead of [] and {} // IDIOMATIC?
 ++++property decorator for classes
-__repr__ for interpreter readable representation of class
+++++__repr__ for interpreter readable representation of class
 +++use __str__ for human readable representation of class
 positional vs. keyword arguments
 +++++default arguments

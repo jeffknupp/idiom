@@ -28,7 +28,7 @@ def test_harmful():
             return 'Bar is {}, Baz is {}'.format(self.bar, self.baz)
 
     def log_to_console(instance):
-        print instance
+        print(instance)
 
     log_to_console([Foo(), Foo(cache={'x': 'y'})])
 
@@ -50,6 +50,6 @@ def test_idiomatic():
             return 'Foo({}, {}, {})'.format(self.bar, self.baz, self._cache)
     
     def log_to_console(instance):
-        print instance
+        print(instance)
 
     log_to_console([Foo(), Foo(cache={'x': 'y'})])
