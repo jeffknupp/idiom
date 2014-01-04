@@ -1,6 +1,7 @@
 """
-Use the ``isinstance`` function to determine the type of an object Many novices incorrectly believe that Python is "untyped." In fact, Python
-*does* have types and, accordingly, type errors. Using ``'`` on 
+Use the ``isinstance`` function to determine the type of an object
+Many novices incorrectly believe that Python is "untyped." In fact, Python
+*does* have types and, accordingly, type errors. Using ``+`` on 
 an ``int`` and ``string``, for example, will result in a ``TypeError``. If
 you're writing code that needs to work differently based on the type of
 some variable, knowing how ``isinstance`` works will go a long way towards

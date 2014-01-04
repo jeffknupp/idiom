@@ -1,5 +1,5 @@
 """
-Use ``all`` to determine if all elements of an ``iterable`` have a certain property.
+Use ``all`` to determine if all elements of an ``iterable`` are True
 Like ``sum``, ``all`` is frequently re-invented by Python novices. It's a
 built-in function that takes an iterable and returns True if bool(element) is True
 for all elements.
