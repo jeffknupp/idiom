@@ -1,7 +1,7 @@
 """
 Avoid comparing directly to ``True``, ``False``, or ``None``
 
-For any object, be it a built-in or user defined, there is a "truthiness"
+For every object, be it built-in or user defined, there is a "truthiness"
 associated with the object. When checking if a condition is true, prefer relying
 on the implicit "truthiness" of the object in the conditional statement. The
 rules regarding "truthiness" are reasonably straightforward. All of the
