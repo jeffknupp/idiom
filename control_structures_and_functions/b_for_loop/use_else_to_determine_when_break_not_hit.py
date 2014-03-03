@@ -55,7 +55,7 @@ def test_idiomatic():
             if email_is_malformed(email_address):
                 print('Has a malformed email address!')
                 break
-        else:
+        else: # this else matches the `for` loop, not the if!
             print('All email addresses are valid!')
 
 def test_harmful():

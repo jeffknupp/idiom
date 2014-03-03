@@ -23,3 +23,6 @@ they found.
 * Seth Mason
 * Martin Falatic
 * Christian Clauss
+* Răzvan Ionescu
+* Dave@fiteyes.com
+* Graham Wideman
