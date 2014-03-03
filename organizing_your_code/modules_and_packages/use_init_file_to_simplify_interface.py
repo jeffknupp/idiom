@@ -1,6 +1,6 @@
 """
-Make use of ``__init.py__`` files to simplify package interfaces
-Much of the time, the most interaction we have with an ``__init.py__`` file is
+Make use of ``__init__.py`` files to simplify package interfaces
+Much of the time, the most interaction we have with an ``__init__.py`` file is
 calling `touch __init__.py` to make a directory a package. That file, however,
 can contain useful code that controls how a package is initialized and what
 names are visible. If you have a package with dozens of modules, only one or two

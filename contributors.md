@@ -17,3 +17,9 @@ they found.
 * Brandon Devine
 * Johannes Krampf
 * Marco Kaulea
+* Florian Bruhin
+* Brian Forst
+* Daniel J. Lauk
+* Seth Mason
+* Martin Falatic
+* Christian Clauss

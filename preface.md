@@ -95,21 +95,29 @@ Jeff Knupp
 
 ## Version 1.5, December 13, 2013
 
-* **11 New Idioms!**
+* **20 New Idioms!**
     * New idioms have been added across the board in a number of different
-    sections. Many of these are quite basic and thus imporant idioms to understand.
+    sections. Many of these are quite basic and thus important idioms to understand.
     * **New Idiom:** "Chain comparisons to make if statements more concise"
-    * **New Idiom:** "Use 'if' and 'else' as a short ternary operator replacement"
+    * **New Idiom:** "Use ``if`` and ``else`` as a short ternary operator replacement"
     * **New Idiom:** "Learn to treat functions as values"
-    * **New Idiom:** "Use 'return' to evaluate expressions as well as return values"
+    * **New Idiom:** "Use ``return`` to evaluate expressions as well as return values"
+    * **New Idiom:** "Use ``return`` to evaluate expressions in addition to return values"
     * **New Idiom:** "Learn to use 'keyword arguments' properly
     * **New Idiom:** "Make use of appropriate 'assert' methods in unit tests"
-    * **New Idiom:** "Use a 'try' block to determine if a package is available"
+    * **New Idiom:** "Use a ``try`` block to determine if a package is available"
     * **New Idiom:** "Use tuples to organize a long list of modules to import"
-    * **New Idiom:** "Use 'ord' to get the ASCII code of a character and 'chr' to get
+    * **New Idiom:** "Make your Python scripts directly executable"
+    * **New Idiom:** "Use ``sys.argv`` to reference command line parameters"
+    * **New Idiom:** "Use ``ord`` to get the ASCII code of a character and ``chr`` to get the character from an ASCII code"
+    * **New Idiom:** "Make use of negative indices"
+    * **New Idiom:** "Prefer ``list comprehensions`` to the built-in ``map()`` and ``filter()`` functions"
+    * **New Idiom:** "Use the built-in function ``sum`` to calculate the sum of a list of values"
+    * **New Idiom:** "Use ``all`` to determine if all elements of an ``iterable`` are True"
+    * **New Idiom:** "Use `__repr__` for a machine-readable representation of a class"
+    * **New Idiom:** "Use the ``isinstance`` function to determine the type of an object"
     * **New Idiom:** "Use multiple assignment to condense variables all set to the same value"
-    the character from an ASCII code"
-    * **New Idiom:** "Use the 'isinstance' function to determine the type of an object"
+    * **New Idiom:** "Use the ``isinstance`` function to determine the type of an object"
 * Fixed various typos and grammatical errors
 * Added dedication page
 
@@ -121,7 +129,7 @@ confusion:
 
 * Each idiom that includes a sample shows both the idiomatic way of implementing
 the code as well as the "harmful" way. In many cases, the code listed as
-"harmful" is not harmful in the sense that writing code in that matter will
+"harmful" is not harmful in the sense that writing code in that manner will
 cause problems. Rather, it is simply an example of how one might write the same
 code non-idiomatically. You may use the "harmful" examples as templates to
 search for in your own code. When you find code like that, replace it with the
@@ -130,14 +138,14 @@ idiomatic version.
 edition, there is an idiom devoted to using print in this way through the
 statement `from __future__ import print_function`. In all other code samples,
 this import statement is omitted for brevity.
-* In some code samples, PEP-8 and/or PEP-257 are violated to accomodate
+* In some code samples, PEP-8 and/or PEP-257 are violated to accommodate
 formatting limitations or for brevity. In particular, most functions in
 code samples do not contain docstrings. Here again, the book has an explicit
-idiom regarding the consistent use of docstrings; they are ommitted for brevity.
+idiom regarding the consistent use of docstrings; they are omitted for brevity.
 This may change in future versions
 * All code samples, if they were part of a stand-alone script, would include
 an `if __name__ == '__main__'` statement and a `main()` function, as described
 by the idioms *"Use the `if __name__ == '__main__'` pattern to allow a file to be both imported and run directly"*
 and *"Use ``sys.exit`` in your script to return proper error codes"*. These
-statements are ommitted in code samples for brevity.
+statements are omitted in code samples for brevity.
 \newpage

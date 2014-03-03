@@ -29,14 +29,16 @@ class DB():
         return self
     
     def fetchall(self):
-        return [('Jeff', 'Knupp', 'Engineering', 'Nobody', '1,000,000,000', 'Jan 1, 2013')]
+        return [('Jeff', 'Knupp', 'Engineering', 'Nobody',
+            '1,000,000,000', 'Jan 1, 2013')]
 
 db_connection = DB()
 
 def test_harmful():
     """
     >>> test_harmful()
-    Knupp, Jeff was hired on Jan 1, 2013 (for $1,000,000,000 per annum) into the Engineering department and reports to Nobody
+    Knupp, Jeff was hired on Jan 1, 2013 (for $1,000,000,000 per annum) into \
+the Engineering department and reports to Nobody
     """
 
     # Assume the 'employees' table has the following columns:
@@ -55,7 +57,8 @@ def test_harmful():
 def test_idiomatic():
     """
     >>> test_idiomatic()
-    Knupp, Jeff was hired on Jan 1, 2013 (for $1,000,000,000 per annum) into the Engineering department and reports to Nobody
+    Knupp, Jeff was hired on Jan 1, 2013 (for $1,000,000,000 per annum) into \
+the Engineering department and reports to Nobody
     """
     # Assume the 'employees' table has the following columns:
     # first_name, last_name, department, manager, salary, hire_date
@@ -64,9 +67,9 @@ def test_idiomatic():
     EmployeeRow = namedtuple('EmployeeRow', ['first_name',
     'last_name', 'department', 'manager', 'salary', 'hire_date'])
 
-    EMPLOYEE_INFO_STRING = '{last}, {first} was hired on {date} \
-(for ${salary} per annum) into the {department} department and reports to \
-{manager}'
+    EMPLOYEE_INFO_FMT = '{last_name}, {first_name} was hired on \
+{hire_date} (for ${salary} per annum) into the {department} \
+department and reports to {manager}'
 
     def print_employee_information(db_connection):
         db_cursor = db_connection.cursor()
@@ -75,12 +78,6 @@ def test_idiomatic():
             employee = EmployeeRow._make(row)
             
             # It's now almost impossible to print a field in the wrong place
-            print(EMPLOYEE_INFO_STRING.format(
-                last=employee.last_name, 
-                first=employee.first_name,
-                date=employee.hire_date, 
-                salary=employee.salary, 
-                department=employee.department,
-                manager=employee.manager))
+            print(EMPLOYEE_INFO_FMT.format(**employee._asdict()))
 
     print_employee_information(DB()) ##X

@@ -64,7 +64,7 @@ def test_idiomatic():
         # as 'exit with 0'
         return 0
 
-    # The three lines below are the canonical script entry 
+    # The two lines below are the canonical script entry 
     # point lines. You'll see them often in other Python scripts
     if __name__ == '__main__':
         with pytest.raises(SystemExit): ##X

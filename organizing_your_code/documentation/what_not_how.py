@@ -1,5 +1,5 @@
 """
-Document *What* Something Does, Not How
+Document *what* something does, not how
 When writing a `docstring`, be sure to document *what* the code does rather
 than *how* it does it. Readers of the documentation don't need to know how a 
 function works to use it. Indeed, describing how a function works in its

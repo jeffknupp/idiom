@@ -9,7 +9,7 @@ markdown: preface
 pdf: markdown
 		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_2.md -o writing_idiomatic_python_2.latex 
 		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_3.md -o writing_idiomatic_python_3.latex 
-		xelatex writing_idiomatic_python_2.latex 1>/dev/null
+		xelatex writing_idiomatic_python_2.latex #1>/dev/null
 		xelatex writing_idiomatic_python_3.latex 1>/dev/null
 		makeindex writing_idiomatic_python_2.idx 2>/dev/null
 		makeindex writing_idiomatic_python_3.idx 2>/dev/null
@@ -20,8 +20,8 @@ epub: markdown
 		pandoc --toc -N -S --epub-metadata=metadata.xml --epub-cover-image=python2.jpg preface.md writing_idiomatic_python_2.md contributors.md -o ~/deploy_files/writing_idiomatic_python_2.epub 
 		pandoc --toc -N -S --epub-metadata=metadata.xml --epub-cover-image=python3.jpg preface.md writing_idiomatic_python_3.md contributors.md -o ~/deploy_files/writing_idiomatic_python_3.epub 
 mobi: epub
-		#ebook-convert ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/writing_idiomatic_python_2.mobi
-		#ebook-convert ~/deploy_files/writing_idiomatic_python_3.epub ~/deploy_files/writing_idiomatic_python_3.mobi
+		ebook-convert ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/writing_idiomatic_python_2.mobi
+		ebook-convert ~/deploy_files/writing_idiomatic_python_3.epub ~/deploy_files/writing_idiomatic_python_3.mobi
 deploy: mobi pdf
 		cp writing_idiomatic_python_2.pdf ~/deploy_files/WritingIdiomaticPython2.pdf
 		cp writing_idiomatic_python_3.pdf ~/deploy_files/WritingIdiomaticPython3.pdf
