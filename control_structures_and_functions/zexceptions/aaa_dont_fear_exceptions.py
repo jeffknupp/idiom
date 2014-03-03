@@ -26,7 +26,7 @@ That may sound odd, but it's true: exceptions are used for control flow
 throughout the Python language. Have you ever wondered how ``for`` loops
 know when to stop? For things like ``lists`` that have an easily determined 
 length the question seems trivial. But what about ``generators``, 
-which could produce values *ad infinitum*?
+which could produce values ad infinitum?
 
 Any time you use for to ``iterate`` over an ``iterable`` (basically, all ``sequence`` types and anything that defines ``__iter__()`` or ``__getitem__()``), it needs to know when to stop iterating. Take a look at the code below:
 
