@@ -26,3 +26,4 @@ they found.
 * Răzvan Ionescu
 * Dave@fiteyes.com
 * Graham Wideman
+* Adam J. Forster

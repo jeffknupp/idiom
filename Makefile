@@ -6,9 +6,11 @@ preface: clean
 markdown: preface
 		python3 generate.py 2 writing_idiomatic_python
 		python3 generate.py 3 writing_idiomatic_python
-office: 
-		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_2.md -o writing_idiomatic_python_2.docx 
-		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_3.md -o writing_idiomatic_python_3.docx 
+html: markdown
+		pandoc preface.md -o preface.html
+		pandoc contributors.md -o contributors.html
+		pandoc -B preface.html -A contributors.html --no-highlight writing_idiomatic_python_2.md -t html5 -o writing_idiomatic_python_2.html 
+		pandoc -B preface.html -A contributors.html --no-highlight writing_idiomatic_python_3.md -t html5 -o writing_idiomatic_python_3.html 
 pdf: markdown
 		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_2.md -o writing_idiomatic_python_2.latex 
 		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_3.md -o writing_idiomatic_python_3.latex 
@@ -25,7 +27,7 @@ epub: markdown
 mobi: epub
 		ebook-convert ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/writing_idiomatic_python_2.mobi
 		ebook-convert ~/deploy_files/writing_idiomatic_python_3.epub ~/deploy_files/writing_idiomatic_python_3.mobi
-deploy: mobi pdf deploy-office
+deploy: mobi pdf html
 		cp writing_idiomatic_python_2.pdf ~/deploy_files/WritingIdiomaticPython2.pdf
 		cp writing_idiomatic_python_3.pdf ~/deploy_files/WritingIdiomaticPython3.pdf
 		cp ./python2.jpg ~/deploy_files/WritingIdiomaticPython2_frontcover.jpg
@@ -35,9 +37,8 @@ deploy: mobi pdf deploy-office
 		mv writing_idiomatic_python_3.pdf ~/deploy_files/
 		cp ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/WritingIdiomaticPython2.epub
 		cp ~/deploy_files/writing_idiomatic_python_3.epub ~/deploy_files/WritingIdiomaticPython3.epub
-deploy-office: office
-		cp writing_idiomatic_python_2.docx ~/deploy_files
-		cp writing_idiomatic_python_3.docx ~/deploy_files
+		cp writing_idiomatic_python_2.html ~/deploy_files
+		cp writing_idiomatic_python_3.html ~/deploy_files
 
 clean:
 	rm -f writing_idiomatic_python*
