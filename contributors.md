@@ -27,3 +27,4 @@ they found.
 * Dave@fiteyes.com
 * Graham Wideman
 * Adam J. Forster
+* William Vincent
