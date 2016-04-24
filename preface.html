@@ -1,0 +1,102 @@
+<h1 id="dedication">Dedication</h1>
+<p><em>For my girls, Elissa and Alexandra. Thanks for putting up with your husband/daddy living at Starbucks every weekend.</em></p>
+<p>-- Love, Dad</p>
+<p>December, 2013</p>
+<h1 id="preface">Preface</h1>
+<p>There's a famous old quote about writing maintainable software:</p>
+<pre><code>Always code as if the guy who ends up maintaining your code 
+will be a violent psychopath who knows where you live.
+--John Woods comp.lang.c++</code></pre>
+<p>While I'm not usually one for aphorisms, this one strikes a chord with me. Maybe it's because I've spent my professional career writing software at huge companies, but I have yet to inherit code that didn't eventually cause me to curse the original author at some point. Everyone (besides you, of course, dear reader) struggles to write code that's easy to maintain. When Python became popular, many thought that, because of its terseness, it would naturally lead to more maintainable software.</p>
+<p>Alas, maintainability is not an emergent property of using an expressive language. Badly written Python code is just as unmaintainable as badly written C++, Perl, Java and all the rest of the languages known for their, <em>ahem</em>, readability. Terse code is not a free lunch.</p>
+<p>So what do we do? Resign ourselves to maintaining code we can't understand? Rant on Twitter and The Daily WTF about the awful code we have to work on? What must we do to stop the pain?</p>
+<p><strong>Write. Idiomatic. Code.</strong></p>
+<p>It's that simple. Idioms in a programming language are a sort of lingua franca to let future readers know exactly what we're trying to accomplish. We may document our code extensively, write exhaustive unit tests, and hold code reviews three times a day, but the fact remains: when someone else needs to make changes, the code is king. If that someone is you, all the documentation in the world won't help you understand unreadable code. After all, how can you even be sure the code is doing what the documentation says?</p>
+<p>We're usually reading someone else's code because there's a problem. But idiomatic code helps here, too. Even if it's wrong, when code is written idiomatically, it's far easier to spot bugs. Idiomatic code reduces the cognitive load on the reader. After learning a language's idioms, you'll spend less time wondering &quot;Wait, why are they using a named tuple there&quot; and more time understanding what the code actually does.</p>
+<p>After you learn and internalize a language's idioms, reading the code of a like-minded developer feels like speed reading. You're no longer stopping at every line, trying to figure out what it does while struggling to keep in mind what came before. Instead, you'll find yourself almost skimming the code, thinking things like 'OK, open a file, transform the contents to a sorted list, generate the giant report in a thread-safe way.' When you have that level of insight into code someone else wrote, there's no bug you can't fix and no enhancement you can't make.</p>
+<p>All of this sounds great, right? There's only one catch: you have to know and use a language's idioms to benefit. Enter Writing Idiomatic Python. What started as a hasty blog post of idioms (fueled largely by my frustration while fixing the code of experienced developers new to Python) is now a full-fledged eBook.</p>
+<p>I hope you find the book useful. It is meant to be a living document, updated in near-real time with corrections, clarifications, and additions. If you find an error in the text or have difficulty deciphering a passage, please feel free to email me at <script type="text/javascript">
+<!--
+h='&#106;&#x65;&#102;&#102;&#x6b;&#110;&#x75;&#112;&#112;&#46;&#x63;&#x6f;&#x6d;';a='&#64;';n='&#106;&#x65;&#102;&#102;';e=n+a+h;
+document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+e+'<\/'+'a'+'>');
+// -->
+</script><noscript>&#106;&#x65;&#102;&#102;&#32;&#x61;&#116;&#32;&#106;&#x65;&#102;&#102;&#x6b;&#110;&#x75;&#112;&#112;&#32;&#100;&#x6f;&#116;&#32;&#x63;&#x6f;&#x6d;</noscript>. With their permission, I'll be adding the names of all who contribute bug fixes and clarifications to the appendix.</p>
+<p>Cheers,</p>
+<p>Jeff Knupp</p>
+<p><em>January, 2013</em></p>
+<h1 id="change-list">Change List</h1>
+<h2 id="version-1.1-february-2-2013">Version 1.1, February 2, 2013</h2>
+<ul>
+<li><strong>New idiom:</strong> &quot;Use <code>sys.exit</code> in your script to return proper error codes&quot; idiom</li>
+<li>Greatly expanded discussion in &quot;Avoid comparing directly to True, False, or None&quot; and added mention of comparison to None when checking if optional arguments were set (to match the idiom &quot;Avoid using '', [], and {} as default parameters to functions&quot;.</li>
+<li>Expanded &quot;Use the <code>* operator</code> to represent the &quot;rest&quot; of a list&quot; idiom expanded with additional cases</li>
+<li>Fixed page numbering issue causing numbers in table of contents and index not to match the text</li>
+<li>Fixed various typos and grammatical errors</li>
+<li>Changed font size and various layout issues (some of which caused text to run off the page</li>
+<li>Changed preface text</li>
+</ul>
+<h2 id="version-1.2-february-17-2013">Version 1.2, February 17, 2013</h2>
+<ul>
+<li>Improved formatting for epub and Kindle versions</li>
+<li>Fixed various typos and grammatical errors</li>
+</ul>
+<h2 id="version-1.3-june-16-2013">Version 1.3, June 16, 2013</h2>
+<ul>
+<li><strong>3 New Sections: Exceptions, Testing, Documentation</strong>
+<ul>
+<li>These will be expanded in future versions</li>
+</ul></li>
+<li><strong>New Idiom:</strong> &quot;Use a <code>dict</code> as a substitute for a <code>switch...case</code> statement&quot;</li>
+<li><strong>Python 2.7+ New Idiom:</strong> &quot;Use the function-based version of <code>print</code>&quot;
+<ul>
+<li>Previously, the use of <code>print()</code> as a function in the Python 2.7+ edition code samples was a source of confusion as the <code>import</code> statement enabling it was omitted for brevity</li>
+</ul></li>
+<li>&quot;Conventions&quot; section outlining a number of conventions used in the book. Specifically, those listed were identified by readers as a source of confusion.</li>
+<li><strong>11 new idioms and 3 new sections in total</strong></li>
+</ul>
+<h2 id="version-1.4-november-22-2013">Version 1.4, November 22, 2013</h2>
+<ul>
+<li><strong>New Idiom:</strong> &quot;Make use of <strong>init</strong>.py files to simplify package interfaces&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use namedtuples to make tuple-heave code more clear&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use properties to future-proof your classes&quot;</li>
+<li><strong>Rewritten Idiom</strong>: &quot;Avoid '', [], and {} as default parameters to functions&quot; was rewritten for both correctness and clarity</li>
+<li>Improved formatting for all versions</li>
+<li>Fixed various typos and grammatical errors</li>
+</ul>
+<h2 id="version-1.5-december-13-2013">Version 1.5, December 13, 2013</h2>
+<ul>
+<li><strong>20 New Idioms!</strong>
+<ul>
+<li>New idioms have been added across the board in a number of different sections. Many of these are quite basic and thus important idioms to understand.</li>
+<li><strong>New Idiom:</strong> &quot;Chain comparisons to make if statements more concise&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use <code>if</code> and <code>else</code> as a short ternary operator replacement&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Learn to treat functions as values&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use <code>return</code> to evaluate expressions as well as return values&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use <code>return</code> to evaluate expressions in addition to return values&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Learn to use 'keyword arguments' properly</li>
+<li><strong>New Idiom:</strong> &quot;Make use of appropriate 'assert' methods in unit tests&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use a <code>try</code> block to determine if a package is available&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use tuples to organize a long list of modules to import&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Make your Python scripts directly executable&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use <code>sys.argv</code> to reference command line parameters&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use <code>ord</code> to get the ASCII code of a character and <code>chr</code> to get the character from an ASCII code&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Make use of negative indices&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Prefer <code>list comprehensions</code> to the built-in <code>map()</code> and <code>filter()</code> functions&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use the built-in function <code>sum</code> to calculate the sum of a list of values&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use <code>all</code> to determine if all elements of an <code>iterable</code> are True&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use <code>__repr__</code> for a machine-readable representation of a class&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use the <code>isinstance</code> function to determine the type of an object&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use multiple assignment to condense variables all set to the same value&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use the <code>isinstance</code> function to determine the type of an object&quot;</li>
+</ul></li>
+<li>Fixed various typos and grammatical errors</li>
+<li>Added dedication page</li>
+</ul>
+<h1 id="conventions">Conventions</h1>
+<p>This book adopts a number of conventions for convenience and readability purposes. A few in particular bear mentioning explicitly to clear up any confusion:</p>
+<ul>
+<li>Each idiom that includes a sample shows both the idiomatic way of implementing the code as well as the &quot;harmful&quot; way. In many cases, the code listed as &quot;harmful&quot; is not harmful in the sense that writing code in that manner will cause problems. Rather, it is simply an example of how one might write the same code non-idiomatically. You may use the &quot;harmful&quot; examples as templates to search for in your own code. When you find code like that, replace it with the idiomatic version.</li>
+<li><code>print()</code> is used as a function in both editions of the book. In the 2.7+ edition, there is an idiom devoted to using print in this way through the statement <code>from __future__ import print_function</code>. In all other code samples, this import statement is omitted for brevity.</li>
+<li>In some code samples, PEP-8 and/or PEP-257 are violated to accommodate formatting limitations or for brevity. In particular, most functions in code samples do not contain docstrings. Here again, the book has an explicit idiom regarding the consistent use of docstrings; they are omitted for brevity. This may change in future versions</li>
+<li>All code samples, if they were part of a stand-alone script, would include an <code>if __name__ == '__main__'</code> statement and a <code>main()</code> function, as described by the idioms <em>&quot;Use the <code>if __name__ == '__main__'</code> pattern to allow a file to be both imported and run directly&quot;</em> and <em>&quot;Use <code>sys.exit</code> in your script to return proper error codes&quot;</em>. These statements are omitted in code samples for brevity. </li>
+</ul>
