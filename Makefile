@@ -23,7 +23,7 @@ pdf: markdown
 
 epub: markdown
 		pandoc --toc -N -S --epub-metadata=metadata.xml --epub-cover-image=python2.jpg preface.md writing_idiomatic_python_2.md contributors.md -o ~/deploy_files/writing_idiomatic_python_2.epub 
-		pandoc --toc -N -S --epub-metadata=metadata.xml --epub-cover-image=python3.jpg preface.md writing_idiomatic_python_3.md contributors.md -o ~/deploy_files/writing_idiomatic_python_3.epub 
+		pandoc --toc -N -S --epub-metadata=metadata.xml --epub-cover-image=python3.png preface.md writing_idiomatic_python_3.md contributors.md -o ~/deploy_files/writing_idiomatic_python_3.epub 
 mobi: epub
 		ebook-convert ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/writing_idiomatic_python_2.mobi
 		ebook-convert ~/deploy_files/writing_idiomatic_python_3.epub ~/deploy_files/writing_idiomatic_python_3.mobi
@@ -32,7 +32,7 @@ deploy: mobi pdf html
 		cp writing_idiomatic_python_3.pdf ~/deploy_files/WritingIdiomaticPython3.pdf
 		cp ./python2.jpg ~/deploy_files/WritingIdiomaticPython2_frontcover.jpg
 		cp writing_idiomatic_python_3.pdf ~/deploy_files/WritingIdiomaticPython3.pdf
-		cp ./python3.jpg ~/deploy_files/WritingIdiomaticPython3_frontcover.jpg
+		cp ./python3.png ~/deploy_files/WritingIdiomaticPython3_frontcover.png
 		mv writing_idiomatic_python_2.pdf ~/deploy_files/
 		mv writing_idiomatic_python_3.pdf ~/deploy_files/
 		cp ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/WritingIdiomaticPython2.epub

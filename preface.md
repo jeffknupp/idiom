@@ -102,7 +102,6 @@ Jeff Knupp
     * **New Idiom:** "Use ``if`` and ``else`` as a short ternary operator replacement"
     * **New Idiom:** "Learn to treat functions as values"
     * **New Idiom:** "Use ``return`` to evaluate expressions as well as return values"
-    * **New Idiom:** "Use ``return`` to evaluate expressions in addition to return values"
     * **New Idiom:** "Learn to use 'keyword arguments' properly
     * **New Idiom:** "Make use of appropriate 'assert' methods in unit tests"
     * **New Idiom:** "Use a ``try`` block to determine if a package is available"
@@ -115,11 +114,18 @@ Jeff Knupp
     * **New Idiom:** "Use the built-in function ``sum`` to calculate the sum of a list of values"
     * **New Idiom:** "Use ``all`` to determine if all elements of an ``iterable`` are True"
     * **New Idiom:** "Use `__repr__` for a machine-readable representation of a class"
-    * **New Idiom:** "Use the ``isinstance`` function to determine the type of an object"
     * **New Idiom:** "Use multiple assignment to condense variables all set to the same value"
     * **New Idiom:** "Use the ``isinstance`` function to determine the type of an object"
 * Fixed various typos and grammatical errors
 * Added dedication page
+
+## Version 1.6, June 20, 2016
+
+* **New Idiom:** "Always use ``self`` or a ``@classmethod`` when referring to a class's attributes"
+* **New Idiom:** "Use ``__main__.py`` to run packages as scripts"
+* Fixed various typos and grammatical errors
+* Updated dedication page
+
 
 # Conventions
 
