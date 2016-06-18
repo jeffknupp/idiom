@@ -4,7 +4,7 @@
 
 # Dedication
 
-*For my girls, Elissa and Alexandra. Thanks for putting up with your husband/daddy living at Starbucks every weekend.*
+*For my girls, Elissa, Alexandra, and Olivia. Thanks for putting up with your husband/daddy living at Starbucks every weekend.*
 
 -- Love, Dad
   
