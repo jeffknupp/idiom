@@ -1,10 +1,10 @@
 """
-Use ``ord`` to get the ASCII code of a character and ``ord`` to get the character from an ASCII code
+Use ``ord`` to get the ASCII code of a character and ``chr`` to get the character from an ASCII code
 It's often useful to be able to make use of the ASCII value of a character (in
 string hashing, for example). It is likewise useful to be able to translate in
 the "other direction", from ASCII code to character.
 
-Python has two oft-overlooked built-in functions, ``chr`` and ``ord``, that are
+Python has two oft-overlooked built-in functions, ``ord`` and ``chr``, that are
 used to perform these translations.
 
 """
