@@ -1,5 +1,5 @@
 """
-Don't be Afraid to Use Exceptions
+Don't be afraid to use Exceptions
 In many languages, exceptions are reserved for truly exceptional cases. For
 example, a function that takes a file name as an argument and performs some
 calculations on the file's contents probably shouldn't throw an exception if 

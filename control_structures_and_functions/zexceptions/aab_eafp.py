@@ -1,5 +1,5 @@
 """
-Use Exceptions to Write Code in an "EAFP" Style
+Use Exceptions to write code in an "EAFP" style
 
 Code that doesn't use exceptions is always checking if it's OK to do something.
 In the harmful code below, the function ``print_first_row`` seems meek and

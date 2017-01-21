@@ -1,5 +1,5 @@
 """
-Avoid "Swallowing" Useful Exceptions With Bare Except Clauses
+Avoid "swallowing" useful exceptions with bare except clauses
 A common mistake made by novices when using ``exceptions`` is to feel compelled
 to catch *any* `exception` code could raise. This is especially common when
 writing code using third-party packages; programmers encapsulate all uses of the
@@ -29,6 +29,8 @@ def test_harmful():
         except:
             print('Oops, something went wrong!')
             return None
+
+# \\newpage
 
 def test_idiomatic():
     ##!import requests

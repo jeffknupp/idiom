@@ -1,5 +1,5 @@
 <h1 id="dedication">Dedication</h1>
-<p><em>For my girls, Elissa and Alexandra. Thanks for putting up with your husband/daddy living at Starbucks every weekend.</em></p>
+<p><em>For my girls, Elissa, Alexandra, and Olivia. Thanks for putting up with your husband/daddy living at Starbucks every weekend.</em></p>
 <p>-- Love, Dad</p>
 <p>December, 2013</p>
 <h1 id="preface">Preface</h1>
@@ -15,12 +15,7 @@ will be a violent psychopath who knows where you live.
 <p>We're usually reading someone else's code because there's a problem. But idiomatic code helps here, too. Even if it's wrong, when code is written idiomatically, it's far easier to spot bugs. Idiomatic code reduces the cognitive load on the reader. After learning a language's idioms, you'll spend less time wondering &quot;Wait, why are they using a named tuple there&quot; and more time understanding what the code actually does.</p>
 <p>After you learn and internalize a language's idioms, reading the code of a like-minded developer feels like speed reading. You're no longer stopping at every line, trying to figure out what it does while struggling to keep in mind what came before. Instead, you'll find yourself almost skimming the code, thinking things like 'OK, open a file, transform the contents to a sorted list, generate the giant report in a thread-safe way.' When you have that level of insight into code someone else wrote, there's no bug you can't fix and no enhancement you can't make.</p>
 <p>All of this sounds great, right? There's only one catch: you have to know and use a language's idioms to benefit. Enter Writing Idiomatic Python. What started as a hasty blog post of idioms (fueled largely by my frustration while fixing the code of experienced developers new to Python) is now a full-fledged eBook.</p>
-<p>I hope you find the book useful. It is meant to be a living document, updated in near-real time with corrections, clarifications, and additions. If you find an error in the text or have difficulty deciphering a passage, please feel free to email me at <script type="text/javascript">
-<!--
-h='&#106;&#x65;&#102;&#102;&#x6b;&#110;&#x75;&#112;&#112;&#46;&#x63;&#x6f;&#x6d;';a='&#64;';n='&#106;&#x65;&#102;&#102;';e=n+a+h;
-document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+e+'<\/'+'a'+'>');
-// -->
-</script><noscript>&#106;&#x65;&#102;&#102;&#32;&#x61;&#116;&#32;&#106;&#x65;&#102;&#102;&#x6b;&#110;&#x75;&#112;&#112;&#32;&#100;&#x6f;&#116;&#32;&#x63;&#x6f;&#x6d;</noscript>. With their permission, I'll be adding the names of all who contribute bug fixes and clarifications to the appendix.</p>
+<p>I hope you find the book useful. It is meant to be a living document, updated in near-real time with corrections, clarifications, and additions. If you find an error in the text or have difficulty deciphering a passage, please feel free to email me at <a href="mailto:jeff@jeffknupp.com">jeff@jeffknupp.com</a>. With their permission, I'll be adding the names of all who contribute bug fixes and clarifications to the appendix.</p>
 <p>Cheers,</p>
 <p>Jeff Knupp</p>
 <p><em>January, 2013</em></p>
@@ -72,7 +67,6 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+e+'<\
 <li><strong>New Idiom:</strong> &quot;Use <code>if</code> and <code>else</code> as a short ternary operator replacement&quot;</li>
 <li><strong>New Idiom:</strong> &quot;Learn to treat functions as values&quot;</li>
 <li><strong>New Idiom:</strong> &quot;Use <code>return</code> to evaluate expressions as well as return values&quot;</li>
-<li><strong>New Idiom:</strong> &quot;Use <code>return</code> to evaluate expressions in addition to return values&quot;</li>
 <li><strong>New Idiom:</strong> &quot;Learn to use 'keyword arguments' properly</li>
 <li><strong>New Idiom:</strong> &quot;Make use of appropriate 'assert' methods in unit tests&quot;</li>
 <li><strong>New Idiom:</strong> &quot;Use a <code>try</code> block to determine if a package is available&quot;</li>
@@ -85,12 +79,18 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+e+'<\
 <li><strong>New Idiom:</strong> &quot;Use the built-in function <code>sum</code> to calculate the sum of a list of values&quot;</li>
 <li><strong>New Idiom:</strong> &quot;Use <code>all</code> to determine if all elements of an <code>iterable</code> are True&quot;</li>
 <li><strong>New Idiom:</strong> &quot;Use <code>__repr__</code> for a machine-readable representation of a class&quot;</li>
-<li><strong>New Idiom:</strong> &quot;Use the <code>isinstance</code> function to determine the type of an object&quot;</li>
 <li><strong>New Idiom:</strong> &quot;Use multiple assignment to condense variables all set to the same value&quot;</li>
 <li><strong>New Idiom:</strong> &quot;Use the <code>isinstance</code> function to determine the type of an object&quot;</li>
 </ul></li>
 <li>Fixed various typos and grammatical errors</li>
 <li>Added dedication page</li>
+</ul>
+<h2 id="version-1.6-june-20-2016">Version 1.6, June 20, 2016</h2>
+<ul>
+<li><strong>New Idiom:</strong> &quot;Always use <code>self</code> or a <code>@classmethod</code> when referring to a class's attributes&quot;</li>
+<li><strong>New Idiom:</strong> &quot;Use <code>__main__.py</code> to run packages as scripts&quot;</li>
+<li>Fixed various typos and grammatical errors</li>
+<li>Updated dedication page</li>
 </ul>
 <h1 id="conventions">Conventions</h1>
 <p>This book adopts a number of conventions for convenience and readability purposes. A few in particular bear mentioning explicitly to clear up any confusion:</p>

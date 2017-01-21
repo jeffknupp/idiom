@@ -24,7 +24,7 @@ FORMAT = """### {title}
 ~~~~{{.python}}
 {harmful}
 ~~~~
-
+{pbreak}
 #### Idiomatic
 
 ~~~~{{.python}}
@@ -97,11 +97,15 @@ def get_formatted_idiom(filename):
     as_module_name = os.path.splitext(filename)[0].replace('/', '.')
     module = importlib.import_module(as_module_name)
     title, _, summary = inspect.getdoc(module).partition('\n')
+    pbreak = ''
     try:
         idiomatic = get_relevant_code_lines(module.test_idiomatic)
         harmful = get_relevant_code_lines(module.test_harmful)
 
-        formatted_idiom = FORMAT.format(title=title, summary=summary, harmful=harmful, idiomatic=idiomatic)
+        formatted_idiom = FORMAT.format(title=title, summary=summary, harmful=harmful, idiomatic=idiomatic, pbreak=pbreak)
+        if len(formatted_idiom.splitlines()) > 45:
+            formatted_idiom = FORMAT.format(title=title, summary=summary, harmful=harmful, idiomatic=idiomatic,
+                    pbreak=PAGE_BREAK)
     except AttributeError:
         formatted_idiom = NO_CODE_FORMAT.format(title=title, summary=summary)
 
