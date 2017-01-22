@@ -1,6 +1,6 @@
 % Writing Idiomatic Python
 % Jeff Knupp
-% Copyright 2013
+% Copyright 2013-2017
 
 # Dedication
 

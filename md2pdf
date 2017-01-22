@@ -8,8 +8,9 @@ documentclass=memoir
 
 fontsize=12pt
 
-mainfont="DejaVu Sans"
-sansfont="DejaVu Sans"
+mainfont="Helvetica Neue"
+sansfont="Helvetica Neue"
+sansfont="Source Code Pro"
 monofont="Source Code Pro"
 #monofont="Inconsolata"
 language=english
@@ -30,6 +31,7 @@ pandoc \
 -V mainfont="$mainfont" -V sansfont="$sansfont" -V monofont="$monofont" \
 -V fontsize=$fontsize -V nohyphenation=$nohyphenation \
 -V documentclass=$documentclass \
+--highlight-style=tango \
 $@
 
 

@@ -14,7 +14,7 @@ html: markdown
 pdf: markdown
 		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_2.md -o writing_idiomatic_python_2.latex 
 		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_3.md -o writing_idiomatic_python_3.latex 
-		xelatex writing_idiomatic_python_2.latex #1>/dev/null
+		xelatex writing_idiomatic_python_2.latex 1>/dev/null
 		xelatex writing_idiomatic_python_3.latex 1>/dev/null
 		makeindex writing_idiomatic_python_2.idx 2>/dev/null
 		makeindex writing_idiomatic_python_3.idx 2>/dev/null
