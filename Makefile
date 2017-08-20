@@ -43,7 +43,7 @@ deploy: mobi pdf html
 clean:
 	rm -f writing_idiomatic_python*
 	rm -f preface.latex contributors.latex
-	find . -name "__pycache__" -exec rm -rf {} 2>&1 \;
+	find . -name "__pycache__" | xargs rm -rf
 	find . -name "*.pyc" -exec rm {} \;
 
 PHONY := .clean
