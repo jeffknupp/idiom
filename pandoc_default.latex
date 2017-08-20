@@ -156,7 +156,7 @@ $if(toc)$
 $endif$
 \newpage
 \mainmatter
-\setcounter{secnumdepth}{3}
+\setcounter{secnumdepth}{2}
 
 \let\OldTexttt\texttt
 \renewcommand{\texttt}[1]{\OldTexttt{\hl{\mbox{#1}}}}
