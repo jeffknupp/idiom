@@ -30,10 +30,13 @@ which could produce values ad infinitum?
 
 Any time you use for to ``iterate`` over an ``iterable`` (basically, all ``sequence`` types and anything that defines ``__iter__()`` or ``__getitem__()``), it needs to know when to stop iterating. Take a look at the code below:
 
-    #!py
-    words = ['exceptions', 'are', 'useful']
-    for word in words:
-        print(word)
+~~~~{python}
+
+words = ['exceptions', 'are', 'useful']
+for word in words:
+    print(word)
+
+~~~~
 
 How does for know when it's reached the last element in words and should 
 stop trying to get more items? The answer may surprise you: the list 

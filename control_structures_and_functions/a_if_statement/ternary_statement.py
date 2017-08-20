@@ -27,7 +27,5 @@ def test_idiomatic():
     1
     """
     foo = True
-
     value = 1 if foo else 0
-
     print(value)
