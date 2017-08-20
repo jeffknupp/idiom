@@ -123,7 +123,7 @@ $header-includes$
 $endfor$
 \title{Writing Idiomatic Python}
 \author{Jeff Knupp}
-\date{2013}
+\date{2017}
 
 \begin{document}
 \definecolor{Light}{gray}{.93}
@@ -133,7 +133,7 @@ $endfor$
 
 \newpage
 
-Copyright 2013 by Jeff Knupp
+Copyright 2013-2017 by Jeff Knupp
 
 All rights reserved.
 
@@ -141,7 +141,7 @@ No part of this book may be reproduced in any form or by any electronic
 or mechanical means without permission in writing from the author.
 
 Jeff Knupp 
-Visit me at www.jeffknupp.com
+Visit me at https://jeffknupp.com
 
 $for(include-before)$
 $include-before$
