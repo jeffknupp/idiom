@@ -35,13 +35,8 @@ expose publicly, how state will be updated, and the way in which our class
 supports testing. And instead of a ``dict`` or ``list``, we have `Processing`
 and `Persistence` objects we must write code to support.
 
-Note that nothing in the description of "Chirp" necessitates the use of any
-classes. Simple ``import`` statements make code sharing and encapsulation
-easy. Passing state explicitly as arguments to functions keeps everything
-loosely coupled. And it becomes far easier to receive, process, and
-transform data flowing through our system.
+Note that nothing in the description of "Chirp" necessitates the use of any classes. Simple ``import`` statements make code sharing and encapsulation easy. Passing state explicitly as arguments to functions keeps everything loosely coupled. And it becomes far easier to receive, process, and transform data flowing through our system.
 
-To be sure, classes may be a cleaner or more natural way to represent some
-"things". In many instances, ``Object Oriented Programming`` is a handy
-paradigm.  Just don't make it the *only* paradigm you use.
+To be sure, classes may be a cleaner or more natural way to represent some "things". In many instances, ``Object Oriented Programming`` is a handy paradigm.  Just don't make it the *only* paradigm you use.
+
 """
