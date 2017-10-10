@@ -1,6 +1,6 @@
 """
 Use if statements to return early on error conditions
-If you're writing code in a function that needs to see if one or more error condiitons holds and, if so, return from the
+If you're writing code in a function that needs to see if one or more error conditions holds and, if so, return from the
 function, there are two ways to structure your code. The first is the more intuitive while writing code: check for the
 _absence_ of error conditions, then run the "normal path" code (often you'll see one or more `else` blocks below the
 "normal path" handling whichever error condition was present. The second turns this on its head: check for the
