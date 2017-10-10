@@ -126,6 +126,16 @@ Jeff Knupp
 * Fixed various typos and grammatical errors
 * Updated dedication page
 
+## Version 1.7, October 7, 2017
+
+* **New Idiom:** "Use ``if`` statements to return early on error conditions"
+* **New Idiom:** "Don't use classes solely as a form of encapsulation"
+* **New Idiom:** "Use ``set``s to determine if two lists share any common values"
+* **New Idiom:** "Prefer raising a user-defined ``Exception`` to core Python ``Exceptions``"
+* Extensive document formatting changes to increase readability in PDF version.
+* Fully-validated .mobi and .epub versions, which some users reported issues with when reading via Google Books.
+
+
 
 # Conventions
 

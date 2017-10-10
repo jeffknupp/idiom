@@ -19,7 +19,7 @@ The most useful property of keyword arguments is the fact that they are
 *optional* in every function call. Thus, it's possible to use keyword
 arguments to add additional information in special cases and the default
 value in the normal case. If they were required for all calls, you would always
-need to supply a value (which would almost always be ` `) for `sep`, a pointless
+need to supply a value (which would almost always be an empty space " " for `sep`), a pointless
 burden.
 
 """
