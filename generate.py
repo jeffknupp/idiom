@@ -78,7 +78,7 @@ def get_heading_prefix(path):
 def get_formatted_title(path):
     """Return the title of a new section given the path to the section"""
     filename = os.path.join(path, '__init__.py')
-    title_heading_prefix = get_heading_prefix(filename)
+    title_heading_prefix = get_heading_prefix(filename) + ' '
     with open(filename, 'r') as init_file:
         init_documentation = init_file.read().replace('\"', '')
     return title_heading_prefix + init_documentation + '\n'

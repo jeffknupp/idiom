@@ -1,0 +1,4 @@
+pytest
+requests
+coverage
+pytest-cov

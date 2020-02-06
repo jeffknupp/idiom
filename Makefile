@@ -12,8 +12,8 @@ html: markdown
 		pandoc -B preface.html -A contributors.html --no-highlight writing_idiomatic_python_2.md -t html5 -o writing_idiomatic_python_2.html 
 		pandoc -B preface.html -A contributors.html --no-highlight writing_idiomatic_python_3.md -t html5 -o writing_idiomatic_python_3.html 
 pdf: markdown
-		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_2.md -o writing_idiomatic_python_2.latex 
-		./md2pdf -B preface.latex -A contributors.latex --latex-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_3.md -o writing_idiomatic_python_3.latex 
+		./md2pdf -B preface.latex -A contributors.latex --pdf-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_2.md -o writing_idiomatic_python_2.latex 
+		./md2pdf -B preface.latex -A contributors.latex --pdf-engine=xelatex --template=pandoc_default.latex --toc -N writing_idiomatic_python_3.md -o writing_idiomatic_python_3.latex 
 		xelatex writing_idiomatic_python_2.latex 1>/dev/null
 		xelatex writing_idiomatic_python_3.latex 1>/dev/null
 		makeindex writing_idiomatic_python_2.idx 2>/dev/null
@@ -22,23 +22,23 @@ pdf: markdown
 		xelatex writing_idiomatic_python_3.latex 1>/dev/null
 
 epub: markdown
-		pandoc --toc -N -S --epub-metadata=metadata.xml --epub-cover-image=python2.jpg preface.md writing_idiomatic_python_2.md contributors.md -o ~/deploy_files/writing_idiomatic_python_2.epub 
-		pandoc --toc -N -S --epub-metadata=metadata.xml --epub-cover-image=python3.png preface.md writing_idiomatic_python_3.md contributors.md -o ~/deploy_files/writing_idiomatic_python_3.epub 
+		pandoc --toc -N --epub-metadata=metadata.xml --epub-cover-image=python2.jpg preface.md writing_idiomatic_python_2.md contributors.md -t epub+smart -o ./output/writing_idiomatic_python_2.epub
+		pandoc --toc -N --epub-metadata=metadata.xml --epub-cover-image=python3.png preface.md writing_idiomatic_python_3.md contributors.md -t epub+smart -o ./output/writing_idiomatic_python_3.epub
 mobi: epub
-		ebook-convert ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/writing_idiomatic_python_2.mobi
-		ebook-convert ~/deploy_files/writing_idiomatic_python_3.epub ~/deploy_files/writing_idiomatic_python_3.mobi
+		ebook-convert ./output/writing_idiomatic_python_2.epub ./output/writing_idiomatic_python_2.mobi
+		ebook-convert ./output/writing_idiomatic_python_3.epub ./output/writing_idiomatic_python_3.mobi
 deploy: mobi pdf html
-		cp writing_idiomatic_python_2.pdf ~/deploy_files/WritingIdiomaticPython2.pdf
-		cp writing_idiomatic_python_3.pdf ~/deploy_files/WritingIdiomaticPython3.pdf
-		cp ./python2.jpg ~/deploy_files/WritingIdiomaticPython2_frontcover.jpg
-		cp writing_idiomatic_python_3.pdf ~/deploy_files/WritingIdiomaticPython3.pdf
-		cp ./python3.png ~/deploy_files/WritingIdiomaticPython3_frontcover.png
-		mv writing_idiomatic_python_2.pdf ~/deploy_files/
-		mv writing_idiomatic_python_3.pdf ~/deploy_files/
-		cp ~/deploy_files/writing_idiomatic_python_2.epub ~/deploy_files/WritingIdiomaticPython2.epub
-		cp ~/deploy_files/writing_idiomatic_python_3.epub ~/deploy_files/WritingIdiomaticPython3.epub
-		cp writing_idiomatic_python_2.html ~/deploy_files
-		cp writing_idiomatic_python_3.html ~/deploy_files
+		cp writing_idiomatic_python_2.pdf ./output/WritingIdiomaticPython2.pdf
+		cp writing_idiomatic_python_3.pdf ./output/WritingIdiomaticPython3.pdf
+		cp ./python2.jpg ./output/WritingIdiomaticPython2_frontcover.jpg
+		cp writing_idiomatic_python_3.pdf ./output/WritingIdiomaticPython3.pdf
+		cp ./python3.png ./output/WritingIdiomaticPython3_frontcover.png
+		mv writing_idiomatic_python_2.pdf ./output/
+		mv writing_idiomatic_python_3.pdf ./output/
+		cp ./output/writing_idiomatic_python_2.epub ./output/WritingIdiomaticPython2.epub
+		cp ./output/writing_idiomatic_python_3.epub ./output/WritingIdiomaticPython3.epub
+		cp writing_idiomatic_python_2.html ./output
+		cp writing_idiomatic_python_3.html ./output
 
 clean:
 	rm -f writing_idiomatic_python*
