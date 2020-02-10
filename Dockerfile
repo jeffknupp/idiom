@@ -19,3 +19,4 @@ WORKDIR /book
 COPY . /book
 COPY *.ttf /usr/share/fonts/truetype/
 RUN pip3 install -r requirements.txt
+CMD make
