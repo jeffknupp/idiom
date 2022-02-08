@@ -8,8 +8,8 @@ documentclass=memoir
 
 fontsize=12pt
 
-mainfont="HelveticaNeue Light"
-sansfont="HelveticaNeue Light"
+mainfont="SourceSansPro-Regular"
+sansfont="SourceSansPro-Regular"
 sansfont="SourceCodePro-Regular"
 monofont="SourceCodePro-Regular"
 #monofont="Inconsolata"
